@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_CONFIG, localizePath, type Locale } from '../i18n/config';
 import { getDictionary } from '../i18n';
+import { SHOWCASE_COPY } from '../i18n/showcase';
 
 interface Props {
   locale: Locale;
@@ -10,6 +11,8 @@ interface Props {
 const { locale } = Astro.props;
 const dict = getDictionary(locale);
 const h = dict.home;
+const showcase = SHOWCASE_COPY[locale] ?? SHOWCASE_COPY.en;
+const firstScenario = showcase.scenarios[0];
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -24,7 +27,57 @@ const faqSchema = {
   })),
 };
 
-const quicklookFormats = ['PDF', 'DOCX', 'XLSX / CSV', 'PPTX', 'Markdown', 'Code (syntect)', 'Images', 'Video / Audio', 'ZIP'];
+const quicklookSamples = [
+  {
+    id: 'pdf',
+    label: 'PDF',
+    headLeft: 'Quick Look · Q4-board-deck.pdf',
+    headRight: 'WinRT Windows.Data.Pdf · Page 1/14',
+    lines: [
+      'Q4 Product & Growth Summary',
+      '• Native Rust + GPUI Windows launcher',
+      '• Zero file locking (FILE_SHARE_DELETE)',
+      '• Press ← / → to flip pages instantly',
+    ],
+  },
+  {
+    id: 'excel',
+    label: 'XLSX / CSV',
+    headLeft: 'Quick Look · Q4-revenue-eu.xlsx',
+    headRight: 'calamine · Sheet 1/3',
+    lines: [
+      'Region     | Users   | Conv.  | Growth',
+      'Germany    | 14,820  | 34.2%  | +48%',
+      'France     |  9,310  | 31.8%  | +39%',
+      'China      | 18,450  | 36.5%  | +62%',
+    ],
+  },
+  {
+    id: 'code',
+    label: 'Code (syntect)',
+    headLeft: 'Quick Look · src/quicklook/preview.rs',
+    headRight: 'Rust · Non-locking handle',
+    lines: [
+      'pub enum PreviewBody {',
+      '  Pdf, Spreadsheet, WordDoc, Presentation,',
+      '  Code, Markdown, Image, Audio, Video, Archive',
+      '} // Press Space in File Explorer or Flint',
+    ],
+  },
+  {
+    id: 'zip',
+    label: 'ZIP & Folders',
+    headLeft: 'Quick Look · Flint-v0.2.0-portable.zip',
+    headRight: '4 entries · 6.8 MB compressed',
+    lines: [
+      '├── flint.exe              (11.4 MB)',
+      '├── locales/               (6 languages)',
+      '├── SHA256SUMS.txt         (256 B)',
+      '└── README.txt             (1.9 KB)',
+    ],
+  },
+];
+
 const browsers = ['Edge', 'Chrome', 'Brave', 'Firefox', 'Vivaldi', 'Opera / GX', 'Zen', 'Dia', 'Ardia', 'Yandex'];
 const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文', '繁體中文'];
 ---
@@ -62,30 +115,60 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
       </div>
       <p class="install-note">{h.installNote}</p>
 
-      <div class="launcher-stage">
-        <div class="launcher-mock" aria-label="Flint command bar preview">
+      <!-- Interactive Auto-Playing Raycast-Style Command Bar + Quick Look Simulator -->
+      <div class="launcher-stage" id="flint-live-demo">
+        <p class="demo-hint-text">{showcase.tryHint}</p>
+        <div class="demo-tabs" role="tablist" aria-label="Flint interactive feature demo">
+          {showcase.scenarios.map((sc, i) => (
+            <button
+              type="button"
+              class="demo-tab"
+              role="tab"
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-scenario-index={i}
+            >
+              {sc.tabLabel}
+            </button>
+          ))}
+        </div>
+
+        <div class="launcher-mock" aria-label="Flint live command bar preview">
           <div class="launcher-input">
             <div class="launcher-query">
               <span class="launcher-caret" aria-hidden="true"></span>
-              <span>{h.demoQuery}</span>
+              <span id="demo-query-text">{firstScenario.query}</span>
             </div>
-            <kbd>{h.demoHint}</kbd>
+            <kbd id="demo-hotkey-badge">{firstScenario.hotkey}</kbd>
           </div>
-          <div class="launcher-section-label">{h.demoSectionLabel}</div>
-          <ul class="launcher-list">
-            {h.demoItems.map((item) => (
-              <li>
-                <div class="launcher-item-left">
-                  <span class="item-dot" aria-hidden="true">{item.icon}</span>
-                  <div style="min-width: 0;">
-                    <div class="launcher-item-title">{item.name}</div>
-                    <div class="launcher-item-sub">{item.sub}</div>
-                  </div>
-                </div>
-                <kbd>{item.badge}</kbd>
-              </li>
-            ))}
-          </ul>
+
+          <div class="launcher-body-split">
+            <div class="launcher-left-pane">
+              <div class="launcher-section-label" id="demo-section-label">{firstScenario.sectionLabel}</div>
+              <ul class="launcher-list" id="demo-item-list">
+                {firstScenario.items.map((item) => (
+                  <li>
+                    <div class="launcher-item-left">
+                      <span class="item-dot" aria-hidden="true">{item.icon}</span>
+                      <div style="min-width: 0;">
+                        <div class="launcher-item-title">{item.name}</div>
+                        <div class="launcher-item-sub">{item.sub}</div>
+                      </div>
+                    </div>
+                    <kbd>{item.badge}</kbd>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="launcher-right-pane" id="demo-preview-pane">
+              <div class="ql-preview-head">
+                <strong id="demo-preview-title" style="color: #fff; font-weight: 600;">{firstScenario.previewTitle}</strong>
+                <span class="ql-preview-badge" id="demo-preview-badge">{firstScenario.previewBadge}</span>
+              </div>
+              <pre class="ql-preview-lines" id="demo-preview-lines">{firstScenario.previewLines.join('\n')}</pre>
+            </div>
+          </div>
+
           <div class="launcher-footer">
             <span class="launcher-footer-brand">
               <img src="/favicon.svg" alt="" width="16" height="16" style="border-radius: 4px;" />
@@ -102,23 +185,65 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
     </div>
   </section>
 
-  <section class="section-tight" aria-labelledby="stats-heading">
+  <!-- Pain-Point Before vs After + Visual RAM Comparison -->
+  <section class="section" aria-labelledby="pain-heading">
     <div class="container">
       <div class="section-header centered">
-        <h2 id="stats-heading">{h.statsTitle}</h2>
+        <span class="eyebrow" style="margin-bottom: 14px;">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          {showcase.painEyebrow}
+        </span>
+        <h2 id="pain-heading">{showcase.painTitle}</h2>
+        <p>{showcase.painSubtitle}</p>
       </div>
-      <div class="grid-4">
-        {h.stats.map((s) => (
-          <div class="card">
-            <div class="stat-value">{s.value}</div>
-            <div class="stat-label">{s.label}</div>
-            <div class="stat-detail">{s.detail}</div>
-          </div>
+
+      <div class="pain-grid">
+        {showcase.pains.map((p) => (
+          <article class="pain-card">
+            <div class="pain-before">
+              <span class="pain-tag-bad">✕ {p.beforeLabel}</span>
+              <p>{p.beforeText}</p>
+            </div>
+            <div class="pain-after">
+              <span class="pain-tag-good">✓ {p.afterLabel}</span>
+              <p>{p.afterText}</p>
+            </div>
+          </article>
         ))}
+      </div>
+
+      <div class="ram-panel" aria-label={showcase.ramTitle}>
+        <div class="ram-panel-head">
+          <h3>{showcase.ramTitle}</h3>
+          <span>{showcase.ramSubtitle}</span>
+        </div>
+        <div class="ram-bars">
+          <div class="ram-row is-flint">
+            <span class="ram-name">Flint (Rust + GPUI)</span>
+            <div class="ram-track"><div class="ram-fill" style="width: 8%;"></div></div>
+            <span class="ram-val">&lt; 30 MB</span>
+          </div>
+          <div class="ram-row">
+            <span class="ram-name">Flow Launcher (WPF)</span>
+            <div class="ram-track"><div class="ram-fill" style="width: 30%;"></div></div>
+            <span class="ram-val">~110 MB</span>
+          </div>
+          <div class="ram-row">
+            <span class="ram-name">Raycast Windows</span>
+            <div class="ram-track"><div class="ram-fill" style="width: 68%;"></div></div>
+            <span class="ram-val">~260 MB</span>
+          </div>
+          <div class="ram-row">
+            <span class="ram-name">PowerToys CmdPal</span>
+            <div class="ram-track"><div class="ram-fill" style="width: 96%;"></div></div>
+            <span class="ram-val">350+ MB</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- Raycast-Style Bento Feature Showcase -->
   <section class="section" aria-labelledby="features-heading">
     <div class="container">
       <div class="section-header centered">
@@ -127,26 +252,33 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
       </div>
 
       <div class="bento-grid">
-        <!-- Row 1: Featured Quick Look (7 cols) + 10-Browser Bookmarks (5 cols) -->
         <article class="bento-card featured span-7">
           <div>
             <span class="feature-tag">{h.bento.quicklook.tag}</span>
             <h3>{h.bento.quicklook.title}</h3>
             <p>{h.bento.quicklook.description}</p>
           </div>
-          <div class="mini-preview" aria-hidden="true">
+          <div class="mini-preview" id="bento-ql-preview">
             <div class="mini-preview-head">
-              <span>Quick Look · src/quicklook/preview.rs</span>
-              <span>Non-locking · FILE_SHARE_DELETE</span>
+              <span id="bento-ql-left">{quicklookSamples[0].headLeft}</span>
+              <span id="bento-ql-right">{quicklookSamples[0].headRight}</span>
             </div>
-            <div><span class="code-kw">pub enum</span> <span class="code-fn">PreviewBody</span> &#123;</div>
-            <div>&nbsp;&nbsp;Pdf, Spreadsheet, WordDoc, Presentation, Code, Media</div>
-            <div>&#125; <span class="code-cm">// Press Space in File Explorer or Flint</span></div>
+            <pre id="bento-ql-body" style="margin: 0; font: inherit; white-space: pre-wrap;">{quicklookSamples[0].lines.join('\n')}</pre>
           </div>
-          <div class="pill-row">
-            {quicklookFormats.map((fmt) => (
-              <span class="pill pill-accent">{fmt}</span>
+          <div class="pill-row" role="group" aria-label="Quick Look format previews">
+            {quicklookSamples.map((s, idx) => (
+              <button
+                type="button"
+                class="pill ql-pill-btn"
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                data-ql-idx={idx}
+              >
+                {s.label}
+              </button>
             ))}
+            <span class="pill">DOCX / PPTX</span>
+            <span class="pill">Images</span>
+            <span class="pill">Video / Audio</span>
           </div>
         </article>
 
@@ -170,7 +302,6 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
           </div>
         </article>
 
-        <!-- Row 2: 3 equal Bento cards (4 + 4 + 4) -->
         <article class="bento-card span-4">
           <div>
             <span class="feature-tag">{h.bento.files.tag}</span>
@@ -208,7 +339,6 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
           </div>
         </article>
 
-        <!-- Row 3: 2 equal Bento cards (6 + 6) -->
         <article class="bento-card span-6">
           <div>
             <span class="feature-tag">{h.bento.snippetsCalc.tag}</span>
@@ -313,4 +443,113 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
       </div>
     </div>
   </section>
+
+  <script is:inline define:vars={{ scenarios: showcase.scenarios, qlSamples: quicklookSamples }}>
+    (() => {
+      const tabsWrap = document.querySelector('#flint-live-demo .demo-tabs');
+      const tabs = Array.from(document.querySelectorAll('#flint-live-demo .demo-tab'));
+      const queryEl = document.getElementById('demo-query-text');
+      const hotkeyEl = document.getElementById('demo-hotkey-badge');
+      const sectionEl = document.getElementById('demo-section-label');
+      const listEl = document.getElementById('demo-item-list');
+      const previewPane = document.getElementById('demo-preview-pane');
+      const previewTitle = document.getElementById('demo-preview-title');
+      const previewBadge = document.getElementById('demo-preview-badge');
+      const previewLines = document.getElementById('demo-preview-lines');
+
+      let current = 0;
+      let timer = null;
+      let typingTimer = null;
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function renderScenario(index, animateTyping) {
+        const sc = scenarios[index];
+        if (!sc || !queryEl || !listEl) return;
+        current = index;
+
+        tabs.forEach((t, i) => t.setAttribute('aria-selected', i === index ? 'true' : 'false'));
+        if (hotkeyEl) hotkeyEl.textContent = sc.hotkey;
+        if (sectionEl) sectionEl.textContent = sc.sectionLabel;
+        if (previewTitle) previewTitle.textContent = sc.previewTitle;
+        if (previewBadge) previewBadge.textContent = sc.previewBadge;
+        if (previewLines) previewLines.textContent = sc.previewLines.join('\n');
+
+        if (previewPane) {
+          previewPane.style.animation = 'none';
+          void previewPane.offsetWidth;
+          previewPane.style.animation = '';
+        }
+
+        listEl.innerHTML = sc.items
+          .map(
+            (item) => `<li>
+              <div class="launcher-item-left">
+                <span class="item-dot" aria-hidden="true">${escapeHtml(item.icon)}</span>
+                <div style="min-width: 0;">
+                  <div class="launcher-item-title">${escapeHtml(item.name)}</div>
+                  <div class="launcher-item-sub">${escapeHtml(item.sub)}</div>
+                </div>
+              </div>
+              <kbd>${escapeHtml(item.badge)}</kbd>
+            </li>`
+          )
+          .join('');
+
+        if (typingTimer) clearInterval(typingTimer);
+        if (!animateTyping || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          queryEl.textContent = sc.query;
+          return;
+        }
+        let pos = 0;
+        queryEl.textContent = '';
+        typingTimer = setInterval(() => {
+          pos += 1;
+          queryEl.textContent = sc.query.slice(0, pos);
+          if (pos >= sc.query.length) {
+            clearInterval(typingTimer);
+            typingTimer = null;
+          }
+        }, 55);
+      }
+
+      function startAutoplay() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (timer) clearInterval(timer);
+        timer = setInterval(() => {
+          renderScenario((current + 1) % scenarios.length, true);
+        }, 5500);
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          if (timer) clearInterval(timer);
+          if (tabsWrap) tabsWrap.classList.add('is-paused');
+          renderScenario(idx, true);
+        });
+      });
+
+      startAutoplay();
+
+      // Bento Quick Look interactive format switcher
+      const qlBtns = Array.from(document.querySelectorAll('.ql-pill-btn'));
+      const qlLeft = document.getElementById('bento-ql-left');
+      const qlRight = document.getElementById('bento-ql-right');
+      const qlBody = document.getElementById('bento-ql-body');
+
+      qlBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-ql-idx'));
+          const sample = qlSamples[idx];
+          if (!sample) return;
+          qlBtns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+          if (qlLeft) qlLeft.textContent = sample.headLeft;
+          if (qlRight) qlRight.textContent = sample.headRight;
+          if (qlBody) qlBody.textContent = sample.lines.join('\n');
+        });
+      });
+    })();
+  </script>
 </BaseLayout>
