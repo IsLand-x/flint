@@ -39,10 +39,13 @@ const faqSchema = {
       <p class="hero-sub">{h.subtitle}</p>
       <div class="hero-actions">
         <a
-          class="btn btn-primary"
+          class="btn btn-primary plausible-event-name=download_click"
           href={SITE_CONFIG.releasesUrl}
           rel="noopener noreferrer"
           target="_blank"
+          data-umami-event="download_click"
+          data-umami-event-locale={locale}
+          data-umami-event-placement="hero"
         >
           {h.primaryCta}
         </a>
@@ -164,10 +167,13 @@ const faqSchema = {
         <p>{h.ctaSubtitle}</p>
         <div class="hero-actions">
           <a
-            class="btn btn-primary"
+            class="btn btn-primary plausible-event-name=download_click"
             href={SITE_CONFIG.releasesUrl}
             rel="noopener noreferrer"
             target="_blank"
+            data-umami-event="download_click"
+            data-umami-event-locale={locale}
+            data-umami-event-placement="bottom_cta"
           >
             {h.primaryCta}
           </a>

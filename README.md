@@ -44,6 +44,21 @@ pnpm preview
 
 Deploy the generated `dist/` directory directly to **Cloudflare Pages**, **Vercel**, **Netlify**, or **GitHub Pages**.
 
+## Analytics (PV / UV / Downloads — EU GDPR Friendly)
+
+All supported analytics options are **cookieless** (no EU cookie banner required) and emit **0 bytes of JS** when unset:
+
+1. **Umami (Recommended for PV + UV + Download Clicks + Country/Language)**
+   - Free Cloud tier (100k events/mo) or self-hosted Docker.
+   - Set `PUBLIC_UMAMI_WEBSITE_ID` (and optionally `PUBLIC_UMAMI_SCRIPT_URL`).
+   - All download buttons already carry `data-umami-event="download_click"`, `data-umami-event-locale`, and `data-umami-event-placement` (`header` / `hero` / `bottom_cta` / `comparison`).
+2. **Cloudflare Web Analytics (Free PV / UV / Core Web Vitals)**
+   - Set `PUBLIC_CF_BEACON_TOKEN`.
+3. **Plausible Analytics (Cookieless PV / UV + Download Click Goals)**
+   - Set `PUBLIC_PLAUSIBLE_DOMAIN`. All download buttons carry `plausible-event-name=download_click`.
+4. **Real GitHub Releases Download Count**
+   - Run `pnpm stats:downloads` locally to inspect actual `.exe` installer and `.zip` portable download counts from GitHub Releases (uses `gh` CLI for private repos, or public GitHub API).
+
 ## Adding Another European Language (e.g. `pt`, `sv`, `cs`)
 
 1. Add the locale code and metadata in `src/i18n/config.ts` and `astro.config.mjs`.

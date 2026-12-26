@@ -92,10 +92,13 @@ const breadcrumbSchema = {
 
       <div style="margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
         <a
-          class="btn btn-primary"
+          class="btn btn-primary plausible-event-name=download_click"
           href={SITE_CONFIG.releasesUrl}
           rel="noopener noreferrer"
           target="_blank"
+          data-umami-event="download_click"
+          data-umami-event-locale={locale}
+          data-umami-event-placement="comparison"
         >
           {dict.home.primaryCta}
         </a>

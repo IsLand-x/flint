@@ -45,6 +45,14 @@ const softwareJsonLd = {
 };
 
 const allSchemas = [softwareJsonLd, ...jsonLd];
+
+const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID || '';
+const umamiScriptUrl = import.meta.env.PUBLIC_UMAMI_SCRIPT_URL || 'https://cloud.umami.is/script.js';
+const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
+const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || '';
+const plausibleScriptUrl =
+  import.meta.env.PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https://plausible.io/js/script.tagged-events.js';
+const hasAnalytics = Boolean(umamiWebsiteId || cfBeaconToken || plausibleDomain);
 ---
 
 <!doctype html>
@@ -83,6 +91,20 @@ const allSchemas = [softwareJsonLd, ...jsonLd];
     {allSchemas.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
+
+    {umamiWebsiteId && (
+      <script defer src={umamiScriptUrl} data-website-id={umamiWebsiteId} />
+    )}
+    {cfBeaconToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
+      />
+    )}
+    {plausibleDomain && (
+      <script defer data-domain={plausibleDomain} src={plausibleScriptUrl} />
+    )}
   </head>
   <body>
     <header class="site-header">
@@ -139,6 +161,10 @@ const allSchemas = [softwareJsonLd, ...jsonLd];
             href={SITE_CONFIG.releasesUrl}
             rel="noopener noreferrer"
             target="_blank"
+            data-umami-event="download_click"
+            data-umami-event-locale={locale}
+            data-umami-event-placement="header"
+            class:list={plausibleDomain ? 'plausible-event-name=download_click' : undefined}
           >
             {dict.nav.download}
           </a>
@@ -203,7 +229,11 @@ const allSchemas = [softwareJsonLd, ...jsonLd];
 
         <div class="footer-meta">
           <span>{dict.footer.licenseNote}</span>
-          <span>Zero cookies · Zero trackers · Pure static HTML</span>
+          <span>
+            {hasAnalytics
+              ? 'Cookieless privacy-first analytics · Pure static HTML'
+              : 'Zero cookies · Zero trackers · Pure static HTML'}
+          </span>
         </div>
       </div>
     </footer>
