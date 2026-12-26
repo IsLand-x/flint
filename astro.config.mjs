@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const SITE_URL = (process.env.SITE_URL || 'https://octo-launcher.dev').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://flint-launcher.dev').replace(/\/+$/, '');
 
 export default defineConfig({
   site: SITE_URL,

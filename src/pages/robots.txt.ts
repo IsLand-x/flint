@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = ({ site }) => {
-  const origin = (site ?? new URL('https://octo-launcher.dev')).origin;
+  const origin = (site ?? new URL('https://flint-launcher.dev')).origin;
   const body = [
     'User-agent: *',
     'Allow: /',

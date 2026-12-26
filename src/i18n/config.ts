@@ -80,11 +80,11 @@ export const LOCALE_META: Record<Locale, LocaleMeta> = {
 };
 
 export const SITE_CONFIG = {
-  brandName: 'Octo',
-  fullTitleBrand: 'Octo — Windows App Launcher',
+  brandName: 'Flint',
+  fullTitleBrand: 'Flint — Windows App Launcher & Quick Look',
   githubUrl: 'https://github.com/IsLand-x/octo',
   releasesUrl: 'https://github.com/IsLand-x/octo/releases',
-  version: '0.1.0',
+  version: '0.2.0',
   requirements: 'Windows 10 / Windows 11 (x64)',
 };
 

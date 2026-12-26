@@ -1,38 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <!-- V3-A5 · Retro Cream PBT：复古米白键帽（IBM / Cherry 怀旧配色），适合浅色主题与亮色任务栏 -->
   <defs>
-    <linearGradient id="a5-bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3B3A36"/><stop offset="1" stop-color="#22211E"/>
+    <linearGradient id="bg-a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#27292E"/>
+      <stop offset="100%" stop-color="#191B1E"/>
     </linearGradient>
-    <linearGradient id="a5-skirt" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#E4DCC9"/><stop offset="1" stop-color="#BFB39A"/>
-    </linearGradient>
-    <linearGradient id="a5-top" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FBF7EE"/><stop offset="1" stop-color="#EDE5D3"/>
+    <linearGradient id="slot-a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111214"/>
+      <stop offset="100%" stop-color="#16181B"/>
     </linearGradient>
   </defs>
-  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#a5-bg)"/>
-  <rect x="9" y="9" width="238" height="238" rx="55" fill="none" stroke="#4A4843" stroke-width="2"/>
+  <!-- Squircle base (Windows 11 / Braun matte slate) -->
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg-a)"/>
+  <!-- Subtle 1px inner top highlight -->
+  <rect x="17" y="17" width="222" height="222" rx="51" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="2"/>
 
-  <!-- tentacles -->
-  <g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-    <g stroke="#D6CDB8">
-      <path d="M 74 168 L 74 184 L 54 204"/>
-      <path d="M 100 172 L 100 194 L 90 212"/>
-      <path d="M 156 172 L 156 194 L 166 212"/>
-      <path d="M 182 168 L 182 184 L 202 204"/>
-    </g>
-    <path d="M 128 174 L 128 216" stroke="#F97316"/>
-  </g>
-  <circle cx="54" cy="204" r="5" fill="#F97316"/>
-  <circle cx="202" cy="204" r="5" fill="#F97316"/>
+  <!-- Precision recessed command bar slot -->
+  <rect x="44" y="96" width="168" height="64" rx="18" fill="url(#slot-a)" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2"/>
 
-  <!-- cream keycap -->
-  <rect x="44" y="40" width="168" height="134" rx="32" fill="url(#a5-skirt)"/>
-  <rect x="60" y="48" width="136" height="100" rx="24" fill="url(#a5-top)"/>
-  <path d="M 80 50 L 176 50" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Braun signal-orange spark/caret -->
+  <rect x="64" y="112" width="14" height="32" rx="4" fill="#F05A28"/>
 
-  <!-- dye-sub legend -->
-  <path d="M 98 80 L 118 96 L 98 112" fill="none" stroke="#2B2A27" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="128" y1="112" x2="156" y2="112" stroke="#F97316" stroke-width="10" stroke-linecap="round"/>
+  <!-- Subtle minimalist input bar indicator (balanced Swiss proportion) -->
+  <rect x="94" y="121" width="90" height="14" rx="7" fill="#E6E7EB" fill-opacity="0.9"/>
+
+  <!-- Tiny precision detent notch on top-right corner (Dieter Rams detail) -->
+  <circle cx="192" cy="60" r="6" fill="#F05A28" fill-opacity="0.92"/>
 </svg>

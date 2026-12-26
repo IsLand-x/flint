@@ -22,7 +22,7 @@ export interface FaqItem {
 
 export interface ComparisonRow {
   criterion: string;
-  octo: string;
+  flint: string;
   powertoys: string;
   raycast: string;
   flow: string;
@@ -52,14 +52,26 @@ export interface Dictionary {
     primaryCta: string;
     secondaryCta: string;
     installNote: string;
-    demoPlaceholder: string;
+    demoQuery: string;
     demoHint: string;
-    demoItems: Array<{ name: string; sub: string; badge: string }>;
+    demoSectionLabel: string;
+    demoItems: Array<{ icon: string; name: string; sub: string; badge: string }>;
+    demoFooterOpen: string;
+    demoFooterQuickLook: string;
+    demoFooterActions: string;
     statsTitle: string;
     stats: StatItem[];
     featuresTitle: string;
     featuresSubtitle: string;
-    features: FeatureItem[];
+    bento: {
+      quicklook: FeatureItem;
+      bookmarks: FeatureItem;
+      files: FeatureItem;
+      clipboard: FeatureItem;
+      buffer: FeatureItem;
+      snippetsCalc: FeatureItem;
+      i18nThemes: FeatureItem;
+    };
     shortcutsTitle: string;
     shortcuts: ShortcutItem[];
     privacyTitle: string;
@@ -78,7 +90,7 @@ export interface Dictionary {
     subtitle: string;
     tableHeaders: {
       criterion: string;
-      octo: string;
+      flint: string;
       powertoys: string;
       raycast: string;
       flow: string;

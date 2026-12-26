@@ -10,7 +10,7 @@ interface Props {
 const { locale } = Astro.props;
 const dict = getDictionary(locale);
 const c = dict.comparison;
-const site = Astro.site ?? new URL('https://octo-launcher.dev');
+const site = Astro.site ?? new URL('https://flint-launcher.dev');
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -41,11 +41,14 @@ const breadcrumbSchema = {
 >
   <section class="section">
     <div class="container">
-      <span class="eyebrow">{c.eyebrow}</span>
-      <h1 style="margin: 16px 0 12px; font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.15; letter-spacing: -0.03em; max-width: 780px;">
+      <span class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        {c.eyebrow}
+      </span>
+      <h1 style="margin: 18px 0 14px; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.12; letter-spacing: -0.03em; max-width: 800px; color: #ffffff;">
         {c.h1}
       </h1>
-      <p style="margin: 0 0 32px; color: var(--text-muted); max-width: 700px; font-size: 1.05rem;">
+      <p style="margin: 0 0 36px; color: var(--text-muted); max-width: 700px; font-size: 1.05rem;">
         {c.subtitle}
       </p>
 
@@ -54,7 +57,7 @@ const breadcrumbSchema = {
           <thead>
             <tr>
               <th>{c.tableHeaders.criterion}</th>
-              <th class="col-highlight">{c.tableHeaders.octo}</th>
+              <th class="col-highlight">{c.tableHeaders.flint}</th>
               <th>{c.tableHeaders.powertoys}</th>
               <th>{c.tableHeaders.raycast}</th>
               <th>{c.tableHeaders.flow}</th>
@@ -64,7 +67,7 @@ const breadcrumbSchema = {
             {c.rows.map((row) => (
               <tr>
                 <td><strong>{row.criterion}</strong></td>
-                <td class="col-highlight">{row.octo}</td>
+                <td class="col-highlight">{row.flint}</td>
                 <td>{row.powertoys}</td>
                 <td>{row.raycast}</td>
                 <td>{row.flow}</td>

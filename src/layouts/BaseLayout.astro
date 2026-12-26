@@ -21,7 +21,7 @@ interface Props {
 const { locale, slug = '', title, description, jsonLd = [] } = Astro.props;
 const dict = getDictionary(locale);
 const meta = LOCALE_META[locale];
-const site = Astro.site ?? new URL('https://octo-launcher.dev');
+const site = Astro.site ?? new URL('https://flint-launcher.dev');
 const canonicalUrl = `${site.origin}${localizePath(locale, slug)}`;
 const hreflangs = getHreflangLinks(site, slug);
 const ogImage = `${site.origin}/og-image.svg`;
@@ -70,7 +70,7 @@ const hasAnalytics = Boolean(umamiWebsiteId || cfBeaconToken || plausibleDomain)
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <meta name="theme-color" content="#151412" />
+    <meta name="theme-color" content="#070709" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_CONFIG.brandName} />
@@ -110,7 +110,7 @@ const hasAnalytics = Boolean(umamiWebsiteId || cfBeaconToken || plausibleDomain)
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href={localizePath(locale)}>
-          <img src="/favicon.svg" alt="Octo logo" width="28" height="28" />
+          <img src="/favicon.svg" alt="Flint logo" width="28" height="28" />
           <span>{SITE_CONFIG.brandName}</span>
         </a>
 
@@ -181,7 +181,7 @@ const hasAnalytics = Boolean(umamiWebsiteId || cfBeaconToken || plausibleDomain)
         <div class="footer-grid">
           <div>
             <a class="brand" href={localizePath(locale)}>
-              <img src="/favicon.svg" alt="Octo logo" width="24" height="24" />
+              <img src="/favicon.svg" alt="Flint logo" width="24" height="24" />
               <span>{SITE_CONFIG.brandName}</span>
             </a>
             <p style="margin: 12px 0 0; color: var(--text-muted); font-size: 0.9rem; max-width: 340px;">

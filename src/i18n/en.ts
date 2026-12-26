@@ -2,7 +2,7 @@ import type { Dictionary } from './types';
 
 export const en: Dictionary = {
   nav: {
-    home: 'Home',
+    home: 'Overview',
     comparison: 'Compare',
     benchmarks: 'Benchmarks',
     download: 'Download',
@@ -10,123 +10,133 @@ export const en: Dictionary = {
     languageLabel: 'Language',
   },
   home: {
-    metaTitle: 'Octo — Native Windows 11 App Launcher & Alfred Alternative (Rust + GPUI)',
+    metaTitle: 'Flint — Native Windows 11 App Launcher & Quick Look (Rust + GPUI)',
     metaDescription:
-      'Instant keyboard-first Windows app launcher built in Rust + GPUI. Under 30 ms wake, under 30 MB RAM, Everything file search, clipboard history, snippets, 100% local and portable.',
-    eyebrow: 'Rust + GPUI · DirectX 11 Native · Windows 10 & 11',
-    h1: 'The instant, local-first app launcher for Windows.',
+      'Instant keyboard-first Windows launcher with built-in Quick Look, 10-browser bookmarks, UFFS/Everything search, and clipboard history. Rust + GPUI, <30ms wake, <30MB RAM, 100% local.',
+    eyebrow: 'Flint v0.2.0 · Rust + GPUI · DirectX 11 Native',
+    h1: 'Your shortcut to everything on Windows.',
     subtitle:
-      'Press Alt + Space to launch apps, search files with Everything, recall clipboard history, expand snippets, and calculate — with <30 ms wake latency, <30 MB RAM, and zero cloud accounts.',
+      'Launch apps, preview any file with Space (Quick Look), search bookmarks across 10 browsers, find NTFS files in milliseconds, and recall your clipboard — in <30 ms and <30 MB RAM.',
     primaryCta: 'Download for Windows',
-    secondaryCta: 'Compare with Alternatives',
-    installNote: 'Free · No admin rights required · Portable ZIP & SHA-256 checksums included',
-    demoPlaceholder: 'Search apps, files, clipboard, =calc, or web…',
+    secondaryCta: 'Compare Alternatives',
+    installNote: 'Free · Windows 10 & 11 (x64) · No admin rights · Portable ZIP & SHA-256 included',
+    demoQuery: 'report',
     demoHint: 'Alt + Space',
+    demoSectionLabel: 'Instant Results · Frecency & Quick Look',
     demoItems: [
-      { name: 'Visual Studio Code', sub: 'Application · Frecency #1', badge: 'Alt+1' },
-      { name: 'Everything: quarterly-report.pdf', sub: 'C:\\Users\\Work\\Docs\\quarterly-report.pdf', badge: 'Alt+2' },
-      { name: '= 149 EUR in USD', sub: 'Calculator · Enter to copy result', badge: 'Alt+3' },
-      { name: 'Clipboard History (Text & Screenshots)', sub: 'Win + Alt + C · Dual-pane preview', badge: 'Alt+4' },
+      { icon: 'QL', name: 'quarterly-report.pdf', sub: 'UFFS · Press Space for native WinRT Quick Look', badge: 'Space' },
+      { icon: 'BM', name: 'GitHub · Flint Releases', sub: 'Edge & Chrome Bookmarks · github.com/IsLand-x/octo', badge: 'Alt+2' },
+      { icon: 'CB', name: 'Clipboard History (Text & Screenshots)', sub: 'Win + Alt + C · Dual-pane preview, skips password managers', badge: 'Alt+3' },
+      { icon: '=', name: '= 149 EUR in USD', sub: 'Inline Calculator · Enter to copy result', badge: 'Alt+4' },
     ],
-    statsTitle: 'Built for zero-lag muscle memory',
+    demoFooterOpen: 'Open',
+    demoFooterQuickLook: 'Quick Look',
+    demoFooterActions: 'Actions',
+    statsTitle: 'Engineered for sub-frame speed',
     stats: [
-      { value: '< 30 ms', label: 'Hotkey Wake', detail: 'Resident hidden window on DirectX 11' },
-      { value: '< 16 ms', label: 'Keystroke to Frame', detail: 'Non-blocking background indexing' },
-      { value: '< 30 MB', label: 'Idle Memory', detail: 'No Electron, no WebView, no bloat' },
-      { value: '100%', label: 'Local-First', detail: 'No account, no subscription, portable ZIP' },
+      { value: '< 30 ms', label: 'Hotkey Wake', detail: 'Resident DirectX 11 GPU window' },
+      { value: '< 16 ms', label: 'Keystroke to Frame', detail: 'Non-blocking worker architecture' },
+      { value: '< 30 MB', label: 'Idle Memory', detail: 'No Electron, no WebView, no .NET CLR' },
+      { value: '100%', label: 'Local-First', detail: 'Zero accounts, zero telemetry, portable' },
     ],
-    featuresTitle: 'Everything you expect from Alfred or Spotlight — native to Windows',
+    featuresTitle: 'Everything Windows power users miss from macOS — built natively',
     featuresSubtitle:
-      'Designed for developers and keyboard-first power users who want speed, predictability, and privacy.',
-    features: [
-      {
-        tag: 'Launch & Frecency',
-        title: 'Fuzzy App Search That Learns',
+      'One compiled Rust binary that replaces your launcher, Quick Look tool, clipboard manager, and bookmark search.',
+    bento: {
+      quicklook: {
+        tag: 'Built-In Quick Look · Space',
+        title: 'Press Space to preview anything — right in File Explorer',
         description:
-          'Powered by nucleo fuzzy matching with persistent frecency ranking so your daily apps stay at the top after a few keystrokes.',
+          'Native macOS-style Quick Look without installing another app. Previews PDFs (WinRT), Excel/CSV, Word & PowerPoint, Markdown, syntax-highlighted code (syntect), images, audio/video, ZIP archives, and folders — without ever locking files.',
       },
-      {
-        tag: 'Files & Navigation',
-        title: 'Everything (es.exe) + Directory Browsing',
+      bookmarks: {
+        tag: '10 Browsers + Smart URL Memory',
+        title: 'Unified Browser Bookmarks & Ephemeral URLs',
         description:
-          'Automatically integrates with voidtools Everything for instant NTFS search, plus keyboard-driven folder browsing and wildcard filtering.',
+          'Search bookmarks across Edge, Chrome, Brave, Firefox, Vivaldi, Opera/GX, Zen, Dia, Ardia, and Yandex. Typed domains and localhost URLs are remembered temporarily with configurable auto-expiry.',
       },
-      {
-        tag: 'Clipboard',
-        title: 'Dual-Pane Clipboard History',
+      files: {
+        tag: 'Triple-Engine File Search',
+        title: 'UFFS, Everything (es.exe) & Local Fallback',
         description:
-          'Capture text and screenshots locally, skip password managers automatically, and paste straight back into the previous window with Enter.',
+          'Supports Rust NTFS MFT indexing (UFFS), voidtools Everything, and automatic local directory fallback — plus keyboard folder traversal with ~ and \\.',
       },
-      {
-        tag: 'Workflow',
+      clipboard: {
+        tag: 'Dual-Pane Clipboard',
+        title: 'Text & Screenshot History',
+        description:
+          'Press Win + Alt + C to browse copied text and screenshots locally, automatically exclude password managers, and paste directly back with Enter.',
+      },
+      buffer: {
+        tag: 'Alfred-Style Workflow',
         title: 'File Buffer & Universal Actions',
         description:
-          'Stage multiple files with Alt + Up, then press Right Arrow to open, reveal in Explorer, launch a terminal, copy paths, or run as admin.',
+          'Stage multiple files with Alt + ↑, then press → to open, reveal in Explorer, open a terminal, copy paths, or run as administrator.',
       },
-      {
-        tag: 'Snippets & Calc',
-        title: 'Dynamic Snippets, Calculator & Units',
+      snippetsCalc: {
+        tag: 'Snippets, Calc & System',
+        title: 'Dynamic Placeholders, Inline Math & Controls',
         description:
-          'Expand {date}, {time}, or {clipboard} snippets and evaluate math, hex/binary, or unit conversions inline with fend-core.',
+          'Expand {date}, {time}, and {clipboard} snippets, evaluate math and unit conversions inline, or trigger lock, sleep, and scheduled shutdown.',
       },
-      {
-        tag: 'System & Themes',
-        title: 'System Commands & Native Themes',
+      i18nThemes: {
+        tag: '6 Built-In Locales & Themes',
+        title: 'Native European & Chinese UI Out of the Box',
         description:
-          'Lock, sleep, schedule shutdown, empty Recycle Bin, hot-reload TOML config, and switch between Dark, Light, Nord, and Catppuccin themes.',
+          'Compiles English, German, French, Spanish, Simplified & Traditional Chinese directly into the binary with auto system detection plus Dark, Light, Nord, and Catppuccin themes.',
       },
-    ],
-    shortcutsTitle: 'Designed around a single, consistent keymap',
+    },
+    shortcutsTitle: 'One consistent keymap for everything',
     shortcuts: [
-      { keys: ['Alt', 'Space'], action: 'Toggle Octo anywhere' },
+      { keys: ['Alt', 'Space'], action: 'Toggle Flint anywhere' },
+      { keys: ['Space'], action: 'Quick Look selected file in Explorer or Flint' },
       { keys: ['Win', 'Alt', 'C'], action: 'Open dual-pane clipboard history' },
-      { keys: ['Alt', '1–9'], action: 'Trigger any visible result immediately' },
+      { keys: ['Alt', '1–9'], action: 'Launch any visible result immediately' },
       { keys: ['Tab', '→'], action: 'Open Universal Actions or complete path' },
-      { keys: ['Alt', '↑'], action: 'Add selected item to File Buffer' },
-      { keys: ['Esc'], action: 'Clear query, step back, or hide' },
+      { keys: ['Alt', '↑'], action: 'Stage file into File Buffer' },
     ],
     privacyTitle: 'Zero accounts. Zero telemetry. Fully portable.',
     privacyBody:
-      'Your launcher sees every app you open, every file you search, and everything you copy. Octo keeps all configuration, clipboard history, and frecency data strictly on your machine.',
+      'Your launcher touches every app, file, bookmark, and clipboard entry you use. Flint keeps 100% of your configuration, history, and frecency data strictly on your machine.',
     privacyBullets: [
-      'No mandatory cloud account or subscription wall',
-      'Installs to %LOCALAPPDATA% without administrator privileges',
-      'Portable ZIP edition + SHA256SUMS.txt for reproducible verification',
-      'Password-manager window blacklist protects sensitive clipboard entries',
+      'No cloud account, no sign-in wall, no monthly subscription',
+      'Installs to %LOCALAPPDATA%\\Programs\\Flint without admin rights',
+      'Standalone Portable ZIP + SHA256SUMS.txt on every release',
+      'Automatic password-manager window blacklist for clipboard safety',
     ],
     faqTitle: 'Frequently Asked Questions',
     faqs: [
       {
-        q: 'How is Octo different from PowerToys Run / Command Palette?',
-        a: 'Octo is written in Rust with GPUI (DirectX 11 GPU rendering) rather than .NET/WinUI. It targets under 30 MB idle RAM and under 30 ms wake time without memory leaks or UI stutter, and includes built-in Clipboard History, File Buffer, Snippets, and Everything integration.',
+        q: 'How is Flint different from PowerToys Run / Command Palette and Raycast?',
+        a: 'Flint is written in pure Rust + GPUI (DirectX 11), targeting <30 MB idle RAM and <30 ms wake with zero cloud account or subscription. Unlike other launchers, it also ships with native Explorer Quick Look (Space) and 10-browser bookmark search out of the box.',
       },
       {
-        q: 'Does Octo work as a Spotlight or Alfred alternative on Windows 11?',
-        a: 'Yes. Octo brings macOS-style keyboard-first ergonomics — fuzzy app launching, inline calculator, file navigation, File Buffer, Universal Actions, and snippets — natively to Windows 10 and Windows 11.',
+        q: 'Does Quick Look work inside Windows File Explorer too?',
+        a: 'Yes. Select any file or folder in Windows File Explorer and press Space to preview PDFs, Office docs, spreadsheets, syntax-highlighted code, images, media, or archives — using shared read handles so files are never locked.',
       },
       {
-        q: 'Do I need administrator rights or an online account to use Octo?',
-        a: 'No. The standard installer installs per-user under %LOCALAPPDATA%\\Programs\\Octo without UAC elevation, and a standalone portable ZIP is also provided on GitHub Releases.',
+        q: 'Which file search engines does Flint support?',
+        a: 'Flint supports UFFS (open-source Rust NTFS MFT engine), voidtools Everything (es.exe), and automatically falls back to local directory scanning when neither is installed.',
       },
       {
-        q: 'How does file search work?',
-        a: 'Octo automatically detects voidtools Everything (es.exe) for instant system-wide file search. If Everything is not installed, Octo gracefully falls back to local directory scanning.',
+        q: 'Do I need administrator privileges to install Flint?',
+        a: 'No. The single-file installer installs per-user under %LOCALAPPDATA%\\Programs\\Flint without UAC prompts, and a portable ZIP archive is included with every release.',
       },
     ],
-    ctaTitle: 'Take back your Windows keyboard.',
-    ctaSubtitle: 'Download the single-file installer or portable ZIP from GitHub Releases.',
+    ctaTitle: 'Upgrade your Windows keyboard today.',
+    ctaSubtitle: 'Download Flint v0.2.0 — single-file installer or portable ZIP from GitHub Releases.',
   },
   comparison: {
-    metaTitle: 'Octo vs Alfred, Raycast, PowerToys Run & Flow Launcher — Windows Comparison',
+    metaTitle: 'Flint vs Raycast Windows, PowerToys Run & Flow Launcher — Comparison',
     metaDescription:
-      'Objective comparison of Windows app launchers: Octo (Rust + GPUI) vs PowerToys Command Palette, Raycast for Windows, and Flow Launcher across RAM, speed, privacy, and features.',
+      'Objective comparison of Windows app launchers: Flint (Rust + GPUI) vs Raycast for Windows, PowerToys Command Palette, and Flow Launcher.',
     eyebrow: 'Windows Launcher Comparison',
-    h1: 'Alfred & Spotlight alternative for Windows — without the bloat.',
+    h1: 'Raycast & Alfred ergonomics for Windows — natively in Rust.',
     subtitle:
-      'How Octo compares to PowerToys Run / Command Palette, Raycast for Windows, and Flow Launcher on native speed, memory footprint, and local-first privacy.',
+      'Compare Flint v0.2.0 against PowerToys Run / Command Palette, Raycast for Windows, and Flow Launcher across memory, Quick Look, bookmarks, and privacy.',
     tableHeaders: {
       criterion: 'Capability',
-      octo: 'Octo',
+      flint: 'Flint',
       powertoys: 'PowerToys Run / CmdPal',
       raycast: 'Raycast Windows',
       flow: 'Flow Launcher',
@@ -134,119 +144,126 @@ export const en: Dictionary = {
     rows: [
       {
         criterion: 'Tech Stack',
-        octo: 'Rust + GPUI (DirectX 11)',
+        flint: 'Rust + GPUI (DirectX 11)',
         powertoys: 'C# / .NET / WinUI',
         raycast: 'Native + Cloud Platform',
         flow: 'C# / WPF',
       },
       {
-        criterion: 'Idle RAM Footprint',
-        octo: '< 30 MB target',
+        criterion: 'Idle RAM Target',
+        flint: '< 30 MB',
         powertoys: '100–400+ MB',
         raycast: '150–350+ MB',
         flow: '~80–120 MB',
       },
       {
+        criterion: 'Built-In Quick Look (Space)',
+        flint: 'Yes (PDF, Office, Code, Media)',
+        powertoys: 'Separate Peek utility',
+        raycast: 'No Explorer Space preview',
+        flow: 'Via third-party plugin',
+      },
+      {
+        criterion: 'Browser Bookmarks',
+        flint: '10 browsers + URL history',
+        powertoys: 'Via plugin',
+        raycast: 'Via extensions',
+        flow: 'Basic Edge/Chrome/Firefox',
+      },
+      {
+        criterion: 'File Search Engine',
+        flint: 'UFFS + Everything + Local',
+        powertoys: 'Windows Search / plugin',
+        raycast: 'Built-in indexing',
+        flow: 'Everything',
+      },
+      {
         criterion: 'Account & Subscription',
-        octo: 'None · 100% Free & Local',
+        flint: 'None · 100% Free & Local',
         powertoys: 'None (Microsoft)',
         raycast: 'Account / Pro Subscription',
         flow: 'None · Open Source',
       },
       {
         criterion: 'Portable ZIP / No Admin',
-        octo: 'Yes (Installer + Portable)',
+        flint: 'Yes (Installer + Portable)',
         powertoys: 'System-wide install',
         raycast: 'Standard installer',
         flow: 'Yes',
       },
-      {
-        criterion: 'Everything File Search',
-        octo: 'Built-in (es.exe + fallback)',
-        powertoys: 'Via community plugin',
-        raycast: 'Built-in indexing',
-        flow: 'Built-in',
-      },
-      {
-        criterion: 'Clipboard History & Buffer',
-        octo: 'Dual-pane + File Buffer',
-        powertoys: 'Separate Win+V',
-        raycast: 'Built-in',
-        flow: 'Via plugin',
-      },
     ],
-    whySwitchTitle: 'Why power users switch to Octo',
+    whySwitchTitle: 'Why power users switch to Flint',
     whySwitchCards: [
       {
         title: 'From PowerToys Command Palette',
-        body: 'No sluggish transitions or multi-hundred-megabyte memory creep. Octo stays light in the background and renders directly on the GPU.',
+        body: 'Eliminate sluggish animations and memory creep. Flint stays under 30 MB, renders on DirectX 11, and bundles Quick Look and Clipboard History.',
       },
       {
         title: 'From Raycast for Windows',
-        body: 'Keep your data local with zero mandatory login, zero monthly subscription, and a portable ZIP you can carry to any workstation.',
+        body: 'Keep every query, bookmark, and clipboard item 100% local with no login wall, no monthly subscription, and a portable ZIP.',
       },
       {
         title: 'From Flow Launcher',
-        body: 'Enjoy 60/120 Hz GPU-accelerated responsiveness, Alfred-style File Buffer & Universal Actions, and zero runtime setup.',
+        body: 'Move to native 60/120 Hz GPU rendering, built-in Quick Look across 10+ file formats, and UFFS + Everything file search.',
       },
     ],
-    backHome: '← Back to Octo Overview',
+    backHome: '← Back to Flint Overview',
   },
   benchmarks: {
-    metaTitle: 'Octo Performance Benchmarks & Rust + GPUI Architecture',
+    metaTitle: 'Flint Performance Benchmarks & Rust + GPUI Architecture',
     metaDescription:
-      'Architectural performance targets and methodology for Octo on Windows: <30 ms wake latency, <16 ms keystroke-to-frame, <30 MB idle RAM, and non-blocking indexing.',
+      'Architectural performance targets for Flint on Windows: <30 ms wake, <16 ms keystroke-to-frame, <30 MB idle RAM, non-locking Quick Look, and zero UI-thread I/O.',
     eyebrow: 'Engineering & Performance',
     h1: 'Built for sub-frame latency on Windows.',
     subtitle:
-      'Every architectural decision in Octo optimizes for one metric: the milliseconds between pressing Alt + Space and executing your intent.',
+      'Every architectural choice in Flint optimizes the milliseconds between pressing Alt + Space (or Space for Quick Look) and seeing the rendered frame.',
     targetsTitle: 'Engineering Performance Targets',
     metrics: [
       {
         metric: 'Hotkey Wake Latency',
         target: '< 30 ms',
-        note: 'Hidden resident window avoids cold process startup on every invocation.',
+        note: 'Hidden resident GPUI window eliminates cold process startup.',
       },
       {
         metric: 'Keystroke-to-Frame',
         target: '< 16 ms',
-        note: 'Matches 60 Hz frame budget; generation_id cancels stale background queries.',
+        note: 'Fits a 60 Hz frame budget; generation_id discards stale results immediately.',
       },
       {
         metric: 'Idle Resident Memory',
         target: '< 30 MB',
-        note: 'Compiled Rust binary with DirectX 11 GPUI — no embedded Chromium or .NET CLR.',
+        note: 'Compiled Rust + DirectX 11 binary — zero Chromium or .NET overhead.',
       },
       {
         metric: 'UI Thread Blocking I/O',
         target: '0 ms',
-        note: 'All file scanning, Everything queries, and registry reads run off the UI thread.',
+        note: 'UFFS, Everything, bookmark parsing, and Quick Look decoding run off-thread.',
       },
     ],
-    architectureTitle: 'How Octo stays fast under load',
+    architectureTitle: 'How Flint stays fast under load',
     architecturePoints: [
       {
         title: 'Strict UI / Worker Isolation',
-        body: 'The GPUI render loop never performs synchronous disk I/O or subprocess calls. Each keystroke increments a generation_id so outdated provider results are discarded immediately.',
+        body: 'The GPUI render thread never executes synchronous disk I/O or subprocess calls. Every keystroke bumps a generation_id to drop outdated queries.',
       },
       {
-        title: 'DirectX 11 GPU Rendering',
-        body: 'GPUI renders text and UI primitives on the GPU with crisp high-DPI scaling and multi-monitor cursor-aware placement.',
+        title: 'Native WinRT & MediaFoundation',
+        body: 'Quick Look decodes PDFs via Windows.Data.Pdf, spreadsheets via calamine, and code via syntect using shared-read handles that never lock files.',
       },
       {
         title: 'Nucleo Fuzzy Matching + Frecency',
-        body: 'Uses the same high-throughput nucleo matcher built for Helix editor, combined with time-decayed frecency persisted locally.',
+        body: 'Combines Helix’s high-throughput nucleo-matcher with locally persisted time-decayed frecency across apps, bookmarks, and commands.',
       },
     ],
     reproduceTitle: 'Build & Verify Locally',
     reproduceIntro:
-      'Inspect the source and build a release binary on Windows with Rust (stable-x86_64-pc-windows-msvc) and VS Build Tools:',
-    backHome: '← Back to Octo Overview',
+      'Build a release binary of Flint on Windows using Rust (stable-x86_64-pc-windows-msvc) and VS Build Tools:',
+    backHome: '← Back to Flint Overview',
   },
   footer: {
-    tagline: 'Native Windows app launcher built with Rust + GPUI. Fast, keyboard-first, and local-first.',
+    tagline: 'Native Windows app launcher & Quick Look built with Rust + GPUI. Fast, keyboard-first, and 100% local.',
     languagesHeading: 'Languages',
     linksHeading: 'Resources',
-    licenseNote: 'Octo for Windows 10 & 11 (x64).',
+    licenseNote: 'Flint v0.2.0 for Windows 10 & 11 (x64).',
   },
 };

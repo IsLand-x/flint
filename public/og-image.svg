@@ -1,23 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#191816"/>
-      <stop offset="100%" stop-color="#272522"/>
+    <radialGradient id="glow" cx="50%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#F05A28" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#F05A28" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#070709" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14151A"/>
+      <stop offset="100%" stop-color="#0D0E12"/>
     </linearGradient>
-    <linearGradient id="key" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FBF7EE"/>
-      <stop offset="100%" stop-color="#E8DFCE"/>
+    <linearGradient id="icon-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#27292E"/>
+      <stop offset="100%" stop-color="#191B1E"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <circle cx="980" cy="140" r="240" fill="#F97316" opacity="0.10"/>
-  <rect x="76" y="76" width="1048" height="478" rx="32" fill="#21201D" stroke="#3A3834" stroke-width="2"/>
-  <rect x="128" y="132" width="88" height="88" rx="22" fill="url(#key)"/>
-  <path d="M 152 158 L 168 171 L 152 184" fill="none" stroke="#23221F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="176" y1="184" x2="196" y2="184" stroke="#F97316" stroke-width="6" stroke-linecap="round"/>
-  <text x="242" y="178" fill="#FBF7EE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="44" font-weight="700">Octo</text>
-  <text x="242" y="214" fill="#B5AFA2" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22">Native Windows App Launcher · Rust + GPUI</text>
-  <text x="128" y="318" fill="#FBF7EE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="54" font-weight="700">Instant Windows Launcher.</text>
-  <text x="128" y="384" fill="#F97316" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="54" font-weight="700">&lt;30ms Wake · &lt;30MB RAM.</text>
-  <text x="128" y="468" fill="#C9C3B5" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26">100% Local-First · No Account · Portable ZIP · DirectX 11 GPU Rendering</text>
+  <rect width="1200" height="630" fill="#070709"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="72" y="72" width="1056" height="486" rx="28" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="2"/>
+
+  <!-- Flint Icon -->
+  <rect x="124" y="124" width="84" height="84" rx="20" fill="url(#icon-bg)" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+  <rect x="136" y="153" width="60" height="26" rx="7" fill="#111214" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <rect x="144" y="160" width="6" height="12" rx="2" fill="#F05A28"/>
+  <rect x="156" y="163" width="32" height="6" rx="3" fill="#E6E7EB" fill-opacity="0.9"/>
+  <circle cx="192" cy="140" r="3" fill="#F05A28"/>
+
+  <text x="232" y="166" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="42" font-weight="700" letter-spacing="-1">Flint</text>
+  <text x="232" y="202" fill="#9A9CA6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21">Windows App Launcher &amp; Quick Look · Rust + GPUI</text>
+
+  <text x="124" y="314" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.5">Your shortcut to everything</text>
+  <text x="124" y="382" fill="#F05A28" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.5">on Windows 11.</text>
+
+  <text x="124" y="468" fill="#B4B6C0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24">&lt;30ms Wake · &lt;30MB RAM · Quick Look · 10-Browser Bookmarks · UFFS &amp; Everything · 100% Local</text>
 </svg>

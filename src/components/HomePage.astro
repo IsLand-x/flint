@@ -23,6 +23,10 @@ const faqSchema = {
     },
   })),
 };
+
+const quicklookFormats = ['PDF', 'DOCX', 'XLSX / CSV', 'PPTX', 'Markdown', 'Code (syntect)', 'Images', 'Video / Audio', 'ZIP'];
+const browsers = ['Edge', 'Chrome', 'Brave', 'Firefox', 'Vivaldi', 'Opera / GX', 'Zen', 'Dia', 'Ardia', 'Yandex'];
+const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文', '繁體中文'];
 ---
 
 <BaseLayout
@@ -34,7 +38,10 @@ const faqSchema = {
 >
   <section class="hero">
     <div class="container">
-      <span class="eyebrow">{h.eyebrow}</span>
+      <span class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        {h.eyebrow}
+      </span>
       <h1>{h.h1}</h1>
       <p class="hero-sub">{h.subtitle}</p>
       <div class="hero-actions">
@@ -55,29 +62,49 @@ const faqSchema = {
       </div>
       <p class="install-note">{h.installNote}</p>
 
-      <div class="launcher-mock" aria-label="Octo launcher preview">
-        <div class="launcher-input">
-          <span>{h.demoPlaceholder}</span>
-          <kbd>{h.demoHint}</kbd>
+      <div class="launcher-stage">
+        <div class="launcher-mock" aria-label="Flint command bar preview">
+          <div class="launcher-input">
+            <div class="launcher-query">
+              <span class="launcher-caret" aria-hidden="true"></span>
+              <span>{h.demoQuery}</span>
+            </div>
+            <kbd>{h.demoHint}</kbd>
+          </div>
+          <div class="launcher-section-label">{h.demoSectionLabel}</div>
+          <ul class="launcher-list">
+            {h.demoItems.map((item) => (
+              <li>
+                <div class="launcher-item-left">
+                  <span class="item-dot" aria-hidden="true">{item.icon}</span>
+                  <div style="min-width: 0;">
+                    <div class="launcher-item-title">{item.name}</div>
+                    <div class="launcher-item-sub">{item.sub}</div>
+                  </div>
+                </div>
+                <kbd>{item.badge}</kbd>
+              </li>
+            ))}
+          </ul>
+          <div class="launcher-footer">
+            <span class="launcher-footer-brand">
+              <img src="/favicon.svg" alt="" width="16" height="16" style="border-radius: 4px;" />
+              Flint v{SITE_CONFIG.version}
+            </span>
+            <div class="launcher-footer-actions">
+              <span>{h.demoFooterOpen} <kbd>↵</kbd></span>
+              <span>{h.demoFooterQuickLook} <kbd>Space</kbd></span>
+              <span>{h.demoFooterActions} <kbd>Tab</kbd></span>
+            </div>
+          </div>
         </div>
-        <ul class="launcher-list">
-          {h.demoItems.map((item) => (
-            <li>
-              <div>
-                <div class="launcher-item-title">{item.name}</div>
-                <div class="launcher-item-sub">{item.sub}</div>
-              </div>
-              <kbd>{item.badge}</kbd>
-            </li>
-          ))}
-        </ul>
       </div>
     </div>
   </section>
 
   <section class="section-tight" aria-labelledby="stats-heading">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header centered">
         <h2 id="stats-heading">{h.statsTitle}</h2>
       </div>
       <div class="grid-4">
@@ -94,18 +121,120 @@ const faqSchema = {
 
   <section class="section" aria-labelledby="features-heading">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header centered">
         <h2 id="features-heading">{h.featuresTitle}</h2>
         <p>{h.featuresSubtitle}</p>
       </div>
-      <div class="grid-3">
-        {h.features.map((f) => (
-          <article class="card">
-            <span class="feature-tag">{f.tag}</span>
-            <h3>{f.title}</h3>
-            <p>{f.description}</p>
-          </article>
-        ))}
+
+      <div class="bento-grid">
+        <!-- Row 1: Featured Quick Look (7 cols) + 10-Browser Bookmarks (5 cols) -->
+        <article class="bento-card featured span-7">
+          <div>
+            <span class="feature-tag">{h.bento.quicklook.tag}</span>
+            <h3>{h.bento.quicklook.title}</h3>
+            <p>{h.bento.quicklook.description}</p>
+          </div>
+          <div class="mini-preview" aria-hidden="true">
+            <div class="mini-preview-head">
+              <span>Quick Look · src/quicklook/preview.rs</span>
+              <span>Non-locking · FILE_SHARE_DELETE</span>
+            </div>
+            <div><span class="code-kw">pub enum</span> <span class="code-fn">PreviewBody</span> &#123;</div>
+            <div>&nbsp;&nbsp;Pdf, Spreadsheet, WordDoc, Presentation, Code, Media</div>
+            <div>&#125; <span class="code-cm">// Press Space in File Explorer or Flint</span></div>
+          </div>
+          <div class="pill-row">
+            {quicklookFormats.map((fmt) => (
+              <span class="pill pill-accent">{fmt}</span>
+            ))}
+          </div>
+        </article>
+
+        <article class="bento-card span-5">
+          <div>
+            <span class="feature-tag">{h.bento.bookmarks.tag}</span>
+            <h3>{h.bento.bookmarks.title}</h3>
+            <p>{h.bento.bookmarks.description}</p>
+          </div>
+          <div class="pill-row">
+            {browsers.map((b) => (
+              <span class="pill">{b}</span>
+            ))}
+          </div>
+          <div class="mini-preview" aria-hidden="true">
+            <div class="mini-preview-head">
+              <span>Recent URL Memory</span>
+              <span>Auto-expire: 7d</span>
+            </div>
+            <div><span class="code-str">localhost:4321</span> · <span class="code-fn">github.com/IsLand-x/octo</span></div>
+          </div>
+        </article>
+
+        <!-- Row 2: 3 equal Bento cards (4 + 4 + 4) -->
+        <article class="bento-card span-4">
+          <div>
+            <span class="feature-tag">{h.bento.files.tag}</span>
+            <h3>{h.bento.files.title}</h3>
+            <p>{h.bento.files.description}</p>
+          </div>
+          <div class="pill-row">
+            <span class="pill pill-accent">UFFS (Rust MFT)</span>
+            <span class="pill">Everything es.exe</span>
+            <span class="pill">~ / \ Nav</span>
+          </div>
+        </article>
+
+        <article class="bento-card span-4">
+          <div>
+            <span class="feature-tag">{h.bento.clipboard.tag}</span>
+            <h3>{h.bento.clipboard.title}</h3>
+            <p>{h.bento.clipboard.description}</p>
+          </div>
+          <div class="pill-row">
+            <span class="pill"><kbd>Win</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></span>
+            <span class="pill">Text &amp; PNG</span>
+          </div>
+        </article>
+
+        <article class="bento-card span-4">
+          <div>
+            <span class="feature-tag">{h.bento.buffer.tag}</span>
+            <h3>{h.bento.buffer.title}</h3>
+            <p>{h.bento.buffer.description}</p>
+          </div>
+          <div class="pill-row">
+            <span class="pill"><kbd>Alt</kbd> + <kbd>↑</kbd></span>
+            <span class="pill"><kbd>→</kbd> Actions</span>
+          </div>
+        </article>
+
+        <!-- Row 3: 2 equal Bento cards (6 + 6) -->
+        <article class="bento-card span-6">
+          <div>
+            <span class="feature-tag">{h.bento.snippetsCalc.tag}</span>
+            <h3>{h.bento.snippetsCalc.title}</h3>
+            <p>{h.bento.snippetsCalc.description}</p>
+          </div>
+          <div class="pill-row">
+            <span class="pill">&#123;date&#125;</span>
+            <span class="pill">&#123;time&#125;</span>
+            <span class="pill">&#123;clipboard&#125;</span>
+            <span class="pill">= 149 EUR in USD</span>
+          </div>
+        </article>
+
+        <article class="bento-card span-6">
+          <div>
+            <span class="feature-tag">{h.bento.i18nThemes.tag}</span>
+            <h3>{h.bento.i18nThemes.title}</h3>
+            <p>{h.bento.i18nThemes.description}</p>
+          </div>
+          <div class="pill-row">
+            {appLocales.map((l) => (
+              <span class="pill">{l}</span>
+            ))}
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -167,7 +296,7 @@ const faqSchema = {
         <p>{h.ctaSubtitle}</p>
         <div class="hero-actions">
           <a
-            class="btn btn-primary plausible-event-name=download_click"
+            class="btn btn-accent plausible-event-name=download_click"
             href={SITE_CONFIG.releasesUrl}
             rel="noopener noreferrer"
             target="_blank"
