@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG, localizePath, type Locale } from '../i18n/config';
+import { getDictionary } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const h = dict.home;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: h.faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  locale={locale}
+  slug=""
+  title={h.metaTitle}
+  description={h.metaDescription}
+  jsonLd={[faqSchema]}
+>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">{h.eyebrow}</span>
+      <h1>{h.h1}</h1>
+      <p class="hero-sub">{h.subtitle}</p>
+      <div class="hero-actions">
+        <a
+          class="btn btn-primary"
+          href={SITE_CONFIG.releasesUrl}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {h.primaryCta}
+        </a>
+        <a class="btn btn-secondary" href={localizePath(locale, 'alfred-alternative-windows')}>
+          {h.secondaryCta}
+        </a>
+      </div>
+      <p class="install-note">{h.installNote}</p>
+
+      <div class="launcher-mock" aria-label="Octo launcher preview">
+        <div class="launcher-input">
+          <span>{h.demoPlaceholder}</span>
+          <kbd>{h.demoHint}</kbd>
+        </div>
+        <ul class="launcher-list">
+          {h.demoItems.map((item) => (
+            <li>
+              <div>
+                <div class="launcher-item-title">{item.name}</div>
+                <div class="launcher-item-sub">{item.sub}</div>
+              </div>
+              <kbd>{item.badge}</kbd>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="stats-heading">
+    <div class="container">
+      <div class="section-header">
+        <h2 id="stats-heading">{h.statsTitle}</h2>
+      </div>
+      <div class="grid-4">
+        {h.stats.map((s) => (
+          <div class="card">
+            <div class="stat-value">{s.value}</div>
+            <div class="stat-label">{s.label}</div>
+            <div class="stat-detail">{s.detail}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features-heading">
+    <div class="container">
+      <div class="section-header">
+        <h2 id="features-heading">{h.featuresTitle}</h2>
+        <p>{h.featuresSubtitle}</p>
+      </div>
+      <div class="grid-3">
+        {h.features.map((f) => (
+          <article class="card">
+            <span class="feature-tag">{f.tag}</span>
+            <h3>{f.title}</h3>
+            <p>{f.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="shortcuts-heading">
+    <div class="container">
+      <div class="section-header">
+        <h2 id="shortcuts-heading">{h.shortcutsTitle}</h2>
+      </div>
+      <div class="grid-2">
+        {h.shortcuts.map((sc) => (
+          <div class="shortcut-row">
+            <div class="shortcut-keys">
+              {sc.keys.map((k) => (
+                <kbd>{k}</kbd>
+              ))}
+            </div>
+            <span class="shortcut-action">{sc.action}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="privacy-heading">
+    <div class="container">
+      <div class="panel">
+        <h2 id="privacy-heading">{h.privacyTitle}</h2>
+        <p>{h.privacyBody}</p>
+        <ul class="check-list">
+          {h.privacyBullets.map((b) => (
+            <li>{b}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="faq-heading">
+    <div class="container">
+      <div class="section-header">
+        <h2 id="faq-heading">{h.faqTitle}</h2>
+      </div>
+      <div class="faq-list">
+        {h.faqs.map((item, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <h2>{h.ctaTitle}</h2>
+        <p>{h.ctaSubtitle}</p>
+        <div class="hero-actions">
+          <a
+            class="btn btn-primary"
+            href={SITE_CONFIG.releasesUrl}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {h.primaryCta}
+          </a>
+          <a class="btn btn-secondary" href={localizePath(locale, 'benchmarks')}>
+            {dict.nav.benchmarks}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

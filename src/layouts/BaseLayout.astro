@@ -1,0 +1,211 @@
+---
+import '../styles/global.css';
+import {
+  LOCALES,
+  LOCALE_META,
+  SITE_CONFIG,
+  getHreflangLinks,
+  localizePath,
+  type Locale,
+} from '../i18n/config';
+import { getDictionary } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  slug?: string;
+  title: string;
+  description: string;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { locale, slug = '', title, description, jsonLd = [] } = Astro.props;
+const dict = getDictionary(locale);
+const meta = LOCALE_META[locale];
+const site = Astro.site ?? new URL('https://octo-launcher.dev');
+const canonicalUrl = `${site.origin}${localizePath(locale, slug)}`;
+const hreflangs = getHreflangLinks(site, slug);
+const ogImage = `${site.origin}/og-image.svg`;
+
+const softwareJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: SITE_CONFIG.fullTitleBrand,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: SITE_CONFIG.requirements,
+  softwareVersion: SITE_CONFIG.version,
+  inLanguage: meta.hreflang,
+  url: canonicalUrl,
+  downloadUrl: SITE_CONFIG.releasesUrl,
+  description,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'EUR',
+  },
+};
+
+const allSchemas = [softwareJsonLd, ...jsonLd];
+---
+
+<!doctype html>
+<html lang={meta.hreflang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href={canonicalUrl} />
+    {hreflangs.map((alt) => (
+      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+    ))}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="theme-color" content="#151412" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_CONFIG.brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    {LOCALES.filter((l) => l !== locale).map((l) => (
+      <meta property="og:locale:alternate" content={LOCALE_META[l].ogLocale} />
+    ))}
+    <meta property="og:image" content={ogImage} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={localizePath(locale)}>
+          <img src="/favicon.svg" alt="Octo logo" width="28" height="28" />
+          <span>{SITE_CONFIG.brandName}</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href={localizePath(locale)} aria-current={slug === '' ? 'page' : undefined}>
+            {dict.nav.home}
+          </a>
+          <a
+            href={localizePath(locale, 'alfred-alternative-windows')}
+            aria-current={slug === 'alfred-alternative-windows' ? 'page' : undefined}
+          >
+            {dict.nav.comparison}
+          </a>
+          <a
+            href={localizePath(locale, 'benchmarks')}
+            aria-current={slug === 'benchmarks' ? 'page' : undefined}
+          >
+            {dict.nav.benchmarks}
+          </a>
+          <a href={SITE_CONFIG.githubUrl} rel="noopener noreferrer" target="_blank">
+            {dict.nav.github}
+          </a>
+        </nav>
+
+        <div class="header-actions">
+          <details class="lang-menu">
+            <summary aria-label={dict.nav.languageLabel}>
+              <span>{meta.shortLabel}</span>
+              <span aria-hidden="true">▾</span>
+            </summary>
+            <div class="lang-dropdown" role="menu">
+              {LOCALES.map((loc) => (
+                <a
+                  href={localizePath(loc, slug)}
+                  hreflang={LOCALE_META[loc].hreflang}
+                  lang={LOCALE_META[loc].hreflang}
+                  aria-current={loc === locale ? 'true' : undefined}
+                >
+                  <span>{LOCALE_META[loc].nativeName}</span>
+                  <span class="lang-region">{LOCALE_META[loc].regionHint}</span>
+                </a>
+              ))}
+            </div>
+          </details>
+
+          <a
+            class="btn btn-primary btn-sm"
+            href={SITE_CONFIG.releasesUrl}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {dict.nav.download}
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href={localizePath(locale)}>
+              <img src="/favicon.svg" alt="Octo logo" width="24" height="24" />
+              <span>{SITE_CONFIG.brandName}</span>
+            </a>
+            <p style="margin: 12px 0 0; color: var(--text-muted); font-size: 0.9rem; max-width: 340px;">
+              {dict.footer.tagline}
+            </p>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">{dict.footer.linksHeading}</h2>
+            <ul class="footer-links">
+              <li><a href={localizePath(locale)}>{dict.nav.home}</a></li>
+              <li><a href={localizePath(locale, 'alfred-alternative-windows')}>{dict.nav.comparison}</a></li>
+              <li><a href={localizePath(locale, 'benchmarks')}>{dict.nav.benchmarks}</a></li>
+              <li>
+                <a href={SITE_CONFIG.releasesUrl} rel="noopener noreferrer" target="_blank">
+                  GitHub Releases
+                </a>
+              </li>
+              <li>
+                <a href={SITE_CONFIG.githubUrl} rel="noopener noreferrer" target="_blank">
+                  GitHub
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">{dict.footer.languagesHeading}</h2>
+            <ul class="footer-langs">
+              {LOCALES.map((loc) => (
+                <li>
+                  <a
+                    href={localizePath(loc, slug)}
+                    hreflang={LOCALE_META[loc].hreflang}
+                    lang={LOCALE_META[loc].hreflang}
+                    aria-current={loc === locale ? 'true' : undefined}
+                  >
+                    {LOCALE_META[loc].nativeName}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-meta">
+          <span>{dict.footer.licenseNote}</span>
+          <span>Zero cookies · Zero trackers · Pure static HTML</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

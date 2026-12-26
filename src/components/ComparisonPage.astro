@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG, localizePath, type Locale } from '../i18n/config';
+import { getDictionary } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const c = dict.comparison;
+const site = Astro.site ?? new URL('https://octo-launcher.dev');
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: dict.nav.home,
+      item: `${site.origin}${localizePath(locale)}`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: dict.nav.comparison,
+      item: `${site.origin}${localizePath(locale, 'alfred-alternative-windows')}`,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  locale={locale}
+  slug="alfred-alternative-windows"
+  title={c.metaTitle}
+  description={c.metaDescription}
+  jsonLd={[breadcrumbSchema]}
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">{c.eyebrow}</span>
+      <h1 style="margin: 16px 0 12px; font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.15; letter-spacing: -0.03em; max-width: 780px;">
+        {c.h1}
+      </h1>
+      <p style="margin: 0 0 32px; color: var(--text-muted); max-width: 700px; font-size: 1.05rem;">
+        {c.subtitle}
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>{c.tableHeaders.criterion}</th>
+              <th class="col-highlight">{c.tableHeaders.octo}</th>
+              <th>{c.tableHeaders.powertoys}</th>
+              <th>{c.tableHeaders.raycast}</th>
+              <th>{c.tableHeaders.flow}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {c.rows.map((row) => (
+              <tr>
+                <td><strong>{row.criterion}</strong></td>
+                <td class="col-highlight">{row.octo}</td>
+                <td>{row.powertoys}</td>
+                <td>{row.raycast}</td>
+                <td>{row.flow}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-header">
+        <h2>{c.whySwitchTitle}</h2>
+      </div>
+      <div class="grid-3">
+        {c.whySwitchCards.map((card) => (
+          <article class="card">
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <div style="margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+        <a
+          class="btn btn-primary"
+          href={SITE_CONFIG.releasesUrl}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {dict.home.primaryCta}
+        </a>
+        <a class="back-link" style="margin-top: 0;" href={localizePath(locale)}>
+          {c.backHome}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

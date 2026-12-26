@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#191816"/>
+      <stop offset="100%" stop-color="#272522"/>
+    </linearGradient>
+    <linearGradient id="key" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBF7EE"/>
+      <stop offset="100%" stop-color="#E8DFCE"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="980" cy="140" r="240" fill="#F97316" opacity="0.10"/>
+  <rect x="76" y="76" width="1048" height="478" rx="32" fill="#21201D" stroke="#3A3834" stroke-width="2"/>
+  <rect x="128" y="132" width="88" height="88" rx="22" fill="url(#key)"/>
+  <path d="M 152 158 L 168 171 L 152 184" fill="none" stroke="#23221F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="176" y1="184" x2="196" y2="184" stroke="#F97316" stroke-width="6" stroke-linecap="round"/>
+  <text x="242" y="178" fill="#FBF7EE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="44" font-weight="700">Octo</text>
+  <text x="242" y="214" fill="#B5AFA2" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22">Native Windows App Launcher · Rust + GPUI</text>
+  <text x="128" y="318" fill="#FBF7EE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="54" font-weight="700">Instant Windows Launcher.</text>
+  <text x="128" y="384" fill="#F97316" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="54" font-weight="700">&lt;30ms Wake · &lt;30MB RAM.</text>
+  <text x="128" y="468" fill="#C9C3B5" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26">100% Local-First · No Account · Portable ZIP · DirectX 11 GPU Rendering</text>
+</svg>

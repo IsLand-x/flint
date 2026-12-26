@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG, localizePath, type Locale } from '../i18n/config';
+import { getDictionary } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const b = dict.benchmarks;
+const site = Astro.site ?? new URL('https://octo-launcher.dev');
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: dict.nav.home,
+      item: `${site.origin}${localizePath(locale)}`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: dict.nav.benchmarks,
+      item: `${site.origin}${localizePath(locale, 'benchmarks')}`,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  locale={locale}
+  slug="benchmarks"
+  title={b.metaTitle}
+  description={b.metaDescription}
+  jsonLd={[breadcrumbSchema]}
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">{b.eyebrow}</span>
+      <h1 style="margin: 16px 0 12px; font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.15; letter-spacing: -0.03em; max-width: 780px;">
+        {b.h1}
+      </h1>
+      <p style="margin: 0 0 32px; color: var(--text-muted); max-width: 700px; font-size: 1.05rem;">
+        {b.subtitle}
+      </p>
+
+      <div class="section-header">
+        <h2>{b.targetsTitle}</h2>
+      </div>
+      <div class="grid-4">
+        {b.metrics.map((m) => (
+          <div class="card">
+            <div class="stat-value">{m.target}</div>
+            <div class="stat-label">{m.metric}</div>
+            <div class="stat-detail">{m.note}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-header">
+        <h2>{b.architectureTitle}</h2>
+      </div>
+      <div class="grid-3">
+        {b.architecturePoints.map((pt) => (
+          <article class="card">
+            <h3>{pt.title}</h3>
+            <p>{pt.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="panel">
+        <h2>{b.reproduceTitle}</h2>
+        <p>{b.reproduceIntro}</p>
+        <pre class="code-block"><code>git clone {SITE_CONFIG.githubUrl}.git
+cd octo
+cargo build --release --locked</code></pre>
+      </div>
+
+      <a class="back-link" href={localizePath(locale)}>
+        {b.backHome}
+      </a>
+    </div>
+  </section>
+</BaseLayout>
