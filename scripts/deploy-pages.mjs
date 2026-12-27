@@ -18,7 +18,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const siteUrl = process.env.SITE_URL || 'https://island-x.github.io/flint';
+const siteUrl = process.env.SITE_URL || 'https://flint.island-x.autos';
 const root = process.cwd();
 const distDir = join(root, 'dist');
 const remoteUrl = execSync('git remote get-url origin', { encoding: 'utf8' }).trim();

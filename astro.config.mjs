@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const SITE_URL = (process.env.SITE_URL || 'https://island-x.github.io/flint').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://flint.island-x.autos').replace(/\/+$/, '');
 const parsedSite = new URL(SITE_URL);
 const basePath = parsedSite.pathname === '/' ? '/' : parsedSite.pathname.replace(/\/+$/, '');
 

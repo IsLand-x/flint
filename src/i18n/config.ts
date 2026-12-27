@@ -107,7 +107,7 @@ export function getBasePrefix(): string {
  * Absolute canonical base URL including subpath when hosted under a subdirectory (e.g. "https://island-x.github.io/flint").
  */
 export function getCanonicalBase(site: URL | undefined): string {
-  const fallback = new URL('https://island-x.github.io');
+  const fallback = new URL('https://flint.island-x.autos');
   const origin = (site ?? fallback).origin;
   return `${origin}${getBasePrefix()}`;
 }
