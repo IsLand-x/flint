@@ -1,12 +1,13 @@
 import type { APIRoute } from 'astro';
+import { getCanonicalBase } from '../i18n/config';
 
 export const GET: APIRoute = ({ site }) => {
-  const origin = (site ?? new URL('https://flint-launcher.dev')).origin;
+  const baseUrl = getCanonicalBase(site);
   const body = [
     'User-agent: *',
     'Allow: /',
     '',
-    `Sitemap: ${origin}/sitemap-index.xml`,
+    `Sitemap: ${baseUrl}/sitemap-index.xml`,
     '',
   ].join('\n');
 

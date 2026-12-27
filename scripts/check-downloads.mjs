@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 /**
- * Print real GitHub Releases download counts for IsLand-x/octo.
- * Works for both private repos (via authenticated `gh` CLI) and public repos (via GitHub REST API).
+ * Print real GitHub Releases download counts for IsLand-x/flint-releases.
+ * Works for both public repos (via GitHub REST API) and private repos (via authenticated `gh` CLI).
  *
  * Usage:
  *   node scripts/check-downloads.mjs
- *   GITHUB_REPO=IsLand-x/octo node scripts/check-downloads.mjs
+ *   GITHUB_REPO=IsLand-x/flint-releases node scripts/check-downloads.mjs
  */
 
 import { execSync } from 'node:child_process';
 
-const repo = process.env.GITHUB_REPO || 'IsLand-x/octo';
+const repo = process.env.GITHUB_REPO || 'IsLand-x/flint-releases';
 
 async function fetchReleases() {
   try {

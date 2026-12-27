@@ -25,7 +25,7 @@ export const en: Dictionary = {
     demoSectionLabel: 'Instant Results · Frecency & Quick Look',
     demoItems: [
       { icon: 'QL', name: 'quarterly-report.pdf', sub: 'UFFS · Press Space for native WinRT Quick Look', badge: 'Space' },
-      { icon: 'BM', name: 'GitHub · Flint Releases', sub: 'Edge & Chrome Bookmarks · github.com/IsLand-x/octo', badge: 'Alt+2' },
+      { icon: 'BM', name: 'GitHub · Flint Releases', sub: 'Edge & Chrome Bookmarks · github.com/IsLand-x/flint-releases', badge: 'Alt+2' },
       { icon: 'CB', name: 'Clipboard History (Text & Screenshots)', sub: 'Win + Alt + C · Dual-pane preview, skips password managers', badge: 'Alt+3' },
       { icon: '=', name: '= 149 EUR in USD', sub: 'Inline Calculator · Enter to copy result', badge: 'Alt+4' },
     ],

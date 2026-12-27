@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizePath } from '../i18n/config';
+---
+
+<BaseLayout
+  locale="en"
+  slug=""
+  title="Page Not Found — Flint"
+  description="The page you requested could not be found. Return to the Flint Launcher homepage."
+  noindex={true}
+>
+  <section class="section">
+    <div class="container" style="text-align: center; padding: 72px 0;">
+      <span class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        404
+      </span>
+      <h1 style="margin: 18px 0 12px; color: #ffffff;">Page not found</h1>
+      <p style="margin: 0 auto 28px; max-width: 460px; color: var(--text-muted);">
+        This URL doesn't exist or has moved. Go back to the Flint homepage to explore features,
+        benchmarks, and Windows downloads.
+      </p>
+      <a class="btn btn-primary" href={localizePath('en')}>Back to Flint</a>
+    </div>
+  </section>
+</BaseLayout>

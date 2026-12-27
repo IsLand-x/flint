@@ -31,5 +31,5 @@
   <text x="124" y="314" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.5">Your shortcut to everything</text>
   <text x="124" y="382" fill="#F05A28" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.5">on Windows 11.</text>
 
-  <text x="124" y="468" fill="#B4B6C0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24">&lt;30ms Wake · &lt;30MB RAM · Quick Look · 10-Browser Bookmarks · UFFS &amp; Everything · 100% Local</text>
+  <text x="124" y="468" fill="#B4B6C0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21">&lt;30ms Wake · &lt;30MB RAM · Quick Look · 10-Browser Bookmarks · UFFS · 100% Local</text>
 </svg>

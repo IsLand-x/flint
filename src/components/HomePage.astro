@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE_CONFIG, localizePath, type Locale } from '../i18n/config';
+import { SITE_CONFIG, assetPath, localizePath, type Locale } from '../i18n/config';
 import { getDictionary } from '../i18n';
 import { SHOWCASE_COPY } from '../i18n/showcase';
 
@@ -67,7 +67,7 @@ const quicklookSamples = [
   {
     id: 'zip',
     label: 'ZIP & Folders',
-    headLeft: 'Quick Look · Flint-v0.2.0-portable.zip',
+    headLeft: 'Quick Look · Flint-v0.2.1-x64-portable.zip',
     headRight: '4 entries · 6.8 MB compressed',
     lines: [
       '├── flint.exe              (11.4 MB)',
@@ -171,7 +171,7 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
 
           <div class="launcher-footer">
             <span class="launcher-footer-brand">
-              <img src="/favicon.svg" alt="" width="16" height="16" style="border-radius: 4px;" />
+              <img src={assetPath('favicon.svg')} alt="" width="16" height="16" style="border-radius: 4px;" />
               Flint v{SITE_CONFIG.version}
             </span>
             <div class="launcher-footer-actions">
@@ -298,7 +298,7 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
               <span>Recent URL Memory</span>
               <span>Auto-expire: 7d</span>
             </div>
-            <div><span class="code-str">localhost:4321</span> · <span class="code-fn">github.com/IsLand-x/octo</span></div>
+            <div><span class="code-str">localhost:4321</span> · <span class="code-fn">github.com/IsLand-x/flint-releases</span></div>
           </div>
         </article>
 

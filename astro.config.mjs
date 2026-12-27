@@ -1,10 +1,13 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const SITE_URL = (process.env.SITE_URL || 'https://flint-launcher.dev').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://island-x.github.io/flint').replace(/\/+$/, '');
+const parsedSite = new URL(SITE_URL);
+const basePath = parsedSite.pathname === '/' ? '/' : parsedSite.pathname.replace(/\/+$/, '');
 
 export default defineConfig({
-  site: SITE_URL,
+  site: parsedSite.origin,
+  base: basePath,
   output: 'static',
   trailingSlash: 'always',
   compressHTML: true,

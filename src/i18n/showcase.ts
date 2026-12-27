@@ -86,7 +86,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         query: 'gh fl',
         sectionLabel: 'Bookmarks (10 browsers) + UFFS NTFS + Recent URLs',
         items: [
-          { icon: 'BM', name: 'GitHub · IsLand-x/octo Releases', sub: 'Edge Bookmark · github.com/IsLand-x/octo/releases', badge: '↵' },
+          { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Edge Bookmark · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'Recent URL Memory · Auto-expires in 7d', badge: 'Alt+2' },
           { icon: 'FS', name: 'Flint-Setup-v0.2.0-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0.3 ms)', badge: 'Alt+3' },
         ],
@@ -108,7 +108,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'IMG', name: 'Screenshot 1920×1080 (PNG)', sub: '2 min ago · 248 KB · Enter pastes back', badge: '↵' },
           { icon: 'TXT', name: 'cargo build --release --locked', sub: '5 min ago · Windows Terminal', badge: 'Alt+2' },
-          { icon: 'URL', name: 'https://flint-launcher.dev/de/', sub: '12 min ago · Microsoft Edge', badge: 'Alt+3' },
+          { icon: 'URL', name: 'https://island-x.github.io/flint/de/', sub: '12 min ago · Microsoft Edge', badge: 'Alt+3' },
         ],
         previewTitle: 'Dual-Pane Preview · Local Only',
         previewBadge: '1Password / Bitwarden Skipped',
@@ -196,7 +196,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         query: 'gh fl',
         sectionLabel: 'Lesezeichen (10 Browser) + UFFS NTFS + Letzte URLs',
         items: [
-          { icon: 'BM', name: 'GitHub · IsLand-x/octo Releases', sub: 'Edge-Lesezeichen · github.com/IsLand-x/octo/releases', badge: '↵' },
+          { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Edge-Lesezeichen · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'URL-Kurzzeitgedächtnis · Läuft nach 7 Tagen ab', badge: 'Alt+2' },
           { icon: 'FS', name: 'Flint-Setup-v0.2.0-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
         ],
@@ -218,7 +218,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'IMG', name: 'Screenshot 1920×1080 (PNG)', sub: 'vor 2 Min. · 248 KB · Enter fügt ein', badge: '↵' },
           { icon: 'TXT', name: 'cargo build --release --locked', sub: 'vor 5 Min. · Windows Terminal', badge: 'Alt+2' },
-          { icon: 'URL', name: 'https://flint-launcher.dev/de/', sub: 'vor 12 Min. · Microsoft Edge', badge: 'Alt+3' },
+          { icon: 'URL', name: 'https://island-x.github.io/flint/de/', sub: 'vor 12 Min. · Microsoft Edge', badge: 'Alt+3' },
         ],
         previewTitle: 'Zweispaltige Vorschau · Nur lokal',
         previewBadge: 'KeePass / 1Password ignoriert',
@@ -306,7 +306,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         query: 'gh fl',
         sectionLabel: 'Favoris (10 navigateurs) + UFFS NTFS + URLs récentes',
         items: [
-          { icon: 'BM', name: 'GitHub · IsLand-x/octo Releases', sub: 'Favori Edge · github.com/IsLand-x/octo/releases', badge: '↵' },
+          { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Favori Edge · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'Mémoire URL · Expire auto après 7 j', badge: 'Alt+2' },
           { icon: 'FS', name: 'Flint-Setup-v0.2.0-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
         ],
@@ -328,7 +328,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'IMG', name: 'Capture 1920×1080 (PNG)', sub: 'il y a 2 min · 248 Ko · Entrée recolle', badge: '↵' },
           { icon: 'TXT', name: 'cargo build --release --locked', sub: 'il y a 5 min · Windows Terminal', badge: 'Alt+2' },
-          { icon: 'URL', name: 'https://flint-launcher.dev/fr/', sub: 'il y a 12 min · Microsoft Edge', badge: 'Alt+3' },
+          { icon: 'URL', name: 'https://island-x.github.io/flint/fr/', sub: 'il y a 12 min · Microsoft Edge', badge: 'Alt+3' },
         ],
         previewTitle: 'Aperçu double panneau · 100 % local',
         previewBadge: 'Gestionnaires de mots de passe ignorés',
@@ -416,7 +416,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         query: 'gh fl',
         sectionLabel: 'Marcadores (10 navegadores) + UFFS NTFS + URLs recientes',
         items: [
-          { icon: 'BM', name: 'GitHub · IsLand-x/octo Releases', sub: 'Marcador Edge · github.com/IsLand-x/octo/releases', badge: '↵' },
+          { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Marcador Edge · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'Memoria de URL · Caduca en 7 días', badge: 'Alt+2' },
           { icon: 'FS', name: 'Flint-Setup-v0.2.0-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
         ],
@@ -438,7 +438,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'IMG', name: 'Captura 1920×1080 (PNG)', sub: 'hace 2 min · 248 KB · Enter pega', badge: '↵' },
           { icon: 'TXT', name: 'cargo build --release --locked', sub: 'hace 5 min · Windows Terminal', badge: 'Alt+2' },
-          { icon: 'URL', name: 'https://flint-launcher.dev/es/', sub: 'hace 12 min · Microsoft Edge', badge: 'Alt+3' },
+          { icon: 'URL', name: 'https://island-x.github.io/flint/es/', sub: 'hace 12 min · Microsoft Edge', badge: 'Alt+3' },
         ],
         previewTitle: 'Vista doble panel · Solo local',
         previewBadge: 'Gestores de claves excluidos',
@@ -526,7 +526,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         query: 'gh fl',
         sectionLabel: 'Segnalibri (10 browser) + UFFS NTFS + URL recenti',
         items: [
-          { icon: 'BM', name: 'GitHub · IsLand-x/octo Releases', sub: 'Segnalibro Edge · github.com/IsLand-x/octo/releases', badge: '↵' },
+          { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Segnalibro Edge · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'Memoria URL · Scade in 7 giorni', badge: 'Alt+2' },
           { icon: 'FS', name: 'Flint-Setup-v0.2.0-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
         ],
@@ -548,7 +548,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'IMG', name: 'Screenshot 1920×1080 (PNG)', sub: '2 min fa · 248 KB · Invio incolla', badge: '↵' },
           { icon: 'TXT', name: 'cargo build --release --locked', sub: '5 min fa · Windows Terminal', badge: 'Alt+2' },
-          { icon: 'URL', name: 'https://flint-launcher.dev/it/', sub: '12 min fa · Microsoft Edge', badge: 'Alt+3' },
+          { icon: 'URL', name: 'https://island-x.github.io/flint/it/', sub: '12 min fa · Microsoft Edge', badge: 'Alt+3' },
         ],
         previewTitle: 'Doppio pannello · Solo locale',
         previewBadge: 'Password manager esclusi',
@@ -636,7 +636,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         query: 'gh fl',
         sectionLabel: 'Bladwijzers (10 browsers) + UFFS NTFS + Recente URL’s',
         items: [
-          { icon: 'BM', name: 'GitHub · IsLand-x/octo Releases', sub: 'Edge bladwijzer · github.com/IsLand-x/octo/releases', badge: '↵' },
+          { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Edge bladwijzer · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'URL-geheugen · Vervalt na 7 dagen', badge: 'Alt+2' },
           { icon: 'FS', name: 'Flint-Setup-v0.2.0-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
         ],
@@ -658,7 +658,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'IMG', name: 'Screenshot 1920×1080 (PNG)', sub: '2 min geleden · 248 KB · Enter plakt', badge: '↵' },
           { icon: 'TXT', name: 'cargo build --release --locked', sub: '5 min geleden · Windows Terminal', badge: 'Alt+2' },
-          { icon: 'URL', name: 'https://flint-launcher.dev/nl/', sub: '12 min geleden · Microsoft Edge', badge: 'Alt+3' },
+          { icon: 'URL', name: 'https://island-x.github.io/flint/nl/', sub: '12 min geleden · Microsoft Edge', badge: 'Alt+3' },
         ],
         previewTitle: 'Dubbel paneel · Alleen lokaal',
         previewBadge: 'Wachtwoordmanagers uitgesloten',
@@ -746,7 +746,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         query: 'gh fl',
         sectionLabel: 'Zakładki (10 przeglądarek) + UFFS NTFS + Ostatnie URL',
         items: [
-          { icon: 'BM', name: 'GitHub · IsLand-x/octo Releases', sub: 'Zakładka Edge · github.com/IsLand-x/octo/releases', badge: '↵' },
+          { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Zakładka Edge · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'Pamięć URL · Wygasa po 7 dniach', badge: 'Alt+2' },
           { icon: 'FS', name: 'Flint-Setup-v0.2.0-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
         ],
@@ -768,7 +768,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'IMG', name: 'Zrzut ekranu 1920×1080 (PNG)', sub: '2 min temu · 248 KB · Enter wkleja', badge: '↵' },
           { icon: 'TXT', name: 'cargo build --release --locked', sub: '5 min temu · Windows Terminal', badge: 'Alt+2' },
-          { icon: 'URL', name: 'https://flint-launcher.dev/pl/', sub: '12 min temu · Microsoft Edge', badge: 'Alt+3' },
+          { icon: 'URL', name: 'https://island-x.github.io/flint/pl/', sub: '12 min temu · Microsoft Edge', badge: 'Alt+3' },
         ],
         previewTitle: 'Podgląd dwupanelowy · Tylko lokalnie',
         previewBadge: 'Menedżery haseł wykluczone',
@@ -856,7 +856,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         query: 'gh fl',
         sectionLabel: '10 款浏览器书签 + UFFS 全盘搜索 + 临时网址记忆',
         items: [
-          { icon: 'BM', name: 'GitHub · IsLand-x/octo Releases', sub: 'Edge 书签 · github.com/IsLand-x/octo/releases', badge: '↵' },
+          { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Edge 书签 · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: '临时网址记忆 · 7 天未使用自动清理', badge: 'Alt+2' },
           { icon: 'FS', name: 'Flint-Setup-v0.2.0-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0.3ms)', badge: 'Alt+3' },
         ],
@@ -878,7 +878,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'IMG', name: '屏幕截图 1920×1080 (PNG)', sub: '2 分钟前 · 248 KB · 回车一键贴回', badge: '↵' },
           { icon: 'TXT', name: 'cargo build --release --locked', sub: '5 分钟前 · Windows Terminal', badge: 'Alt+2' },
-          { icon: 'URL', name: 'https://flint-launcher.dev/zh-cn/', sub: '12 分钟前 · Microsoft Edge', badge: 'Alt+3' },
+          { icon: 'URL', name: 'https://island-x.github.io/flint/zh-cn/', sub: '12 分钟前 · Microsoft Edge', badge: 'Alt+3' },
         ],
         previewTitle: '双栏预览 · 仅存本机',
         previewBadge: '自动过滤 1Password / Bitwarden',

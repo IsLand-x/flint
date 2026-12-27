@@ -10,7 +10,7 @@ interface Props {
 const { locale } = Astro.props;
 const dict = getDictionary(locale);
 const b = dict.benchmarks;
-const site = Astro.site ?? new URL('https://flint-launcher.dev');
+const site = Astro.site ?? new URL('https://island-x.github.io');
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -88,9 +88,11 @@ const breadcrumbSchema = {
       <div class="panel">
         <h2>{b.reproduceTitle}</h2>
         <p>{b.reproduceIntro}</p>
-        <pre class="code-block"><code>git clone {SITE_CONFIG.githubUrl}.git
-cd octo
-cargo build --release --locked</code></pre>
+        <pre class="code-block"><code>scoop bucket add flint {SITE_CONFIG.scoopBucketUrl}
+scoop install flint
+
+# Or verify the direct installer checksum
+Get-FileHash .\Flint-Setup-v{SITE_CONFIG.version}-x64.exe -Algorithm SHA256</code></pre>
       </div>
 
       <a class="back-link" href={localizePath(locale)}>

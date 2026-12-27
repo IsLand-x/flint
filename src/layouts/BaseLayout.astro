@@ -4,6 +4,8 @@ import {
   LOCALES,
   LOCALE_META,
   SITE_CONFIG,
+  assetPath,
+  getCanonicalBase,
   getHreflangLinks,
   localizePath,
   type Locale,
@@ -16,35 +18,74 @@ interface Props {
   title: string;
   description: string;
   jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
 }
 
-const { locale, slug = '', title, description, jsonLd = [] } = Astro.props;
+const { locale, slug = '', title, description, jsonLd = [], noindex = false } = Astro.props;
 const dict = getDictionary(locale);
 const meta = LOCALE_META[locale];
-const site = Astro.site ?? new URL('https://flint-launcher.dev');
+const site = Astro.site ?? new URL('https://island-x.github.io');
+const canonicalBase = getCanonicalBase(site);
 const canonicalUrl = `${site.origin}${localizePath(locale, slug)}`;
 const hreflangs = getHreflangLinks(site, slug);
-const ogImage = `${site.origin}/og-image.svg`;
+const ogImage = `${canonicalBase}/og-image.png`;
+const sitemapUrl = `${canonicalBase}/sitemap-index.xml`;
 
 const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: SITE_CONFIG.fullTitleBrand,
+  name: SITE_CONFIG.brandName,
+  alternateName: SITE_CONFIG.fullTitleBrand,
   applicationCategory: 'UtilitiesApplication',
+  applicationSubCategory: 'App Launcher',
   operatingSystem: SITE_CONFIG.requirements,
   softwareVersion: SITE_CONFIG.version,
   inLanguage: meta.hreflang,
   url: canonicalUrl,
   downloadUrl: SITE_CONFIG.releasesUrl,
+  image: ogImage,
+  license: SITE_CONFIG.licenseUrl,
+  isAccessibleForFree: true,
   description,
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.publisherName,
+    url: SITE_CONFIG.githubUrl,
+  },
   offers: {
     '@type': 'Offer',
     price: '0',
     priceCurrency: 'EUR',
   },
+  featureList: [
+    'Instant Windows app launcher (Alt+Space)',
+    'Native Quick Look preview (PDF, Office, Markdown, Code, Images, Audio/Video, ZIP)',
+    '10-browser bookmark search',
+    'Triple-engine file search (UFFS, Everything, local folders)',
+    'Local clipboard history (text and screenshots)',
+    'Text snippets and inline calculator',
+    '6 built-in UI languages',
+  ],
 };
 
-const allSchemas = [softwareJsonLd, ...jsonLd];
+const websiteJsonLd =
+  slug === ''
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: SITE_CONFIG.fullTitleBrand,
+          url: `${canonicalBase}/`,
+          inLanguage: meta.hreflang,
+          publisher: {
+            '@type': 'Organization',
+            name: SITE_CONFIG.publisherName,
+          },
+        },
+      ]
+    : [];
+
+const allSchemas = [softwareJsonLd, ...websiteJsonLd, ...jsonLd];
 
 const umamiWebsiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID || '';
 const umamiScriptUrl = import.meta.env.PUBLIC_UMAMI_SCRIPT_URL || 'https://cloud.umami.is/script.js';
@@ -62,14 +103,20 @@ const hasAnalytics = Boolean(umamiWebsiteId || cfBeaconToken || plausibleDomain)
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <link rel="canonical" href={canonicalUrl} />
-    {hreflangs.map((alt) => (
-      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
-    ))}
+    <meta name="author" content={SITE_CONFIG.publisherName} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+    />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    {!noindex &&
+      hreflangs.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+    <link rel="sitemap" type="application/xml" href={sitemapUrl} />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href={assetPath('favicon.svg')} />
+    <link rel="icon" href={assetPath('favicon.ico')} sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href={assetPath('apple-touch-icon.png')} />
+    <link rel="manifest" href={assetPath('site.webmanifest')} />
     <meta name="theme-color" content="#070709" />
 
     <meta property="og:type" content="website" />
@@ -82,11 +129,16 @@ const hasAnalytics = Boolean(umamiWebsiteId || cfBeaconToken || plausibleDomain)
       <meta property="og:locale:alternate" content={LOCALE_META[l].ogLocale} />
     ))}
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={SITE_CONFIG.fullTitleBrand} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={SITE_CONFIG.fullTitleBrand} />
 
     {allSchemas.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -110,7 +162,7 @@ const hasAnalytics = Boolean(umamiWebsiteId || cfBeaconToken || plausibleDomain)
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href={localizePath(locale)}>
-          <img src="/favicon.svg" alt="Flint logo" width="28" height="28" />
+          <img src={assetPath('favicon.svg')} alt="Flint logo" width="28" height="28" />
           <span>{SITE_CONFIG.brandName}</span>
         </a>
 
@@ -181,7 +233,7 @@ const hasAnalytics = Boolean(umamiWebsiteId || cfBeaconToken || plausibleDomain)
         <div class="footer-grid">
           <div>
             <a class="brand" href={localizePath(locale)}>
-              <img src="/favicon.svg" alt="Flint logo" width="24" height="24" />
+              <img src={assetPath('favicon.svg')} alt="Flint logo" width="24" height="24" />
               <span>{SITE_CONFIG.brandName}</span>
             </a>
             <p style="margin: 12px 0 0; color: var(--text-muted); font-size: 0.9rem; max-width: 340px;">
@@ -201,8 +253,18 @@ const hasAnalytics = Boolean(umamiWebsiteId || cfBeaconToken || plausibleDomain)
                 </a>
               </li>
               <li>
-                <a href={SITE_CONFIG.githubUrl} rel="noopener noreferrer" target="_blank">
-                  GitHub
+                <a href={SITE_CONFIG.privacyUrl} rel="noopener noreferrer" target="_blank">
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
+                <a href={SITE_CONFIG.licenseUrl} rel="noopener noreferrer" target="_blank">
+                  License (EULA)
+                </a>
+              </li>
+              <li>
+                <a href={SITE_CONFIG.issuesUrl} rel="noopener noreferrer" target="_blank">
+                  Support
                 </a>
               </li>
             </ul>

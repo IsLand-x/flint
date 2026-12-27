@@ -25,7 +25,7 @@ export const pl: Dictionary = {
     demoSectionLabel: 'Natychmiastowe wyniki · Frecency i Quick Look',
     demoItems: [
       { icon: 'QL', name: 'raport-kwartalny.pdf', sub: 'UFFS · Naciśnij Spację dla natywnego WinRT Quick Look', badge: 'Space' },
-      { icon: 'BM', name: 'GitHub · Flint Releases', sub: 'Zakładki Edge i Chrome · github.com/IsLand-x/octo', badge: 'Alt+2' },
+      { icon: 'BM', name: 'GitHub · Flint Releases', sub: 'Zakładki Edge i Chrome · github.com/IsLand-x/flint-releases', badge: 'Alt+2' },
       { icon: 'CB', name: 'Historia schowka (Tekst i zrzuty ekranu)', sub: 'Win + Alt + C · Dwupanelowy podgląd, pomija menedżery haseł', badge: 'Alt+3' },
       { icon: '=', name: '= 149 EUR in PLN', sub: 'Kalkulator inline · Enter kopiuje wynik', badge: 'Alt+4' },
     ],

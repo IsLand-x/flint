@@ -25,7 +25,7 @@ export const nl: Dictionary = {
     demoSectionLabel: 'Directe resultaten · Frecency & Quick Look',
     demoItems: [
       { icon: 'QL', name: 'kwartaalrapport.pdf', sub: 'UFFS · Druk op Spatie voor native WinRT Quick Look', badge: 'Space' },
-      { icon: 'BM', name: 'GitHub · Flint Releases', sub: 'Edge & Chrome bladwijzers · github.com/IsLand-x/octo', badge: 'Alt+2' },
+      { icon: 'BM', name: 'GitHub · Flint Releases', sub: 'Edge & Chrome bladwijzers · github.com/IsLand-x/flint-releases', badge: 'Alt+2' },
       { icon: 'CB', name: 'Klembordgeschiedenis (Tekst & screenshots)', sub: 'Win + Alt + C · Dubbel paneel, slaat wachtwoordmanagers over', badge: 'Alt+3' },
       { icon: '=', name: '= 149 EUR in USD', sub: 'Inline rekenmachine · Enter om te kopiëren', badge: 'Alt+4' },
     ],

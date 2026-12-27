@@ -25,7 +25,7 @@ export const zhCn: Dictionary = {
     demoSectionLabel: '实时结果 · Frecency 排序与 Quick Look 预览',
     demoItems: [
       { icon: 'QL', name: 'quarterly-report.pdf', sub: 'UFFS · 按空格键触发原生 WinRT Quick Look 预览', badge: 'Space' },
-      { icon: 'BM', name: 'GitHub · Flint Releases', sub: 'Edge & Chrome 书签 · github.com/IsLand-x/octo', badge: 'Alt+2' },
+      { icon: 'BM', name: 'GitHub · Flint Releases', sub: 'Edge & Chrome 书签 · github.com/IsLand-x/flint-releases', badge: 'Alt+2' },
       { icon: 'CB', name: '剪贴板历史（文本与截图）', sub: 'Win + Alt + C · 双栏预览，自动跳过密码管理器', badge: 'Alt+3' },
       { icon: '=', name: '= 149 EUR in CNY', sub: '内置计算器 · 回车复制结果', badge: 'Alt+4' },
     ],
