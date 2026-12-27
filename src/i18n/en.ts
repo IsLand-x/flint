@@ -255,6 +255,7 @@ export const en: Dictionary = {
         body: 'Combines Helix’s high-throughput nucleo-matcher with locally persisted time-decayed frecency across apps, bookmarks, and commands.',
       },
     ],
+    checksumComment: '# Or verify the direct installer checksum',
     reproduceTitle: 'Build & Verify Locally',
     reproduceIntro:
       'Build a release binary of Flint on Windows using Rust (stable-x86_64-pc-windows-msvc) and VS Build Tools:',
@@ -264,6 +265,7 @@ export const en: Dictionary = {
     tagline: 'Native Windows app launcher & Quick Look built with Rust + GPUI. Fast, keyboard-first, and 100% local.',
     languagesHeading: 'Languages',
     linksHeading: 'Resources',
+    githubReleases: 'GitHub Releases', privacy: 'Privacy Policy', license: 'License (EULA)', support: 'Support',
     licenseNote: 'Flint v0.2.1 for Windows 10 & 11 (x64).',
   },
 };

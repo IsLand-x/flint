@@ -112,12 +112,17 @@ export interface Dictionary {
     architecturePoints: Array<{ title: string; body: string }>;
     reproduceTitle: string;
     reproduceIntro: string;
+    checksumComment: string;
     backHome: string;
   };
   footer: {
     tagline: string;
     languagesHeading: string;
     linksHeading: string;
+    githubReleases: string;
+    privacy: string;
+    license: string;
+    support: string;
     licenseNote: string;
   };
 }

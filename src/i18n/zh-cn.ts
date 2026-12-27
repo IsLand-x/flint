@@ -168,6 +168,7 @@ export const zhCn: Dictionary = {
       { title: '原生 WinRT 与 MediaFoundation', body: 'Quick Look 通过 Windows.Data.Pdf、calamine 与 syntect 解码，共享读句柄绝不锁文件。' },
       { title: 'Nucleo 模糊匹配 + 本地 Frecency', body: '结合高性能 nucleo 匹配引擎与跨应用、书签的本地 Frecency 排序。' },
     ],
+    checksumComment: '# 或校验安装包 SHA256 哈希',
     reproduceTitle: '本地源码构建与实测',
     reproduceIntro: '在 Windows 上使用 Rust（stable-x86_64-pc-windows-msvc）与 VS Build Tools 构建 Release 版本：',
     backHome: '← 返回 Flint 概览',
@@ -176,6 +177,7 @@ export const zhCn: Dictionary = {
     tagline: '基于 Rust + GPUI 构建的 Windows 原生启动器与 Quick Look。极速、键盘优先、纯本地。',
     languagesHeading: '多语言版本',
     linksHeading: '相关链接',
+    githubReleases: 'GitHub 发布页', privacy: '隐私政策', license: '许可协议 (EULA)', support: '支持',
     licenseNote: 'Flint v0.2.1 适用于 Windows 10 & 11 (x64)。',
   },
 };

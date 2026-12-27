@@ -177,6 +177,7 @@ export const es: Dictionary = {
       { title: 'WinRT y MediaFoundation nativos', body: 'Quick Look decodifica PDF (Windows.Data.Pdf), hojas de cálculo (calamine) y código (syntect) sin bloquear archivos.' },
       { title: 'Nucleo Fuzzy + Frecency', body: 'Combina el motor nucleo con puntuación Frecency local en apps y marcadores.' },
     ],
+    checksumComment: '# O verifica la suma de comprobación del instalador',
     reproduceTitle: 'Compila y verifica localmente',
     reproduceIntro: 'Compila Flint en Release en Windows con Rust (stable-x86_64-pc-windows-msvc) y VS Build Tools:',
     backHome: '← Volver a la página principal de Flint',
@@ -185,6 +186,7 @@ export const es: Dictionary = {
     tagline: 'Lanzador de aplicaciones y Quick Look nativo para Windows en Rust + GPUI. Rápido y 100 % local.',
     languagesHeading: 'Idiomas',
     linksHeading: 'Recursos',
+    githubReleases: 'Versiones en GitHub', privacy: 'Privacidad', license: 'Licencia (EULA)', support: 'Soporte',
     licenseNote: 'Flint v0.2.1 para Windows 10 y 11 (x64).',
   },
 };

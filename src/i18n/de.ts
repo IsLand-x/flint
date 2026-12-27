@@ -239,6 +239,7 @@ export const de: Dictionary = {
         body: 'Kombiniert den extrem schnellen nucleo-Matcher mit lokaler Frecency-Sortierung über Apps und Lesezeichen.',
       },
     ],
+    checksumComment: '# Alternativ die Prüfsumme des Installers verifizieren',
     reproduceTitle: 'Lokal bauen & prüfen',
     reproduceIntro:
       'Kompiliere Flint auf Windows direkt mit Rust (stable-x86_64-pc-windows-msvc) und VS Build Tools:',
@@ -248,6 +249,7 @@ export const de: Dictionary = {
     tagline: 'Nativer Windows-App-Launcher & Quick Look in Rust + GPUI. Schnell, tastaturzentriert und lokal.',
     languagesHeading: 'Sprachen',
     linksHeading: 'Ressourcen',
+    githubReleases: 'GitHub Releases', privacy: 'Datenschutz', license: 'Lizenz (EULA)', support: 'Support',
     licenseNote: 'Flint v0.2.1 für Windows 10 & 11 (x64).',
   },
 };

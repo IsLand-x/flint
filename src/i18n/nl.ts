@@ -169,6 +169,7 @@ export const nl: Dictionary = {
       { title: 'Native WinRT & MediaFoundation', body: 'Quick Look decodeert PDF (Windows.Data.Pdf), spreadsheets (calamine) en code (syntect) zonder lock.' },
       { title: 'Nucleo Fuzzy + Frecency', body: 'Hoge doorvoer nucleo-matcher gecombineerd met lokale frecency-ranking.' },
     ],
+    checksumComment: '# Of verifieer de checksum van het installatieprogramma',
     reproduceTitle: 'Zelf lokaal bouwen & testen',
     reproduceIntro: 'Bouw Flint in Release-modus op Windows met Rust (stable-x86_64-pc-windows-msvc) en VS Build Tools:',
     backHome: '← Terug naar Flint overzicht',
@@ -177,6 +178,7 @@ export const nl: Dictionary = {
     tagline: 'Native Windows app launcher & Quick Look in Rust + GPUI. Snel en 100% lokaal.',
     languagesHeading: 'Talen',
     linksHeading: 'Bronnen',
+    githubReleases: 'GitHub-releases', privacy: 'Privacy', license: 'Licentie (EULA)', support: 'Ondersteuning',
     licenseNote: 'Flint v0.2.1 voor Windows 10 & 11 (x64).',
   },
 };
