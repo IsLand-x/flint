@@ -13,13 +13,13 @@ export const it: Dictionary = {
     metaTitle: 'Flint — Launcher di applicazioni e Quick Look nativo per Windows 11 (Rust + GPUI)',
     metaDescription:
       'Launcher Windows nativo in Rust + GPUI con Quick Look integrato, segnalibri di 10 browser, ricerca UFFS/Everything e cronologia appunti. <30 ms, <30 MB RAM, 100% locale.',
-    eyebrow: 'Flint v0.2.1 · Rust + GPUI · DirectX 11 Nativo',
-    h1: 'La tua scorciatoia per tutto su Windows.',
+    eyebrow: 'Windows 10 e 11 · Rust + GPUI · 100% Locale',
+    h1: 'Il launcher nativo per Windows con Quick Look integrato.',
     subtitle:
-      'Avvia app, visualizza qualsiasi file in anteprima con Spazio (Quick Look), cerca segnalibri su 10 browser, trova file NTFS in millisecondi e recupera gli appunti — in <30 ms e <30 MB di RAM.',
-    primaryCta: 'Scarica per Windows',
+      'Si apre in <30 ms con meno di 30 MB di RAM, premi Spazio in Esplora file per l’anteprima senza bloccare i file — 100% locale, senza account né abbonamenti.',
+    primaryCta: 'Scarica dal Microsoft Store',
     secondaryCta: 'Confronta le alternative',
-    installNote: 'Gratuito · Windows 10 e 11 (x64) · Senza admin · ZIP portatile e SHA-256 inclusi',
+    installNote: 'Gratuito · Aggiornamenti automatici via Microsoft Store · Windows 10 e 11 (x64) · Zero telemetria',
     demoQuery: 'report',
     demoHint: 'Alt + Space',
     demoSectionLabel: 'Risultati istantanei · Frecency e Quick Look',
@@ -124,7 +124,7 @@ export const it: Dictionary = {
       },
     ],
     ctaTitle: 'Potenzia la tastiera di Windows oggi stesso.',
-    ctaSubtitle: 'Scarica Flint v0.2.1 (installer o ZIP portatile) da GitHub Releases.',
+    ctaSubtitle: 'Installa Flint v0.2.1 dal Microsoft Store per gli aggiornamenti automatici, oppure scarica lo ZIP portatile qui sotto.',
   },
   comparison: {
     metaTitle: 'Flint vs Raycast Windows, PowerToys Run e Flow Launcher — Confronto',

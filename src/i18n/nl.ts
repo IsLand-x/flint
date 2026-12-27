@@ -13,13 +13,13 @@ export const nl: Dictionary = {
     metaTitle: 'Flint — Native Windows 11 App Launcher & Quick Look (Rust + GPUI)',
     metaDescription:
       'Razendsnelle Windows launcher in Rust + GPUI met ingebouwde Quick Look, bladwijzers uit 10 browsers, UFFS/Everything zoekfunctie en klembordgeschiedenis. <30 ms, <30 MB RAM, 100% lokaal.',
-    eyebrow: 'Flint v0.2.1 · Rust + GPUI · DirectX 11 Native',
-    h1: 'Jouw sneltoets naar alles op Windows.',
+    eyebrow: 'Windows 10 & 11 · Rust + GPUI · 100% Lokaal',
+    h1: 'De native Windows-launcher met ingebouwde Quick Look.',
     subtitle:
-      'Start apps, bekijk elk bestand direct met Spatie (Quick Look), doorzoek bladwijzers uit 10 browsers, vind NTFS-bestanden in milliseconden en haal je klembord terug — in <30 ms en <30 MB RAM.',
-    primaryCta: 'Download voor Windows',
+      'Opent in <30 ms met minder dan 30 MB RAM, druk op Spatie in Verkenner voor directe preview zonder bestanden te vergrendelen — 100% lokaal, zonder account of abonnement.',
+    primaryCta: 'Download via Microsoft Store',
     secondaryCta: 'Vergelijk alternatieven',
-    installNote: 'Gratis · Windows 10 & 11 (x64) · Geen adminrechten · Portable ZIP & SHA-256 inbegrepen',
+    installNote: 'Gratis · Automatische updates via Microsoft Store · Windows 10 & 11 (x64) · Geen telemetrie',
     demoQuery: 'rapport',
     demoHint: 'Alt + Space',
     demoSectionLabel: 'Directe resultaten · Frecency & Quick Look',
@@ -124,7 +124,7 @@ export const nl: Dictionary = {
       },
     ],
     ctaTitle: 'Upgrade je Windows-toetsenbord vandaag nog.',
-    ctaSubtitle: 'Download Flint v0.2.1 (installer of portable ZIP) via GitHub Releases.',
+    ctaSubtitle: 'Installeer Flint v0.2.1 via de Microsoft Store voor automatische updates, of kies hieronder voor de portable ZIP.',
   },
   comparison: {
     metaTitle: 'Flint vs Raycast Windows, PowerToys Run & Flow Launcher — Vergelijking',

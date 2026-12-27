@@ -41,11 +41,8 @@ const breadcrumbSchema = {
 >
   <section class="section">
     <div class="container">
-      <span class="eyebrow">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        {c.eyebrow}
-      </span>
-      <h1 style="margin: 18px 0 14px; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.12; letter-spacing: -0.03em; max-width: 800px; color: #ffffff;">
+      <span class="mono-label">{c.eyebrow}</span>
+      <h1 style="margin: 14px 0 14px; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.12; letter-spacing: -0.03em; max-width: 800px; color: var(--text);">
         {c.h1}
       </h1>
       <p style="margin: 0 0 36px; color: var(--text-muted); max-width: 700px; font-size: 1.05rem;">
@@ -95,13 +92,13 @@ const breadcrumbSchema = {
 
       <div style="margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
         <a
-          class="btn btn-primary plausible-event-name=download_click"
-          href={SITE_CONFIG.releasesUrl}
+          class="btn btn-accent plausible-event-name=download_click"
+          href={SITE_CONFIG.storeUrl}
           rel="noopener noreferrer"
           target="_blank"
           data-umami-event="download_click"
           data-umami-event-locale={locale}
-          data-umami-event-placement="comparison"
+          data-umami-event-placement="comparison_store"
         >
           {dict.home.primaryCta}
         </a>

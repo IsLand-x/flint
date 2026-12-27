@@ -32,8 +32,9 @@ export const GET: APIRoute = ({ site }) => {
 - Sitemap: ${baseUrl}/sitemap-index.xml
 
 ## Distribution & Legal
+- Microsoft Store (Primary, auto-updates): ${SITE_CONFIG.storeUrl}
 - Public Releases & Scoop Bucket: ${SITE_CONFIG.githubUrl}
-- Latest Windows Releases: ${SITE_CONFIG.releasesUrl}
+- Latest Windows Releases (Installer & Portable ZIP): ${SITE_CONFIG.releasesUrl}
 - Scoop Install: \`scoop bucket add flint ${SITE_CONFIG.scoopBucketUrl} && scoop install flint\`
 - Privacy Policy: ${SITE_CONFIG.privacyUrl}
 - License (Freeware EULA): ${SITE_CONFIG.licenseUrl}

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_CONFIG, assetPath, localizePath, type Locale } from '../i18n/config';
 import { getDictionary } from '../i18n';
 import { SHOWCASE_COPY } from '../i18n/showcase';
+import { STAGE_COPY } from '../i18n/stage';
 
 interface Props {
   locale: Locale;
@@ -12,6 +13,7 @@ const { locale } = Astro.props;
 const dict = getDictionary(locale);
 const h = dict.home;
 const showcase = SHOWCASE_COPY[locale] ?? SHOWCASE_COPY.en;
+const stage = STAGE_COPY[locale] ?? STAGE_COPY.en;
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -26,63 +28,11 @@ const faqSchema = {
   })),
 };
 
-const isZh = locale === 'zh-cn';
-const realShots = [
-  {
-    id: 'search',
-    tab: isZh ? '应用搜索' : 'App Search',
-    title: 'flint.exe · Alt + Space',
-    badge: isZh ? '毫秒级模糊匹配' : 'Fuzzy Search · <30ms',
-    caption: isZh ? '键盘优先启动应用与命令，实时信号橙匹配高亮' : 'Instant fuzzy match across installed apps with signal-orange highlights',
-    src: assetPath('screenshots/app-search.png'),
-    alt: 'Flint Launcher real app search bar showing fuzzy matched Windows apps',
-    wide: false,
-  },
-  {
-    id: 'quicklook',
-    tab: 'Quick Look',
-    title: 'build.rs · Space',
-    badge: isZh ? '零文件占用' : 'Non-locking Preview',
-    caption: isZh ? '资源管理器 / 桌面 / 对话框选中文件按空格即刻预览' : 'Press Space in Explorer, Desktop, or Open/Save dialogs for instant preview',
-    src: assetPath('screenshots/quick-look.png'),
-    alt: 'Flint Quick Look window displaying syntax-highlighted Rust source code',
-    wide: false,
-  },
-  {
-    id: 'clipboard',
-    tab: isZh ? '剪贴板历史' : 'Clipboard',
-    title: 'Win + Alt + C',
-    badge: isZh ? '文本与截图双栏' : 'Text & Image Preview',
-    caption: isZh ? '本地记录文本与截图缩略图，无遥测、不上传云端' : 'Dual-pane local clipboard history with full screenshot previews',
-    src: assetPath('screenshots/clipboard.png'),
-    alt: 'Flint Launcher dual-pane clipboard history showing text and screenshot preview',
-    wide: false,
-  },
-  {
-    id: 'themes',
-    tab: isZh ? '主题与插件' : 'Themes & Plugins',
-    title: 'Flint Preferences · v0.2.1',
-    badge: isZh ? '6 套主题实时预览' : '6 Themes · Live Preview',
-    caption: isZh ? '左侧模块独立开关，内置 6 国语言与 6 套工业极简主题' : 'Modular one-click plugin toggles, 6 languages, and live theme preview',
-    src: assetPath('screenshots/preferences.png'),
-    alt: 'Flint Launcher Preferences Appearance tab with 6 themes and live preview',
-    wide: false,
-  },
-  {
-    id: 'calc',
-    tab: isZh ? '计算器' : 'Calculator',
-    title: '=2^10 + sqrt(144)',
-    badge: isZh ? '回车即复制' : 'Enter to Copy',
-    caption: isZh ? '支持科学函数与进制转换，输入完即出结果' : 'Inline scientific math and base conversions right inside the search bar',
-    src: assetPath('screenshots/calculator.png'),
-    alt: 'Flint Launcher inline calculator computing =2^10 + sqrt(144) = 1036',
-    wide: true,
-  },
-];
-
 const scoopCmd = `scoop bucket add flint ${SITE_CONFIG.scoopBucketUrl} && scoop install flint`;
 const browsers = ['Edge', 'Chrome', 'Brave', 'Firefox', 'Vivaldi', 'Opera / GX', 'Zen', 'Dia', 'Ardia', 'Yandex'];
 const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文', '繁體中文'];
+const quickLookFormats = ['PDF', 'XLSX / CSV', 'DOCX / PPTX', 'Markdown', 'Code (syntect)', 'Audio / Video', 'ZIP & Folders'];
+const heroSpecs = [h.stats[0], h.stats[2], h.stats[3]];
 ---
 
 <BaseLayout
@@ -92,57 +42,52 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
   description={h.metaDescription}
   jsonLd={[faqSchema]}
 >
+  <!-- Hero: Direct value prop + Microsoft Store primary CTA + Real Windows 11 Stage -->
   <section class="hero">
     <div class="container">
-      <div class="hero-emblem" aria-hidden="true">
-        <img src={assetPath('favicon.svg')} alt="" width="68" height="68" />
-      </div>
-      <div>
-        <span class="eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          {h.eyebrow}
-        </span>
-      </div>
-      <h1>{h.h1}</h1>
-      <p class="hero-sub">{h.subtitle}</p>
-      <div class="hero-actions">
-        <a
-          class="btn btn-primary plausible-event-name=download_click"
-          href={SITE_CONFIG.releasesUrl}
-          rel="noopener noreferrer"
-          target="_blank"
-          data-umami-event="download_click"
-          data-umami-event-locale={locale}
-          data-umami-event-placement="hero"
-        >
-          {h.primaryCta}
-        </a>
-        <a class="btn btn-secondary" href={localizePath(locale, 'alfred-alternative-windows')}>
-          {h.secondaryCta}
-        </a>
-      </div>
-
-      <div>
-        <div class="scoop-bar">
-          <span class="scoop-prompt">$</span>
-          <span class="scoop-cmd">{scoopCmd}</span>
-          <button
-            type="button"
-            class="scoop-copy"
-            id="scoop-copy-btn"
-            data-cmd={scoopCmd}
-            data-copied={isZh ? '已复制' : 'Copied'}
+      <div class="hero-copy">
+        <span class="mono-label">{h.eyebrow}</span>
+        <h1>{h.h1}</h1>
+        <p class="hero-sub">{h.subtitle}</p>
+        <div class="hero-actions">
+          <a
+            class="btn btn-accent plausible-event-name=download_click"
+            href={SITE_CONFIG.storeUrl}
+            rel="noopener noreferrer"
+            target="_blank"
+            data-umami-event="download_click"
+            data-umami-event-locale={locale}
+            data-umami-event-placement="hero_store"
           >
-            {isZh ? '复制' : 'Copy'}
-          </button>
+            <svg class="btn-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <rect x="1" y="1" width="6.2" height="6.2" />
+              <rect x="8.8" y="1" width="6.2" height="6.2" />
+              <rect x="1" y="8.8" width="6.2" height="6.2" />
+              <rect x="8.8" y="8.8" width="6.2" height="6.2" />
+            </svg>
+            <span>{h.primaryCta}</span>
+          </a>
+          <a class="btn btn-secondary" href={localizePath(locale, 'alfred-alternative-windows')}>
+            {h.secondaryCta}
+          </a>
         </div>
+        <p class="install-note">{h.installNote}</p>
       </div>
-      <p class="install-note">{h.installNote}</p>
 
-      <!-- Real-App Interactive Showcase Stage with Luminous Border Beam -->
+      <div class="spec-strip" aria-label={h.statsTitle}>
+        {heroSpecs.map((s) => (
+          <div class="spec-cell">
+            <span class="spec-value">{s.value}</span>
+            <span class="spec-label">{s.label}</span>
+            <span class="spec-detail">{s.detail}</span>
+          </div>
+        ))}
+      </div>
+
+      <!-- Fully Localized Real Windows 11 Screenshot Stage -->
       <div class="showcase-stage" id="flint-real-stage">
-        <div class="showcase-tabs" role="tablist" aria-label="Flint real app screenshots">
-          {realShots.map((s, i) => (
+        <div class="showcase-tabs" role="tablist" aria-label={stage.stageAriaLabel}>
+          {stage.shots.map((s, i) => (
             <button
               type="button"
               class="showcase-tab"
@@ -155,210 +100,199 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
           ))}
         </div>
 
-        <div class="beam-shell">
-          <div class="beam-inner">
-            <div class="stage-chrome">
-              <div class="stage-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span class="stage-title" id="stage-title">{realShots[0].title}</span>
-              <span class="stage-badge" id="stage-badge">{realShots[0].badge}</span>
-            </div>
+        <div class="stage-frame">
+          <div class="stage-bar">
+            <span class="stage-title" id="stage-title">{stage.shots[0].title}</span>
+            <span class="stage-badge" id="stage-badge">{stage.shots[0].badge}</span>
+          </div>
 
-            <div class="stage-viewport">
-              {realShots.map((s, i) => (
-                <img
-                  src={s.src}
-                  alt={s.alt}
-                  class={`stage-shot${i === 0 ? ' is-active' : ''}${s.wide ? ' is-wide' : ''}`}
-                  data-shot-panel={i}
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                />
-              ))}
-            </div>
+          <div class="stage-viewport">
+            {stage.shots.map((s, i) => (
+              <img
+                src={assetPath(s.file)}
+                alt={s.alt}
+                class={`stage-shot${i === 0 ? ' is-active' : ''}${s.wide ? ' is-wide' : ''}`}
+                data-shot-panel={i}
+                loading={i === 0 ? 'eager' : 'lazy'}
+              />
+            ))}
+          </div>
 
-            <div class="stage-caption-bar">
-              <span><strong id="stage-caption-label">{realShots[0].tab}</strong> — <span id="stage-caption-text">{realShots[0].caption}</span></span>
-              <span>Flint v{SITE_CONFIG.version} · Real Windows 11 capture</span>
-            </div>
+          <div class="stage-caption-bar">
+            <span>
+              <strong id="stage-caption-label">{stage.shots[0].tab}</strong>
+              {' — '}
+              <span id="stage-caption-text">{stage.shots[0].caption}</span>
+            </span>
+            <span class="stage-capture-note">v{SITE_CONFIG.version} · {stage.captureNote}</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Architectural Pain vs Flint Comparison + RAM Visualizer -->
-  <section class="section" aria-labelledby="pain-heading">
+  <!-- Three Core Pillars: Quick Look, Performance/RAM, Local Privacy & Bookmarks -->
+  <section class="section section-bordered" aria-labelledby="pillars-heading">
     <div class="container">
-      <div class="section-header centered reveal">
-        <span class="eyebrow" style="margin-bottom: 16px;">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          {showcase.painEyebrow}
-        </span>
-        <h2 id="pain-heading">{showcase.painTitle}</h2>
+      <div class="section-header">
+        <span class="mono-label">{stage.pillarsEyebrow}</span>
+        <h2 id="pillars-heading">{showcase.painTitle}</h2>
         <p>{showcase.painSubtitle}</p>
       </div>
 
-      <div class="pain-grid reveal">
-        {showcase.pains.map((p) => (
-          <article class="pain-card">
-            <div class="pain-before">
-              <span class="pain-tag-bad">✕ {p.beforeLabel}</span>
-              <p>{p.beforeText}</p>
+      <div class="pillars-stack">
+        <!-- Pillar 01: Built-in Explorer Quick Look -->
+        <article class="pillar-row">
+          <div class="pillar-copy">
+            <span class="mono-label">{stage.pillarLabels[0]}</span>
+            <h3>{h.bento.quicklook.title}</h3>
+            <p>{h.bento.quicklook.description}</p>
+            <div class="tag-list">
+              {quickLookFormats.map((fmt, idx) => (
+                <span class={`tag${idx === 0 ? ' tag-accent' : ''}`}>{fmt}</span>
+              ))}
             </div>
-            <div class="pain-after">
-              <span class="pain-tag-good">● {p.afterLabel}</span>
-              <p>{p.afterText}</p>
-            </div>
-          </article>
-        ))}
-      </div>
+          </div>
+          <div class="pillar-visual pillar-visual-padded">
+            <img
+              src={assetPath('screenshots/quick-look.png')}
+              alt={stage.shots[1].alt}
+              loading="lazy"
+            />
+          </div>
+        </article>
 
-      <div class="ram-panel reveal" aria-label={showcase.ramTitle}>
-        <div class="ram-panel-head">
-          <h3>{showcase.ramTitle}</h3>
-          <span>{showcase.ramSubtitle}</span>
-        </div>
-        <div class="ram-bars">
-          <div class="ram-row is-flint">
-            <span class="ram-name">Flint (Rust + GPUI)</span>
-            <div class="ram-track"><div class="ram-fill" style="width: 8%;"></div></div>
-            <span class="ram-val">&lt; 30 MB</span>
+        <!-- Pillar 02: Rust + GPUI Performance & RAM Footprint -->
+        <article class="pillar-row">
+          <div class="pillar-copy">
+            <span class="mono-label">{stage.pillarLabels[1]}</span>
+            <h3>{h.statsTitle}</h3>
+            <p>{h.stats[0].detail} · {h.stats[2].detail}.</p>
+            <div class="contrast-list">
+              <div class="contrast-item">
+                <p class="contrast-before">✕ {showcase.pains[0].beforeText}</p>
+                <p class="contrast-after">→ {showcase.pains[0].afterText}</p>
+              </div>
+            </div>
           </div>
-          <div class="ram-row">
-            <span class="ram-name">Flow Launcher (WPF)</span>
-            <div class="ram-track"><div class="ram-fill" style="width: 30%;"></div></div>
-            <span class="ram-val">~110 MB</span>
+          <div class="pillar-visual">
+            <div class="ram-panel" aria-label={showcase.ramTitle}>
+              <div class="ram-panel-head">
+                <h4>{showcase.ramTitle}</h4>
+                <span>{showcase.ramSubtitle}</span>
+              </div>
+              <div class="ram-bars">
+                <div class="ram-row is-flint">
+                  <span class="ram-name">Flint (Rust + GPUI)</span>
+                  <div class="ram-track"><div class="ram-fill" style="width: 8%;"></div></div>
+                  <span class="ram-val">&lt; 30 MB</span>
+                </div>
+                <div class="ram-row">
+                  <span class="ram-name">Flow Launcher (WPF)</span>
+                  <div class="ram-track"><div class="ram-fill" style="width: 30%;"></div></div>
+                  <span class="ram-val">~110 MB</span>
+                </div>
+                <div class="ram-row">
+                  <span class="ram-name">Raycast Windows</span>
+                  <div class="ram-track"><div class="ram-fill" style="width: 68%;"></div></div>
+                  <span class="ram-val">~260 MB</span>
+                </div>
+                <div class="ram-row">
+                  <span class="ram-name">PowerToys CmdPal</span>
+                  <div class="ram-track"><div class="ram-fill" style="width: 96%;"></div></div>
+                  <span class="ram-val">350+ MB</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="ram-row">
-            <span class="ram-name">Raycast Windows</span>
-            <div class="ram-track"><div class="ram-fill" style="width: 68%;"></div></div>
-            <span class="ram-val">~260 MB</span>
+        </article>
+
+        <!-- Pillar 03: 100% Local Privacy + Dual-Pane Clipboard + 10 Browsers -->
+        <article class="pillar-row">
+          <div class="pillar-copy">
+            <span class="mono-label">{stage.pillarLabels[2]}</span>
+            <h3>{h.privacyTitle}</h3>
+            <p>{h.privacyBody}</p>
+            <ul class="check-list" style="grid-template-columns: 1fr; margin-bottom: 20px;">
+              {h.privacyBullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+            <div class="tag-list">
+              {browsers.map((b) => (
+                <span class="tag">{b}</span>
+              ))}
+            </div>
           </div>
-          <div class="ram-row">
-            <span class="ram-name">PowerToys CmdPal</span>
-            <div class="ram-track"><div class="ram-fill" style="width: 96%;"></div></div>
-            <span class="ram-val">350+ MB</span>
+          <div class="pillar-visual pillar-visual-padded">
+            <img
+              src={assetPath('screenshots/clipboard.png')}
+              alt={stage.shots[2].alt}
+              loading="lazy"
+            />
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Spotlight Bento Feature Grid -->
-  <section class="section" aria-labelledby="features-heading">
+  <!-- Compact 2x2 Capability Index -->
+  <section class="section section-bordered" aria-labelledby="more-heading">
     <div class="container">
-      <div class="section-header centered reveal">
-        <h2 id="features-heading">{h.featuresTitle}</h2>
-        <p>{h.featuresSubtitle}</p>
+      <div class="section-header">
+        <h2 id="more-heading">{stage.moreTitle}</h2>
+        <p>{stage.moreSubtitle}</p>
       </div>
 
-      <div class="bento-grid">
-        <article class="bento-card featured span-7 reveal">
+      <div class="capability-grid">
+        <article class="capability-cell">
           <div>
-            <span class="feature-tag">{h.bento.quicklook.tag}</span>
-            <h3>{h.bento.quicklook.title}</h3>
-            <p>{h.bento.quicklook.description}</p>
-          </div>
-          <div class="bento-shot-wrap">
-            <img src={assetPath('screenshots/quick-look.png')} alt="Flint Quick Look syntax highlighting preview" loading="lazy" />
-          </div>
-          <div class="pill-row">
-            <span class="pill pill-accent">PDF</span>
-            <span class="pill">XLSX / CSV</span>
-            <span class="pill">DOCX / PPTX</span>
-            <span class="pill">Code (syntect)</span>
-            <span class="pill">Markdown</span>
-            <span class="pill">Video / Audio</span>
-            <span class="pill">ZIP &amp; Folders</span>
-          </div>
-        </article>
-
-        <article class="bento-card span-5 reveal">
-          <div>
-            <span class="feature-tag">{h.bento.bookmarks.tag}</span>
-            <h3>{h.bento.bookmarks.title}</h3>
-            <p>{h.bento.bookmarks.description}</p>
-          </div>
-          <div class="pill-row">
-            {browsers.map((b) => (
-              <span class="pill">{b}</span>
-            ))}
-          </div>
-          <div class="mini-preview" aria-hidden="true">
-            <div class="mini-preview-head">
-              <span>Recent URL Memory</span>
-              <span>Auto-expire: 7d</span>
-            </div>
-            <div><span class="code-str">localhost:4321</span> · <span class="code-fn">github.com/IsLand-x/flint-releases</span></div>
-          </div>
-        </article>
-
-        <article class="bento-card span-4 reveal">
-          <div>
-            <span class="feature-tag">{h.bento.files.tag}</span>
+            <span class="mono-label">{h.bento.files.tag}</span>
             <h3>{h.bento.files.title}</h3>
             <p>{h.bento.files.description}</p>
           </div>
-          <div class="pill-row">
-            <span class="pill pill-accent">UFFS (Rust MFT)</span>
-            <span class="pill">Everything es.exe</span>
-            <span class="pill">~ / \ Nav</span>
+          <div class="tag-list">
+            <span class="tag tag-accent">UFFS (Rust MFT)</span>
+            <span class="tag">Everything es.exe</span>
+            <span class="tag">~ / \</span>
           </div>
         </article>
 
-        <article class="bento-card span-4 reveal">
+        <article class="capability-cell">
           <div>
-            <span class="feature-tag">{h.bento.clipboard.tag}</span>
-            <h3>{h.bento.clipboard.title}</h3>
-            <p>{h.bento.clipboard.description}</p>
-          </div>
-          <div class="bento-shot-wrap">
-            <img src={assetPath('screenshots/clipboard.png')} alt="Flint Clipboard History dual-pane preview" loading="lazy" />
-          </div>
-        </article>
-
-        <article class="bento-card span-4 reveal">
-          <div>
-            <span class="feature-tag">{h.bento.buffer.tag}</span>
+            <span class="mono-label">{h.bento.buffer.tag}</span>
             <h3>{h.bento.buffer.title}</h3>
             <p>{h.bento.buffer.description}</p>
           </div>
-          <div class="pill-row">
-            <span class="pill"><kbd>Alt</kbd> + <kbd>↑</kbd></span>
-            <span class="pill"><kbd>→</kbd> Actions</span>
-            <span class="pill"><kbd>Ctrl</kbd> + <kbd>↵</kbd> Reveal</span>
+          <div class="tag-list">
+            <span class="tag">Alt + ↑</span>
+            <span class="tag">→ Actions</span>
+            <span class="tag">Ctrl + ↵</span>
           </div>
         </article>
 
-        <article class="bento-card span-6 reveal">
+        <article class="capability-cell">
           <div>
-            <span class="feature-tag">{h.bento.snippetsCalc.tag}</span>
+            <span class="mono-label">{h.bento.snippetsCalc.tag}</span>
             <h3>{h.bento.snippetsCalc.title}</h3>
             <p>{h.bento.snippetsCalc.description}</p>
           </div>
-          <div class="bento-shot-wrap">
-            <img src={assetPath('screenshots/calculator.png')} alt="Flint inline calculator computing =2^10 + sqrt(144)" loading="lazy" />
-          </div>
-          <div class="pill-row">
-            <span class="pill">&#123;date&#125;</span>
-            <span class="pill">&#123;time&#125;</span>
-            <span class="pill">&#123;clipboard&#125;</span>
-            <span class="pill pill-accent">= 2^10 + sqrt(144)</span>
-            <span class="pill">0xFF in dec</span>
+          <div class="tag-list">
+            <span class="tag tag-accent">= 2^10 + sqrt(144)</span>
+            <span class="tag">&#123;date&#125;</span>
+            <span class="tag">&#123;clipboard&#125;</span>
           </div>
         </article>
 
-        <article class="bento-card span-6 reveal">
+        <article class="capability-cell">
           <div>
-            <span class="feature-tag">{h.bento.i18nThemes.tag}</span>
+            <span class="mono-label">{h.bento.i18nThemes.tag}</span>
             <h3>{h.bento.i18nThemes.title}</h3>
             <p>{h.bento.i18nThemes.description}</p>
           </div>
-          <div class="bento-shot-wrap">
-            <img src={assetPath('screenshots/preferences.png')} alt="Flint Preferences themes and live preview" loading="lazy" />
-          </div>
-          <div class="pill-row">
+          <div class="tag-list">
             {appLocales.map((l) => (
-              <span class="pill">{l}</span>
+              <span class="tag">{l}</span>
             ))}
           </div>
         </article>
@@ -366,12 +300,13 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
     </div>
   </section>
 
-  <section class="section-tight" aria-labelledby="shortcuts-heading">
+  <!-- Keyboard Map -->
+  <section class="section-tight section-bordered" aria-labelledby="shortcuts-heading">
     <div class="container">
-      <div class="section-header reveal">
+      <div class="section-header">
         <h2 id="shortcuts-heading">{h.shortcutsTitle}</h2>
       </div>
-      <div class="grid-2 reveal">
+      <div class="grid-2">
         {h.shortcuts.map((sc) => (
           <div class="shortcut-row">
             <div class="shortcut-keys">
@@ -386,26 +321,13 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
     </div>
   </section>
 
-  <section class="section" aria-labelledby="privacy-heading">
+  <!-- FAQ -->
+  <section class="section-tight section-bordered" aria-labelledby="faq-heading">
     <div class="container">
-      <div class="panel reveal">
-        <h2 id="privacy-heading">{h.privacyTitle}</h2>
-        <p>{h.privacyBody}</p>
-        <ul class="check-list">
-          {h.privacyBullets.map((b) => (
-            <li>{b}</li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-tight" aria-labelledby="faq-heading">
-    <div class="container">
-      <div class="section-header reveal">
+      <div class="section-header">
         <h2 id="faq-heading">{h.faqTitle}</h2>
       </div>
-      <div class="faq-list reveal">
+      <div class="faq-list">
         {h.faqs.map((item, idx) => (
           <details class="faq-item" open={idx === 0}>
             <summary>{item.q}</summary>
@@ -416,35 +338,85 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
     </div>
   </section>
 
+  <!-- Closing Download Band: Microsoft Store Primary + Secondary Portable/Scoop -->
   <section class="section">
     <div class="container">
-      <div class="cta-banner reveal">
-        <h2>{h.ctaTitle}</h2>
-        <p>{h.ctaSubtitle}</p>
-        <div class="hero-actions">
-          <a
-            class="btn btn-accent plausible-event-name=download_click"
-            href={SITE_CONFIG.releasesUrl}
-            rel="noopener noreferrer"
-            target="_blank"
-            data-umami-event="download_click"
-            data-umami-event-locale={locale}
-            data-umami-event-placement="bottom_cta"
-          >
-            {h.primaryCta}
-          </a>
-          <a class="btn btn-secondary" href={localizePath(locale, 'benchmarks')}>
-            {dict.nav.benchmarks}
-          </a>
+      <div class="download-band">
+        <div class="download-band-top">
+          <div>
+            <h2>{h.ctaTitle}</h2>
+            <p>{h.ctaSubtitle}</p>
+          </div>
+          <div class="hero-actions">
+            <a
+              class="btn btn-accent plausible-event-name=download_click"
+              href={SITE_CONFIG.storeUrl}
+              rel="noopener noreferrer"
+              target="_blank"
+              data-umami-event="download_click"
+              data-umami-event-locale={locale}
+              data-umami-event-placement="bottom_store"
+            >
+              <svg class="btn-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="1" y="1" width="6.2" height="6.2" />
+                <rect x="8.8" y="1" width="6.2" height="6.2" />
+                <rect x="1" y="8.8" width="6.2" height="6.2" />
+                <rect x="8.8" y="8.8" width="6.2" height="6.2" />
+              </svg>
+              <span>{h.primaryCta}</span>
+            </a>
+            <a class="btn btn-secondary" href={localizePath(locale, 'benchmarks')}>
+              {dict.nav.benchmarks}
+            </a>
+          </div>
+        </div>
+
+        <div class="download-band-alt">
+          <div class="alt-install-left">
+            <span>{stage.altInstallLabel}</span>
+            <a
+              class="alt-install-link"
+              href={SITE_CONFIG.releasesUrl}
+              rel="noopener noreferrer"
+              target="_blank"
+              data-umami-event="download_click"
+              data-umami-event-locale={locale}
+              data-umami-event-placement="bottom_github_releases"
+            >
+              {stage.githubReleasesLabel}
+            </a>
+          </div>
+
+          <div class="scoop-bar">
+            <span class="scoop-prompt">$</span>
+            <span class="scoop-cmd">{scoopCmd}</span>
+            <button
+              type="button"
+              class="scoop-copy"
+              id="scoop-copy-btn"
+              data-cmd={scoopCmd}
+              data-copied={stage.scoopCopiedLabel}
+            >
+              {stage.scoopCopyLabel}
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <script is:inline define:vars={{ shotsMeta: realShots.map((s) => ({ tab: s.tab, title: s.title, badge: s.badge, caption: s.caption })) }}>
+  <script
+    is:inline
+    define:vars={{
+      shotsMeta: stage.shots.map((s) => ({
+        tab: s.tab,
+        title: s.title,
+        badge: s.badge,
+        caption: s.caption,
+      })),
+    }}
+  >
     (() => {
-      // 1. Real-app interactive showcase tab switcher
-      const tabsWrap = document.querySelector('#flint-real-stage .showcase-tabs');
       const tabs = Array.from(document.querySelectorAll('#flint-real-stage .showcase-tab'));
       const panels = Array.from(document.querySelectorAll('#flint-real-stage .stage-shot'));
       const titleEl = document.getElementById('stage-title');
@@ -452,13 +424,9 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
       const capLabelEl = document.getElementById('stage-caption-label');
       const capTextEl = document.getElementById('stage-caption-text');
 
-      let current = 0;
-      let timer = null;
-
       function showShot(idx) {
         const meta = shotsMeta[idx];
         if (!meta) return;
-        current = idx;
         tabs.forEach((t, i) => t.setAttribute('aria-selected', i === idx ? 'true' : 'false'));
         panels.forEach((p, i) => p.classList.toggle('is-active', i === idx));
         if (titleEl) titleEl.textContent = meta.title;
@@ -468,18 +436,20 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
       }
 
       tabs.forEach((tab, idx) => {
-        tab.addEventListener('click', () => {
-          if (timer) clearInterval(timer);
-          if (tabsWrap) tabsWrap.classList.add('is-paused');
-          showShot(idx);
+        tab.addEventListener('click', () => showShot(idx));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            const next = (idx + 1) % tabs.length;
+            showShot(next);
+            tabs[next].focus();
+          } else if (e.key === 'ArrowLeft') {
+            const prev = (idx - 1 + tabs.length) % tabs.length;
+            showShot(prev);
+            tabs[prev].focus();
+          }
         });
       });
 
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        timer = setInterval(() => showShot((current + 1) % shotsMeta.length), 5500);
-      }
-
-      // 2. One-click copy Scoop command
       const copyBtn = document.getElementById('scoop-copy-btn');
       if (copyBtn) {
         const origLabel = copyBtn.textContent;
@@ -495,34 +465,6 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
             }, 1800);
           } catch {}
         });
-      }
-
-      // 3. Mouse-tracking radial spotlight glow on Bento cards
-      document.querySelectorAll('.bento-card').forEach((card) => {
-        card.addEventListener('pointermove', (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-        });
-      });
-
-      // 4. Scroll-triggered reveals
-      const reveals = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                io.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
-        );
-        reveals.forEach((el) => io.observe(el));
-      } else {
-        reveals.forEach((el) => el.classList.add('is-visible'));
       }
     })();
   </script>

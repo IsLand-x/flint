@@ -42,7 +42,8 @@ const softwareJsonLd = {
   softwareVersion: SITE_CONFIG.version,
   inLanguage: meta.hreflang,
   url: canonicalUrl,
-  downloadUrl: SITE_CONFIG.releasesUrl,
+  downloadUrl: SITE_CONFIG.storeUrl,
+  installUrl: SITE_CONFIG.storeUrl,
   image: ogImage,
   license: SITE_CONFIG.licenseUrl,
   isAccessibleForFree: true,
@@ -210,12 +211,12 @@ const hasAnalytics = Boolean(umamiWebsiteId || cfBeaconToken || plausibleDomain)
 
           <a
             class="btn btn-primary btn-sm"
-            href={SITE_CONFIG.releasesUrl}
+            href={SITE_CONFIG.storeUrl}
             rel="noopener noreferrer"
             target="_blank"
             data-umami-event="download_click"
             data-umami-event-locale={locale}
-            data-umami-event-placement="header"
+            data-umami-event-placement="header_store"
             class:list={plausibleDomain ? 'plausible-event-name=download_click' : undefined}
           >
             {dict.nav.download}
@@ -247,6 +248,11 @@ const hasAnalytics = Boolean(umamiWebsiteId || cfBeaconToken || plausibleDomain)
               <li><a href={localizePath(locale)}>{dict.nav.home}</a></li>
               <li><a href={localizePath(locale, 'alfred-alternative-windows')}>{dict.nav.comparison}</a></li>
               <li><a href={localizePath(locale, 'benchmarks')}>{dict.nav.benchmarks}</a></li>
+              <li>
+                <a href={SITE_CONFIG.storeUrl} rel="noopener noreferrer" target="_blank">
+                  Microsoft Store
+                </a>
+              </li>
               <li>
                 <a href={SITE_CONFIG.releasesUrl} rel="noopener noreferrer" target="_blank">
                   GitHub Releases
