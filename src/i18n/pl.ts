@@ -13,7 +13,7 @@ export const pl: Dictionary = {
     metaTitle: 'Flint — Natywny launcher aplikacji i Quick Look dla Windows 11 (Rust + GPUI)',
     metaDescription:
       'Natywny launcher dla Windows w Rust + GPUI z wbudowanym Quick Look, zakładkami z 10 przeglądarek, wyszukiwaniem UFFS/Everything i historią schowka. <30 ms, <30 MB RAM, w 100% lokalny.',
-    eyebrow: 'Flint v0.2.0 · Rust + GPUI · Natywny DirectX 11',
+    eyebrow: 'Flint v0.2.1 · Rust + GPUI · Natywny DirectX 11',
     h1: 'Twój skrót do wszystkiego w Windows.',
     subtitle:
       'Uruchamiaj aplikacje, podglądaj dowolny plik Spacją (Quick Look), przeszukuj zakładki z 10 przeglądarek, znajduj pliki NTFS w milisekundy i wracaj do schowka — w <30 ms i <30 MB RAM.',
@@ -124,14 +124,14 @@ export const pl: Dictionary = {
       },
     ],
     ctaTitle: 'Ulepsz swoją klawiaturę w Windows już dziś.',
-    ctaSubtitle: 'Pobierz Flint v0.2.0 (instalator lub Portable ZIP) z GitHub Releases.',
+    ctaSubtitle: 'Pobierz Flint v0.2.1 (instalator lub Portable ZIP) z GitHub Releases.',
   },
   comparison: {
     metaTitle: 'Flint vs Raycast Windows, PowerToys Run i Flow Launcher — Porównanie',
     metaDescription: 'Rzeczowe porównanie launcherów dla Windows: Flint (Rust + GPUI) vs Raycast Windows, PowerToys Command Palette i Flow Launcher.',
     eyebrow: 'Porównanie launcherów Windows',
     h1: 'Ergonomia Raycasta i Alfreda w Windows — natywnie w Rust.',
-    subtitle: 'Porównaj Flint v0.2.0 z PowerToys Run / Command Palette, Raycast dla Windows i Flow Launcher.',
+    subtitle: 'Porównaj Flint v0.2.1 z PowerToys Run / Command Palette, Raycast dla Windows i Flow Launcher.',
     tableHeaders: { criterion: 'Kryterium', flint: 'Flint', powertoys: 'PowerToys Run / CmdPal', raycast: 'Raycast Windows', flow: 'Flow Launcher' },
     rows: [
       { criterion: 'Technologia', flint: 'Rust + GPUI (DirectX 11)', powertoys: 'C# / .NET / WinUI', raycast: 'Natywny + Cloud', flow: 'C# / WPF' },
@@ -177,6 +177,6 @@ export const pl: Dictionary = {
     tagline: 'Natywny launcher aplikacji i Quick Look dla Windows w Rust + GPUI. Szybki i w 100% lokalny.',
     languagesHeading: 'Języki',
     linksHeading: 'Zasoby',
-    licenseNote: 'Flint v0.2.0 dla Windows 10 i 11 (x64).',
+    licenseNote: 'Flint v0.2.1 dla Windows 10 i 11 (x64).',
   },
 };

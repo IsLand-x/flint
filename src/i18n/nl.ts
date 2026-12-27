@@ -13,7 +13,7 @@ export const nl: Dictionary = {
     metaTitle: 'Flint — Native Windows 11 App Launcher & Quick Look (Rust + GPUI)',
     metaDescription:
       'Razendsnelle Windows launcher in Rust + GPUI met ingebouwde Quick Look, bladwijzers uit 10 browsers, UFFS/Everything zoekfunctie en klembordgeschiedenis. <30 ms, <30 MB RAM, 100% lokaal.',
-    eyebrow: 'Flint v0.2.0 · Rust + GPUI · DirectX 11 Native',
+    eyebrow: 'Flint v0.2.1 · Rust + GPUI · DirectX 11 Native',
     h1: 'Jouw sneltoets naar alles op Windows.',
     subtitle:
       'Start apps, bekijk elk bestand direct met Spatie (Quick Look), doorzoek bladwijzers uit 10 browsers, vind NTFS-bestanden in milliseconden en haal je klembord terug — in <30 ms en <30 MB RAM.',
@@ -124,14 +124,14 @@ export const nl: Dictionary = {
       },
     ],
     ctaTitle: 'Upgrade je Windows-toetsenbord vandaag nog.',
-    ctaSubtitle: 'Download Flint v0.2.0 (installer of portable ZIP) via GitHub Releases.',
+    ctaSubtitle: 'Download Flint v0.2.1 (installer of portable ZIP) via GitHub Releases.',
   },
   comparison: {
     metaTitle: 'Flint vs Raycast Windows, PowerToys Run & Flow Launcher — Vergelijking',
     metaDescription: 'Objectieve vergelijking van Windows app launchers: Flint (Rust + GPUI) vs Raycast Windows, PowerToys Command Palette en Flow Launcher.',
     eyebrow: 'Windows Launcher Vergelijking',
     h1: 'Raycast- & Alfred-ergonomie voor Windows — native in Rust.',
-    subtitle: 'Vergelijk Flint v0.2.0 met PowerToys Run / Command Palette, Raycast voor Windows en Flow Launcher.',
+    subtitle: 'Vergelijk Flint v0.2.1 met PowerToys Run / Command Palette, Raycast voor Windows en Flow Launcher.',
     tableHeaders: { criterion: 'Kenmerk', flint: 'Flint', powertoys: 'PowerToys Run / CmdPal', raycast: 'Raycast Windows', flow: 'Flow Launcher' },
     rows: [
       { criterion: 'Technologie', flint: 'Rust + GPUI (DirectX 11)', powertoys: 'C# / .NET / WinUI', raycast: 'Native + Cloud', flow: 'C# / WPF' },
@@ -177,6 +177,6 @@ export const nl: Dictionary = {
     tagline: 'Native Windows app launcher & Quick Look in Rust + GPUI. Snel en 100% lokaal.',
     languagesHeading: 'Talen',
     linksHeading: 'Bronnen',
-    licenseNote: 'Flint v0.2.0 voor Windows 10 & 11 (x64).',
+    licenseNote: 'Flint v0.2.1 voor Windows 10 & 11 (x64).',
   },
 };

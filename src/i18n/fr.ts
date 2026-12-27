@@ -13,7 +13,7 @@ export const fr: Dictionary = {
     metaTitle: 'Flint — Lanceur d’applications & Quick Look natif pour Windows 11 (Rust + GPUI)',
     metaDescription:
       'Lanceur Windows natif en Rust + GPUI avec Quick Look intégré, favoris de 10 navigateurs, recherche UFFS/Everything et presse-papiers. <30 ms, <30 Mo RAM, 100 % local.',
-    eyebrow: 'Flint v0.2.0 · Rust + GPUI · DirectX 11 Natif',
+    eyebrow: 'Flint v0.2.1 · Rust + GPUI · DirectX 11 Natif',
     h1: 'Votre raccourci vers tout sur Windows.',
     subtitle:
       'Lancez vos apps, prévisualisez n’importe quel fichier avec Espace (Quick Look), cherchez vos favoris sur 10 navigateurs, trouvez vos fichiers NTFS en quelques millisecondes — en <30 ms et <30 Mo de RAM.',
@@ -124,7 +124,7 @@ export const fr: Dictionary = {
       },
     ],
     ctaTitle: 'Passez à la vitesse supérieure sur Windows.',
-    ctaSubtitle: 'Téléchargez Flint v0.2.0 (installeur ou ZIP portable) sur GitHub Releases.',
+    ctaSubtitle: 'Téléchargez Flint v0.2.1 (installeur ou ZIP portable) sur GitHub Releases.',
   },
   comparison: {
     metaTitle: 'Flint vs Raycast Windows, PowerToys Run & Flow Launcher — Comparatif',
@@ -133,7 +133,7 @@ export const fr: Dictionary = {
     eyebrow: 'Comparatif des lanceurs Windows',
     h1: 'L’ergonomie de Raycast et Alfred sur Windows — en Rust natif.',
     subtitle:
-      'Comparez Flint v0.2.0 à PowerToys Run / Command Palette, Raycast pour Windows et Flow Launcher.',
+      'Comparez Flint v0.2.1 à PowerToys Run / Command Palette, Raycast pour Windows et Flow Launcher.',
     tableHeaders: {
       criterion: 'Critère',
       flint: 'Flint',
@@ -187,6 +187,6 @@ export const fr: Dictionary = {
     tagline: 'Lanceur d’applications & Quick Look natif pour Windows en Rust + GPUI. Rapide et 100 % local.',
     languagesHeading: 'Langues',
     linksHeading: 'Ressources',
-    licenseNote: 'Flint v0.2.0 pour Windows 10 & 11 (x64).',
+    licenseNote: 'Flint v0.2.1 pour Windows 10 & 11 (x64).',
   },
 };

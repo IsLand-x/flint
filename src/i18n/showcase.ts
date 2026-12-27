@@ -88,7 +88,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Edge Bookmark · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'Recent URL Memory · Auto-expires in 7d', badge: 'Alt+2' },
-          { icon: 'FS', name: 'Flint-Setup-v0.2.0-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0.3 ms)', badge: 'Alt+3' },
+          { icon: 'FS', name: 'Flint-Setup-v0.2.1-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0.3 ms)', badge: 'Alt+3' },
         ],
         previewTitle: 'Unified Instant Search',
         previewBadge: '10 Browsers + NTFS MFT',
@@ -198,7 +198,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Edge-Lesezeichen · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'URL-Kurzzeitgedächtnis · Läuft nach 7 Tagen ab', badge: 'Alt+2' },
-          { icon: 'FS', name: 'Flint-Setup-v0.2.0-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
+          { icon: 'FS', name: 'Flint-Setup-v0.2.1-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
         ],
         previewTitle: 'Einheitliche Sofortsuche',
         previewBadge: '10 Browser + NTFS MFT',
@@ -308,7 +308,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Favori Edge · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'Mémoire URL · Expire auto après 7 j', badge: 'Alt+2' },
-          { icon: 'FS', name: 'Flint-Setup-v0.2.0-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
+          { icon: 'FS', name: 'Flint-Setup-v0.2.1-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
         ],
         previewTitle: 'Recherche unifiée instantanée',
         previewBadge: '10 Navigateurs + NTFS MFT',
@@ -418,7 +418,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Marcador Edge · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'Memoria de URL · Caduca en 7 días', badge: 'Alt+2' },
-          { icon: 'FS', name: 'Flint-Setup-v0.2.0-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
+          { icon: 'FS', name: 'Flint-Setup-v0.2.1-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
         ],
         previewTitle: 'Búsqueda unificada al instante',
         previewBadge: '10 Navegadores + NTFS MFT',
@@ -528,7 +528,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Segnalibro Edge · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'Memoria URL · Scade in 7 giorni', badge: 'Alt+2' },
-          { icon: 'FS', name: 'Flint-Setup-v0.2.0-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
+          { icon: 'FS', name: 'Flint-Setup-v0.2.1-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
         ],
         previewTitle: 'Ricerca unificata istantanea',
         previewBadge: '10 Browser + NTFS MFT',
@@ -638,7 +638,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Edge bladwijzer · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'URL-geheugen · Vervalt na 7 dagen', badge: 'Alt+2' },
-          { icon: 'FS', name: 'Flint-Setup-v0.2.0-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
+          { icon: 'FS', name: 'Flint-Setup-v0.2.1-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
         ],
         previewTitle: 'Direct alles doorzoeken',
         previewBadge: '10 Browsers + NTFS MFT',
@@ -748,7 +748,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Zakładka Edge · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'Pamięć URL · Wygasa po 7 dniach', badge: 'Alt+2' },
-          { icon: 'FS', name: 'Flint-Setup-v0.2.0-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
+          { icon: 'FS', name: 'Flint-Setup-v0.2.1-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
         ],
         previewTitle: 'Natychmiastowe wyszukiwanie',
         previewBadge: '10 Przeglądarek + NTFS MFT',
@@ -858,7 +858,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Edge 书签 · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: '临时网址记忆 · 7 天未使用自动清理', badge: 'Alt+2' },
-          { icon: 'FS', name: 'Flint-Setup-v0.2.0-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0.3ms)', badge: 'Alt+3' },
+          { icon: 'FS', name: 'Flint-Setup-v0.2.1-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0.3ms)', badge: 'Alt+3' },
         ],
         previewTitle: '统一极速搜索',
         previewBadge: '10 款浏览器 + NTFS MFT',

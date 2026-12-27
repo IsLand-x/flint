@@ -13,7 +13,7 @@ export const de: Dictionary = {
     metaTitle: 'Flint — Schneller App Launcher & Quick Look für Windows 11 (Rust + GPUI)',
     metaDescription:
       'Nativer Windows-Launcher in Rust + GPUI mit integriertem Quick Look, 10-Browser-Lesezeichen, UFFS/Everything-Suche und Zwischenablage-Verlauf. <30 ms, <30 MB RAM, 100 % lokal.',
-    eyebrow: 'Flint v0.2.0 · Rust + GPUI · DirectX 11 Nativ',
+    eyebrow: 'Flint v0.2.1 · Rust + GPUI · DirectX 11 Nativ',
     h1: 'Deine Abkürzung zu allem unter Windows.',
     subtitle:
       'Starte Apps, zeige jede Datei mit der Leertaste an (Quick Look), durchsuche Lesezeichen aus 10 Browsern, finde NTFS-Dateien in Millisekunden und hole deine Zwischenablage zurück – in <30 ms und <30 MB RAM.',
@@ -124,7 +124,7 @@ export const de: Dictionary = {
       },
     ],
     ctaTitle: 'Hol dir das Maximum aus deiner Windows-Tastatur.',
-    ctaSubtitle: 'Lade Flint v0.2.0 als Installer oder Portable ZIP über GitHub Releases herunter.',
+    ctaSubtitle: 'Lade Flint v0.2.1 als Installer oder Portable ZIP über GitHub Releases herunter.',
   },
   comparison: {
     metaTitle: 'Flint vs. Raycast Windows, PowerToys Run & Flow Launcher — Vergleich',
@@ -133,7 +133,7 @@ export const de: Dictionary = {
     eyebrow: 'Windows-Launcher im Vergleich',
     h1: 'Raycast- & Alfred-Komfort für Windows – nativ in Rust.',
     subtitle:
-      'So schlägt sich Flint v0.2.0 gegen PowerToys Run / Command Palette, Raycast für Windows und Flow Launcher.',
+      'So schlägt sich Flint v0.2.1 gegen PowerToys Run / Command Palette, Raycast für Windows und Flow Launcher.',
     tableHeaders: {
       criterion: 'Kriterium',
       flint: 'Flint',
@@ -248,6 +248,6 @@ export const de: Dictionary = {
     tagline: 'Nativer Windows-App-Launcher & Quick Look in Rust + GPUI. Schnell, tastaturzentriert und lokal.',
     languagesHeading: 'Sprachen',
     linksHeading: 'Ressourcen',
-    licenseNote: 'Flint v0.2.0 für Windows 10 & 11 (x64).',
+    licenseNote: 'Flint v0.2.1 für Windows 10 & 11 (x64).',
   },
 };

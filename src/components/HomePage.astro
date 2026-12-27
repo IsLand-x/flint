@@ -12,7 +12,6 @@ const { locale } = Astro.props;
 const dict = getDictionary(locale);
 const h = dict.home;
 const showcase = SHOWCASE_COPY[locale] ?? SHOWCASE_COPY.en;
-const firstScenario = showcase.scenarios[0];
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -27,57 +26,61 @@ const faqSchema = {
   })),
 };
 
-const quicklookSamples = [
+const isZh = locale === 'zh-cn';
+const realShots = [
   {
-    id: 'pdf',
-    label: 'PDF',
-    headLeft: 'Quick Look · Q4-board-deck.pdf',
-    headRight: 'WinRT Windows.Data.Pdf · Page 1/14',
-    lines: [
-      'Q4 Product & Growth Summary',
-      '• Native Rust + GPUI Windows launcher',
-      '• Zero file locking (FILE_SHARE_DELETE)',
-      '• Press ← / → to flip pages instantly',
-    ],
+    id: 'search',
+    tab: isZh ? '应用搜索' : 'App Search',
+    title: 'flint.exe · Alt + Space',
+    badge: isZh ? '毫秒级模糊匹配' : 'Fuzzy Search · <30ms',
+    caption: isZh ? '键盘优先启动应用与命令，实时信号橙匹配高亮' : 'Instant fuzzy match across installed apps with signal-orange highlights',
+    src: assetPath('screenshots/app-search.png'),
+    alt: 'Flint Launcher real app search bar showing fuzzy matched Windows apps',
+    wide: false,
   },
   {
-    id: 'excel',
-    label: 'XLSX / CSV',
-    headLeft: 'Quick Look · Q4-revenue-eu.xlsx',
-    headRight: 'calamine · Sheet 1/3',
-    lines: [
-      'Region     | Users   | Conv.  | Growth',
-      'Germany    | 14,820  | 34.2%  | +48%',
-      'France     |  9,310  | 31.8%  | +39%',
-      'China      | 18,450  | 36.5%  | +62%',
-    ],
+    id: 'quicklook',
+    tab: 'Quick Look',
+    title: 'build.rs · Space',
+    badge: isZh ? '零文件占用' : 'Non-locking Preview',
+    caption: isZh ? '资源管理器 / 桌面 / 对话框选中文件按空格即刻预览' : 'Press Space in Explorer, Desktop, or Open/Save dialogs for instant preview',
+    src: assetPath('screenshots/quick-look.png'),
+    alt: 'Flint Quick Look window displaying syntax-highlighted Rust source code',
+    wide: false,
   },
   {
-    id: 'code',
-    label: 'Code (syntect)',
-    headLeft: 'Quick Look · src/quicklook/preview.rs',
-    headRight: 'Rust · Non-locking handle',
-    lines: [
-      'pub enum PreviewBody {',
-      '  Pdf, Spreadsheet, WordDoc, Presentation,',
-      '  Code, Markdown, Image, Audio, Video, Archive',
-      '} // Press Space in File Explorer or Flint',
-    ],
+    id: 'clipboard',
+    tab: isZh ? '剪贴板历史' : 'Clipboard',
+    title: 'Win + Alt + C',
+    badge: isZh ? '文本与截图双栏' : 'Text & Image Preview',
+    caption: isZh ? '本地记录文本与截图缩略图，无遥测、不上传云端' : 'Dual-pane local clipboard history with full screenshot previews',
+    src: assetPath('screenshots/clipboard.png'),
+    alt: 'Flint Launcher dual-pane clipboard history showing text and screenshot preview',
+    wide: false,
   },
   {
-    id: 'zip',
-    label: 'ZIP & Folders',
-    headLeft: 'Quick Look · Flint-v0.2.1-x64-portable.zip',
-    headRight: '4 entries · 6.8 MB compressed',
-    lines: [
-      '├── flint.exe              (11.4 MB)',
-      '├── locales/               (6 languages)',
-      '├── SHA256SUMS.txt         (256 B)',
-      '└── README.txt             (1.9 KB)',
-    ],
+    id: 'themes',
+    tab: isZh ? '主题与插件' : 'Themes & Plugins',
+    title: 'Flint Preferences · v0.2.1',
+    badge: isZh ? '6 套主题实时预览' : '6 Themes · Live Preview',
+    caption: isZh ? '左侧模块独立开关，内置 6 国语言与 6 套工业极简主题' : 'Modular one-click plugin toggles, 6 languages, and live theme preview',
+    src: assetPath('screenshots/preferences.png'),
+    alt: 'Flint Launcher Preferences Appearance tab with 6 themes and live preview',
+    wide: false,
+  },
+  {
+    id: 'calc',
+    tab: isZh ? '计算器' : 'Calculator',
+    title: '=2^10 + sqrt(144)',
+    badge: isZh ? '回车即复制' : 'Enter to Copy',
+    caption: isZh ? '支持科学函数与进制转换，输入完即出结果' : 'Inline scientific math and base conversions right inside the search bar',
+    src: assetPath('screenshots/calculator.png'),
+    alt: 'Flint Launcher inline calculator computing =2^10 + sqrt(144) = 1036',
+    wide: true,
   },
 ];
 
+const scoopCmd = `scoop bucket add flint ${SITE_CONFIG.scoopBucketUrl} && scoop install flint`;
 const browsers = ['Edge', 'Chrome', 'Brave', 'Firefox', 'Vivaldi', 'Opera / GX', 'Zen', 'Dia', 'Ardia', 'Yandex'];
 const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文', '繁體中文'];
 ---
@@ -91,10 +94,15 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
 >
   <section class="hero">
     <div class="container">
-      <span class="eyebrow">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        {h.eyebrow}
-      </span>
+      <div class="hero-emblem" aria-hidden="true">
+        <img src={assetPath('favicon.svg')} alt="" width="68" height="68" />
+      </div>
+      <div>
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          {h.eyebrow}
+        </span>
+      </div>
       <h1>{h.h1}</h1>
       <p class="hero-sub">{h.subtitle}</p>
       <div class="hero-actions">
@@ -113,71 +121,63 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
           {h.secondaryCta}
         </a>
       </div>
+
+      <div>
+        <div class="scoop-bar">
+          <span class="scoop-prompt">$</span>
+          <span class="scoop-cmd">{scoopCmd}</span>
+          <button
+            type="button"
+            class="scoop-copy"
+            id="scoop-copy-btn"
+            data-cmd={scoopCmd}
+            data-copied={isZh ? '已复制' : 'Copied'}
+          >
+            {isZh ? '复制' : 'Copy'}
+          </button>
+        </div>
+      </div>
       <p class="install-note">{h.installNote}</p>
 
-      <!-- Interactive Auto-Playing Raycast-Style Command Bar + Quick Look Simulator -->
-      <div class="launcher-stage" id="flint-live-demo">
-        <p class="demo-hint-text">{showcase.tryHint}</p>
-        <div class="demo-tabs" role="tablist" aria-label="Flint interactive feature demo">
-          {showcase.scenarios.map((sc, i) => (
+      <!-- Real-App Interactive Showcase Stage with Luminous Border Beam -->
+      <div class="showcase-stage" id="flint-real-stage">
+        <div class="showcase-tabs" role="tablist" aria-label="Flint real app screenshots">
+          {realShots.map((s, i) => (
             <button
               type="button"
-              class="demo-tab"
+              class="showcase-tab"
               role="tab"
               aria-selected={i === 0 ? 'true' : 'false'}
-              data-scenario-index={i}
+              data-shot-index={i}
             >
-              {sc.tabLabel}
+              {s.tab}
             </button>
           ))}
         </div>
 
-        <div class="launcher-mock" aria-label="Flint live command bar preview">
-          <div class="launcher-input">
-            <div class="launcher-query">
-              <span class="launcher-caret" aria-hidden="true"></span>
-              <span id="demo-query-text">{firstScenario.query}</span>
-            </div>
-            <kbd id="demo-hotkey-badge">{firstScenario.hotkey}</kbd>
-          </div>
-
-          <div class="launcher-body-split">
-            <div class="launcher-left-pane">
-              <div class="launcher-section-label" id="demo-section-label">{firstScenario.sectionLabel}</div>
-              <ul class="launcher-list" id="demo-item-list">
-                {firstScenario.items.map((item) => (
-                  <li>
-                    <div class="launcher-item-left">
-                      <span class="item-dot" aria-hidden="true">{item.icon}</span>
-                      <div style="min-width: 0;">
-                        <div class="launcher-item-title">{item.name}</div>
-                        <div class="launcher-item-sub">{item.sub}</div>
-                      </div>
-                    </div>
-                    <kbd>{item.badge}</kbd>
-                  </li>
-                ))}
-              </ul>
+        <div class="beam-shell">
+          <div class="beam-inner">
+            <div class="stage-chrome">
+              <div class="stage-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="stage-title" id="stage-title">{realShots[0].title}</span>
+              <span class="stage-badge" id="stage-badge">{realShots[0].badge}</span>
             </div>
 
-            <div class="launcher-right-pane" id="demo-preview-pane">
-              <div class="ql-preview-head">
-                <strong id="demo-preview-title" style="color: #fff; font-weight: 600;">{firstScenario.previewTitle}</strong>
-                <span class="ql-preview-badge" id="demo-preview-badge">{firstScenario.previewBadge}</span>
-              </div>
-              <pre class="ql-preview-lines" id="demo-preview-lines">{firstScenario.previewLines.join('\n')}</pre>
+            <div class="stage-viewport">
+              {realShots.map((s, i) => (
+                <img
+                  src={s.src}
+                  alt={s.alt}
+                  class={`stage-shot${i === 0 ? ' is-active' : ''}${s.wide ? ' is-wide' : ''}`}
+                  data-shot-panel={i}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                />
+              ))}
             </div>
-          </div>
 
-          <div class="launcher-footer">
-            <span class="launcher-footer-brand">
-              <img src={assetPath('favicon.svg')} alt="" width="16" height="16" style="border-radius: 4px;" />
-              Flint v{SITE_CONFIG.version}
-            </span>
-            <div class="launcher-footer-actions">
-              <span>{h.demoFooterOpen} <kbd>↵</kbd></span>
-              <span>{h.demoFooterQuickLook} <kbd>Space</kbd></span>
-              <span>{h.demoFooterActions} <kbd>Tab</kbd></span>
+            <div class="stage-caption-bar">
+              <span><strong id="stage-caption-label">{realShots[0].tab}</strong> — <span id="stage-caption-text">{realShots[0].caption}</span></span>
+              <span>Flint v{SITE_CONFIG.version} · Real Windows 11 capture</span>
             </div>
           </div>
         </div>
@@ -185,11 +185,11 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
     </div>
   </section>
 
-  <!-- Pain-Point Before vs After + Visual RAM Comparison -->
+  <!-- Architectural Pain vs Flint Comparison + RAM Visualizer -->
   <section class="section" aria-labelledby="pain-heading">
     <div class="container">
-      <div class="section-header centered">
-        <span class="eyebrow" style="margin-bottom: 14px;">
+      <div class="section-header centered reveal">
+        <span class="eyebrow" style="margin-bottom: 16px;">
           <span class="eyebrow-dot" aria-hidden="true"></span>
           {showcase.painEyebrow}
         </span>
@@ -197,7 +197,7 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
         <p>{showcase.painSubtitle}</p>
       </div>
 
-      <div class="pain-grid">
+      <div class="pain-grid reveal">
         {showcase.pains.map((p) => (
           <article class="pain-card">
             <div class="pain-before">
@@ -205,14 +205,14 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
               <p>{p.beforeText}</p>
             </div>
             <div class="pain-after">
-              <span class="pain-tag-good">✓ {p.afterLabel}</span>
+              <span class="pain-tag-good">● {p.afterLabel}</span>
               <p>{p.afterText}</p>
             </div>
           </article>
         ))}
       </div>
 
-      <div class="ram-panel" aria-label={showcase.ramTitle}>
+      <div class="ram-panel reveal" aria-label={showcase.ramTitle}>
         <div class="ram-panel-head">
           <h3>{showcase.ramTitle}</h3>
           <span>{showcase.ramSubtitle}</span>
@@ -243,46 +243,36 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
     </div>
   </section>
 
-  <!-- Raycast-Style Bento Feature Showcase -->
+  <!-- Spotlight Bento Feature Grid -->
   <section class="section" aria-labelledby="features-heading">
     <div class="container">
-      <div class="section-header centered">
+      <div class="section-header centered reveal">
         <h2 id="features-heading">{h.featuresTitle}</h2>
         <p>{h.featuresSubtitle}</p>
       </div>
 
       <div class="bento-grid">
-        <article class="bento-card featured span-7">
+        <article class="bento-card featured span-7 reveal">
           <div>
             <span class="feature-tag">{h.bento.quicklook.tag}</span>
             <h3>{h.bento.quicklook.title}</h3>
             <p>{h.bento.quicklook.description}</p>
           </div>
-          <div class="mini-preview" id="bento-ql-preview">
-            <div class="mini-preview-head">
-              <span id="bento-ql-left">{quicklookSamples[0].headLeft}</span>
-              <span id="bento-ql-right">{quicklookSamples[0].headRight}</span>
-            </div>
-            <pre id="bento-ql-body" style="margin: 0; font: inherit; white-space: pre-wrap;">{quicklookSamples[0].lines.join('\n')}</pre>
+          <div class="bento-shot-wrap">
+            <img src={assetPath('screenshots/quick-look.png')} alt="Flint Quick Look syntax highlighting preview" loading="lazy" />
           </div>
-          <div class="pill-row" role="group" aria-label="Quick Look format previews">
-            {quicklookSamples.map((s, idx) => (
-              <button
-                type="button"
-                class="pill ql-pill-btn"
-                aria-pressed={idx === 0 ? 'true' : 'false'}
-                data-ql-idx={idx}
-              >
-                {s.label}
-              </button>
-            ))}
+          <div class="pill-row">
+            <span class="pill pill-accent">PDF</span>
+            <span class="pill">XLSX / CSV</span>
             <span class="pill">DOCX / PPTX</span>
-            <span class="pill">Images</span>
+            <span class="pill">Code (syntect)</span>
+            <span class="pill">Markdown</span>
             <span class="pill">Video / Audio</span>
+            <span class="pill">ZIP &amp; Folders</span>
           </div>
         </article>
 
-        <article class="bento-card span-5">
+        <article class="bento-card span-5 reveal">
           <div>
             <span class="feature-tag">{h.bento.bookmarks.tag}</span>
             <h3>{h.bento.bookmarks.title}</h3>
@@ -302,7 +292,7 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
           </div>
         </article>
 
-        <article class="bento-card span-4">
+        <article class="bento-card span-4 reveal">
           <div>
             <span class="feature-tag">{h.bento.files.tag}</span>
             <h3>{h.bento.files.title}</h3>
@@ -315,19 +305,18 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
           </div>
         </article>
 
-        <article class="bento-card span-4">
+        <article class="bento-card span-4 reveal">
           <div>
             <span class="feature-tag">{h.bento.clipboard.tag}</span>
             <h3>{h.bento.clipboard.title}</h3>
             <p>{h.bento.clipboard.description}</p>
           </div>
-          <div class="pill-row">
-            <span class="pill"><kbd>Win</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></span>
-            <span class="pill">Text &amp; PNG</span>
+          <div class="bento-shot-wrap">
+            <img src={assetPath('screenshots/clipboard.png')} alt="Flint Clipboard History dual-pane preview" loading="lazy" />
           </div>
         </article>
 
-        <article class="bento-card span-4">
+        <article class="bento-card span-4 reveal">
           <div>
             <span class="feature-tag">{h.bento.buffer.tag}</span>
             <h3>{h.bento.buffer.title}</h3>
@@ -336,28 +325,36 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
           <div class="pill-row">
             <span class="pill"><kbd>Alt</kbd> + <kbd>↑</kbd></span>
             <span class="pill"><kbd>→</kbd> Actions</span>
+            <span class="pill"><kbd>Ctrl</kbd> + <kbd>↵</kbd> Reveal</span>
           </div>
         </article>
 
-        <article class="bento-card span-6">
+        <article class="bento-card span-6 reveal">
           <div>
             <span class="feature-tag">{h.bento.snippetsCalc.tag}</span>
             <h3>{h.bento.snippetsCalc.title}</h3>
             <p>{h.bento.snippetsCalc.description}</p>
           </div>
+          <div class="bento-shot-wrap">
+            <img src={assetPath('screenshots/calculator.png')} alt="Flint inline calculator computing =2^10 + sqrt(144)" loading="lazy" />
+          </div>
           <div class="pill-row">
             <span class="pill">&#123;date&#125;</span>
             <span class="pill">&#123;time&#125;</span>
             <span class="pill">&#123;clipboard&#125;</span>
-            <span class="pill">= 149 EUR in USD</span>
+            <span class="pill pill-accent">= 2^10 + sqrt(144)</span>
+            <span class="pill">0xFF in dec</span>
           </div>
         </article>
 
-        <article class="bento-card span-6">
+        <article class="bento-card span-6 reveal">
           <div>
             <span class="feature-tag">{h.bento.i18nThemes.tag}</span>
             <h3>{h.bento.i18nThemes.title}</h3>
             <p>{h.bento.i18nThemes.description}</p>
+          </div>
+          <div class="bento-shot-wrap">
+            <img src={assetPath('screenshots/preferences.png')} alt="Flint Preferences themes and live preview" loading="lazy" />
           </div>
           <div class="pill-row">
             {appLocales.map((l) => (
@@ -371,10 +368,10 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
 
   <section class="section-tight" aria-labelledby="shortcuts-heading">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <h2 id="shortcuts-heading">{h.shortcutsTitle}</h2>
       </div>
-      <div class="grid-2">
+      <div class="grid-2 reveal">
         {h.shortcuts.map((sc) => (
           <div class="shortcut-row">
             <div class="shortcut-keys">
@@ -391,7 +388,7 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
 
   <section class="section" aria-labelledby="privacy-heading">
     <div class="container">
-      <div class="panel">
+      <div class="panel reveal">
         <h2 id="privacy-heading">{h.privacyTitle}</h2>
         <p>{h.privacyBody}</p>
         <ul class="check-list">
@@ -405,10 +402,10 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
 
   <section class="section-tight" aria-labelledby="faq-heading">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <h2 id="faq-heading">{h.faqTitle}</h2>
       </div>
-      <div class="faq-list">
+      <div class="faq-list reveal">
         {h.faqs.map((item, idx) => (
           <details class="faq-item" open={idx === 0}>
             <summary>{item.q}</summary>
@@ -421,7 +418,7 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
 
   <section class="section">
     <div class="container">
-      <div class="cta-banner">
+      <div class="cta-banner reveal">
         <h2>{h.ctaTitle}</h2>
         <p>{h.ctaSubtitle}</p>
         <div class="hero-actions">
@@ -444,112 +441,89 @@ const appLocales = ['English', 'Deutsch', 'Français', 'Español', '简体中文
     </div>
   </section>
 
-  <script is:inline define:vars={{ scenarios: showcase.scenarios, qlSamples: quicklookSamples }}>
+  <script is:inline define:vars={{ shotsMeta: realShots.map((s) => ({ tab: s.tab, title: s.title, badge: s.badge, caption: s.caption })) }}>
     (() => {
-      const tabsWrap = document.querySelector('#flint-live-demo .demo-tabs');
-      const tabs = Array.from(document.querySelectorAll('#flint-live-demo .demo-tab'));
-      const queryEl = document.getElementById('demo-query-text');
-      const hotkeyEl = document.getElementById('demo-hotkey-badge');
-      const sectionEl = document.getElementById('demo-section-label');
-      const listEl = document.getElementById('demo-item-list');
-      const previewPane = document.getElementById('demo-preview-pane');
-      const previewTitle = document.getElementById('demo-preview-title');
-      const previewBadge = document.getElementById('demo-preview-badge');
-      const previewLines = document.getElementById('demo-preview-lines');
+      // 1. Real-app interactive showcase tab switcher
+      const tabsWrap = document.querySelector('#flint-real-stage .showcase-tabs');
+      const tabs = Array.from(document.querySelectorAll('#flint-real-stage .showcase-tab'));
+      const panels = Array.from(document.querySelectorAll('#flint-real-stage .stage-shot'));
+      const titleEl = document.getElementById('stage-title');
+      const badgeEl = document.getElementById('stage-badge');
+      const capLabelEl = document.getElementById('stage-caption-label');
+      const capTextEl = document.getElementById('stage-caption-text');
 
       let current = 0;
       let timer = null;
-      let typingTimer = null;
 
-      function escapeHtml(s) {
-        return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      }
-
-      function renderScenario(index, animateTyping) {
-        const sc = scenarios[index];
-        if (!sc || !queryEl || !listEl) return;
-        current = index;
-
-        tabs.forEach((t, i) => t.setAttribute('aria-selected', i === index ? 'true' : 'false'));
-        if (hotkeyEl) hotkeyEl.textContent = sc.hotkey;
-        if (sectionEl) sectionEl.textContent = sc.sectionLabel;
-        if (previewTitle) previewTitle.textContent = sc.previewTitle;
-        if (previewBadge) previewBadge.textContent = sc.previewBadge;
-        if (previewLines) previewLines.textContent = sc.previewLines.join('\n');
-
-        if (previewPane) {
-          previewPane.style.animation = 'none';
-          void previewPane.offsetWidth;
-          previewPane.style.animation = '';
-        }
-
-        listEl.innerHTML = sc.items
-          .map(
-            (item) => `<li>
-              <div class="launcher-item-left">
-                <span class="item-dot" aria-hidden="true">${escapeHtml(item.icon)}</span>
-                <div style="min-width: 0;">
-                  <div class="launcher-item-title">${escapeHtml(item.name)}</div>
-                  <div class="launcher-item-sub">${escapeHtml(item.sub)}</div>
-                </div>
-              </div>
-              <kbd>${escapeHtml(item.badge)}</kbd>
-            </li>`
-          )
-          .join('');
-
-        if (typingTimer) clearInterval(typingTimer);
-        if (!animateTyping || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          queryEl.textContent = sc.query;
-          return;
-        }
-        let pos = 0;
-        queryEl.textContent = '';
-        typingTimer = setInterval(() => {
-          pos += 1;
-          queryEl.textContent = sc.query.slice(0, pos);
-          if (pos >= sc.query.length) {
-            clearInterval(typingTimer);
-            typingTimer = null;
-          }
-        }, 55);
-      }
-
-      function startAutoplay() {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        if (timer) clearInterval(timer);
-        timer = setInterval(() => {
-          renderScenario((current + 1) % scenarios.length, true);
-        }, 5500);
+      function showShot(idx) {
+        const meta = shotsMeta[idx];
+        if (!meta) return;
+        current = idx;
+        tabs.forEach((t, i) => t.setAttribute('aria-selected', i === idx ? 'true' : 'false'));
+        panels.forEach((p, i) => p.classList.toggle('is-active', i === idx));
+        if (titleEl) titleEl.textContent = meta.title;
+        if (badgeEl) badgeEl.textContent = meta.badge;
+        if (capLabelEl) capLabelEl.textContent = meta.tab;
+        if (capTextEl) capTextEl.textContent = meta.caption;
       }
 
       tabs.forEach((tab, idx) => {
         tab.addEventListener('click', () => {
           if (timer) clearInterval(timer);
           if (tabsWrap) tabsWrap.classList.add('is-paused');
-          renderScenario(idx, true);
+          showShot(idx);
         });
       });
 
-      startAutoplay();
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        timer = setInterval(() => showShot((current + 1) % shotsMeta.length), 5500);
+      }
 
-      // Bento Quick Look interactive format switcher
-      const qlBtns = Array.from(document.querySelectorAll('.ql-pill-btn'));
-      const qlLeft = document.getElementById('bento-ql-left');
-      const qlRight = document.getElementById('bento-ql-right');
-      const qlBody = document.getElementById('bento-ql-body');
+      // 2. One-click copy Scoop command
+      const copyBtn = document.getElementById('scoop-copy-btn');
+      if (copyBtn) {
+        const origLabel = copyBtn.textContent;
+        copyBtn.addEventListener('click', async () => {
+          const cmd = copyBtn.getAttribute('data-cmd') || '';
+          try {
+            await navigator.clipboard.writeText(cmd);
+            copyBtn.textContent = copyBtn.getAttribute('data-copied') || 'Copied';
+            copyBtn.classList.add('is-copied');
+            setTimeout(() => {
+              copyBtn.textContent = origLabel;
+              copyBtn.classList.remove('is-copied');
+            }, 1800);
+          } catch {}
+        });
+      }
 
-      qlBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.getAttribute('data-ql-idx'));
-          const sample = qlSamples[idx];
-          if (!sample) return;
-          qlBtns.forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
-          if (qlLeft) qlLeft.textContent = sample.headLeft;
-          if (qlRight) qlRight.textContent = sample.headRight;
-          if (qlBody) qlBody.textContent = sample.lines.join('\n');
+      // 3. Mouse-tracking radial spotlight glow on Bento cards
+      document.querySelectorAll('.bento-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
         });
       });
+
+      // 4. Scroll-triggered reveals
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      }
     })();
   </script>
 </BaseLayout>

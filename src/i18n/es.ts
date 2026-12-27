@@ -13,7 +13,7 @@ export const es: Dictionary = {
     metaTitle: 'Flint — Lanzador de aplicaciones y Quick Look nativo para Windows 11 (Rust + GPUI)',
     metaDescription:
       'Lanzador nativo para Windows en Rust + GPUI con Quick Look integrado, marcadores de 10 navegadores, búsqueda UFFS/Everything e historial del portapapeles. <30 ms, <30 MB RAM, 100 % local.',
-    eyebrow: 'Flint v0.2.0 · Rust + GPUI · DirectX 11 Nativo',
+    eyebrow: 'Flint v0.2.1 · Rust + GPUI · DirectX 11 Nativo',
     h1: 'Tu atajo hacia todo en Windows.',
     subtitle:
       'Abre aplicaciones, previsualiza cualquier archivo con Espacio (Quick Look), busca marcadores en 10 navegadores, encuentra archivos NTFS al instante y recupera tu portapapeles — en <30 ms y <30 MB de RAM.',
@@ -124,7 +124,7 @@ export const es: Dictionary = {
       },
     ],
     ctaTitle: 'Mejora tu teclado en Windows hoy mismo.',
-    ctaSubtitle: 'Descarga Flint v0.2.0 (instalador o ZIP portable) desde GitHub Releases.',
+    ctaSubtitle: 'Descarga Flint v0.2.1 (instalador o ZIP portable) desde GitHub Releases.',
   },
   comparison: {
     metaTitle: 'Flint vs Raycast Windows, PowerToys Run y Flow Launcher — Comparativa',
@@ -132,7 +132,7 @@ export const es: Dictionary = {
       'Comparativa objetiva de lanzadores Windows: Flint (Rust + GPUI) frente a Raycast Windows, PowerToys Command Palette y Flow Launcher.',
     eyebrow: 'Comparativa de lanzadores Windows',
     h1: 'Ergonomía de Raycast y Alfred en Windows — en Rust nativo.',
-    subtitle: 'Compara Flint v0.2.0 con PowerToys Run / Command Palette, Raycast para Windows y Flow Launcher.',
+    subtitle: 'Compara Flint v0.2.1 con PowerToys Run / Command Palette, Raycast para Windows y Flow Launcher.',
     tableHeaders: {
       criterion: 'Criterio',
       flint: 'Flint',
@@ -185,6 +185,6 @@ export const es: Dictionary = {
     tagline: 'Lanzador de aplicaciones y Quick Look nativo para Windows en Rust + GPUI. Rápido y 100 % local.',
     languagesHeading: 'Idiomas',
     linksHeading: 'Recursos',
-    licenseNote: 'Flint v0.2.0 para Windows 10 y 11 (x64).',
+    licenseNote: 'Flint v0.2.1 para Windows 10 y 11 (x64).',
   },
 };

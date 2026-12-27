@@ -13,7 +13,7 @@ export const zhCn: Dictionary = {
     metaTitle: 'Flint — Windows 11 原生极速启动器与空格预览 Quick Look（Rust + GPUI）',
     metaDescription:
       '基于 Rust + GPUI（DirectX 11）打造的 Windows 键盘优先启动器：内置资源管理器空格 Quick Look 预览、10 款浏览器书签搜索、UFFS/Everything 秒搜与双栏剪贴板。<30ms 唤醒，<30MB 内存，纯本地免账号。',
-    eyebrow: 'Flint v0.2.0 · Rust + GPUI · DirectX 11 原生渲染',
+    eyebrow: 'Flint v0.2.1 · Rust + GPUI · DirectX 11 原生渲染',
     h1: '为 Windows 打造的毫秒级效率中枢。',
     subtitle:
       '秒启应用、在资源管理器里按空格即时预览文件（Quick Look）、跨 10 款浏览器搜书签、UFFS / Everything 秒搜全盘文件、回溯文本与截图剪贴板——唤醒 <30ms、常驻 <30MB。',
@@ -123,7 +123,7 @@ export const zhCn: Dictionary = {
       },
     ],
     ctaTitle: '今天就升级你的 Windows 键盘体验。',
-    ctaSubtitle: '前往 GitHub Releases 下载 Flint v0.2.0 安装包或便携 ZIP。',
+    ctaSubtitle: '前往 GitHub Releases 下载 Flint v0.2.1 安装包或便携 ZIP。',
   },
   comparison: {
     metaTitle: 'Flint 对比 Raycast Windows、PowerToys Run 与 Flow Launcher',
@@ -176,6 +176,6 @@ export const zhCn: Dictionary = {
     tagline: '基于 Rust + GPUI 构建的 Windows 原生启动器与 Quick Look。极速、键盘优先、纯本地。',
     languagesHeading: '多语言版本',
     linksHeading: '相关链接',
-    licenseNote: 'Flint v0.2.0 适用于 Windows 10 & 11 (x64)。',
+    licenseNote: 'Flint v0.2.1 适用于 Windows 10 & 11 (x64)。',
   },
 };

@@ -1,35 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
   <defs>
-    <radialGradient id="glow" cx="50%" cy="18%" r="65%">
-      <stop offset="0%" stop-color="#F05A28" stop-opacity="0.28"/>
-      <stop offset="55%" stop-color="#F05A28" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#070709" stop-opacity="0"/>
+    <radialGradient id="glow" cx="50%" cy="10%" r="70%">
+      <stop offset="0%" stop-color="#F05A28" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#F05A28" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
     </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
     <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#14151A"/>
-      <stop offset="100%" stop-color="#0D0E12"/>
+      <stop offset="0%" stop-color="#121318"/>
+      <stop offset="100%" stop-color="#0A0B0E"/>
     </linearGradient>
-    <linearGradient id="icon-bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#27292E"/>
-      <stop offset="100%" stop-color="#191B1E"/>
+    <linearGradient id="iconbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E2028"/>
+      <stop offset="100%" stop-color="#08090C"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFB27D"/>
+      <stop offset="42%" stop-color="#FF6B35"/>
+      <stop offset="100%" stop-color="#D93F14"/>
+    </linearGradient>
+    <linearGradient id="facet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFD4BA"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="#070709"/>
+  <rect width="1200" height="630" fill="#050507"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
   <rect width="1200" height="630" fill="url(#glow)"/>
-  <rect x="72" y="72" width="1056" height="486" rx="28" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="2"/>
+  <rect x="64" y="64" width="1072" height="502" rx="30" fill="url(#card)" fill-opacity="0.92" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+  <line x1="65" y1="64" x2="1135" y2="64" stroke="#FF8C42" stroke-opacity="0.35" stroke-width="1.5"/>
 
-  <!-- Flint Icon -->
-  <rect x="124" y="124" width="84" height="84" rx="20" fill="url(#icon-bg)" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
-  <rect x="136" y="153" width="60" height="26" rx="7" fill="#111214" stroke="#FFFFFF" stroke-opacity="0.08"/>
-  <rect x="144" y="160" width="6" height="12" rx="2" fill="#F05A28"/>
-  <rect x="156" y="163" width="32" height="6" rx="3" fill="#E6E7EB" fill-opacity="0.9"/>
-  <circle cx="192" cy="140" r="3" fill="#F05A28"/>
+  <!-- New Flint Kinetic Spark Prism Logo -->
+  <g transform="translate(120, 118) scale(0.35)">
+    <rect x="10" y="10" width="236" height="236" rx="58" fill="url(#iconbg)"/>
+    <rect x="11" y="11" width="234" height="234" rx="57" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="3"/>
+    <path d="M128 38 L150 106 L218 128 L150 150 L128 218 L106 150 L38 128 L106 106 Z" fill="url(#spark)"/>
+    <path d="M128 38 L128 128 L38 128 L106 106 Z" fill="url(#facet)" fill-opacity="0.93"/>
+    <path d="M128 38 L150 106 L128 128 Z" fill="#FFFFFF" fill-opacity="0.34"/>
+    <path d="M128 105 L151 128 L128 151 L105 128 Z" fill="#FFFFFF"/>
+  </g>
 
-  <text x="232" y="166" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="42" font-weight="700" letter-spacing="-1">Flint</text>
-  <text x="232" y="202" fill="#9A9CA6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21">Windows App Launcher &amp; Quick Look · Rust + GPUI</text>
+  <text x="232" y="162" fill="#FFFFFF" font-family="Segoe UI Variable, Segoe UI, system-ui, sans-serif" font-size="44" font-weight="700" letter-spacing="-1">Flint</text>
+  <text x="232" y="198" fill="#9A9CA6" font-family="Segoe UI Variable, Segoe UI, system-ui, sans-serif" font-size="21">Windows App Launcher &amp; Quick Look · v0.2.1 · Rust + GPUI</text>
 
-  <text x="124" y="314" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.5">Your shortcut to everything</text>
-  <text x="124" y="382" fill="#F05A28" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.5">on Windows 11.</text>
+  <text x="124" y="320" fill="#FFFFFF" font-family="Segoe UI Variable, Segoe UI, system-ui, sans-serif" font-size="60" font-weight="700" letter-spacing="-2">Your shortcut to everything</text>
+  <text x="124" y="392" fill="#F05A28" font-family="Segoe UI Variable, Segoe UI, system-ui, sans-serif" font-size="60" font-weight="700" letter-spacing="-2">on Windows 11.</text>
 
-  <text x="124" y="468" fill="#B4B6C0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="21">&lt;30ms Wake · &lt;30MB RAM · Quick Look · 10-Browser Bookmarks · UFFS · 100% Local</text>
+  <text x="124" y="480" fill="#B4B6C0" font-family="Segoe UI Variable, Segoe UI, system-ui, sans-serif" font-size="21">&lt;30ms Wake · &lt;30MB RAM · Quick Look · 10-Browser Bookmarks · UFFS · 100% Local</text>
 </svg>

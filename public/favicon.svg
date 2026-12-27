@@ -1,28 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
   <defs>
-    <linearGradient id="bg-a" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#27292E"/>
-      <stop offset="100%" stop-color="#191B1E"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E2028"/>
+      <stop offset="55%" stop-color="#101116"/>
+      <stop offset="100%" stop-color="#08090C"/>
     </linearGradient>
-    <linearGradient id="slot-a" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#111214"/>
-      <stop offset="100%" stop-color="#16181B"/>
+    <radialGradient id="glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#F05A28" stop-opacity="0.38"/>
+      <stop offset="62%" stop-color="#F05A28" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#F05A28" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="spark" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFB27D"/>
+      <stop offset="42%" stop-color="#FF6B35"/>
+      <stop offset="100%" stop-color="#D93F14"/>
+    </linearGradient>
+    <linearGradient id="facet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFD4BA"/>
     </linearGradient>
   </defs>
-  <!-- Squircle base (Windows 11 / Braun matte slate) -->
-  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg-a)"/>
-  <!-- Subtle 1px inner top highlight -->
-  <rect x="17" y="17" width="222" height="222" rx="51" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="2"/>
-
-  <!-- Precision recessed command bar slot -->
-  <rect x="44" y="96" width="168" height="64" rx="18" fill="url(#slot-a)" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2"/>
-
-  <!-- Braun signal-orange spark/caret -->
-  <rect x="64" y="112" width="14" height="32" rx="4" fill="#F05A28"/>
-
-  <!-- Subtle minimalist input bar indicator (balanced Swiss proportion) -->
-  <rect x="94" y="121" width="90" height="14" rx="7" fill="#E6E7EB" fill-opacity="0.9"/>
-
-  <!-- Tiny precision detent notch on top-right corner (Dieter Rams detail) -->
-  <circle cx="192" cy="60" r="6" fill="#F05A28" fill-opacity="0.92"/>
+  <rect x="10" y="10" width="236" height="236" rx="58" fill="url(#bg)"/>
+  <rect x="10" y="10" width="236" height="236" rx="58" fill="url(#glow)"/>
+  <rect x="11" y="11" width="234" height="234" rx="57" fill="none" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="2"/>
+  <path d="M128 38 L150 106 L218 128 L150 150 L128 218 L106 150 L38 128 L106 106 Z" fill="url(#spark)"/>
+  <path d="M128 38 L128 128 L38 128 L106 106 Z" fill="url(#facet)" fill-opacity="0.93"/>
+  <path d="M128 38 L150 106 L128 128 Z" fill="#FFFFFF" fill-opacity="0.34"/>
+  <path d="M128 105 L151 128 L128 151 L105 128 Z" fill="#FFFFFF"/>
 </svg>
