@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG, localizePath, type Locale } from '../i18n/config';
+import { getDictionary } from '../i18n';
+import { LEGAL_COPY } from '../i18n/legal';
+
+interface Props {
+  locale: Locale;
+  kind: 'eula' | 'privacy';
+}
+
+const { locale, kind } = Astro.props;
+const dict = getDictionary(locale);
+const bundle = LEGAL_COPY[locale] ?? LEGAL_COPY.en;
+const doc = kind === 'eula' ? bundle.eula : bundle.privacy;
+const slug = kind;
+const site = Astro.site ?? new URL('https://flint.island-x.autos');
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: dict.nav.home,
+      item: `${site.origin}${localizePath(locale)}`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: doc.title,
+      item: `${site.origin}${localizePath(locale, slug)}`,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  locale={locale}
+  slug={slug}
+  title={doc.metaTitle}
+  description={doc.metaDescription}
+  jsonLd={[breadcrumbSchema]}
+>
+  <section class="section">
+    <div class="container legal-container">
+      <!-- Top Bidirectional Bar: Jump Straight Back to Home + Switch EULA <-> Privacy -->
+      <div class="legal-topbar">
+        <a class="btn btn-secondary btn-sm" href={localizePath(locale)}>
+          {dict.comparison.backHome}
+        </a>
+
+        <div class="legal-tabs" role="navigation" aria-label="Legal documents">
+          <a
+            class={`legal-tab${kind === 'eula' ? ' is-active' : ''}`}
+            href={localizePath(locale, 'eula')}
+            aria-current={kind === 'eula' ? 'page' : undefined}
+          >
+            {bundle.eulaTab}
+          </a>
+          <a
+            class={`legal-tab${kind === 'privacy' ? ' is-active' : ''}`}
+            href={localizePath(locale, 'privacy')}
+            aria-current={kind === 'privacy' ? 'page' : undefined}
+          >
+            {bundle.privacyTab}
+          </a>
+        </div>
+      </div>
+
+      <!-- Smartisan White-Porcelain Legal Document Sheet -->
+      <article class="legal-sheet">
+        <header class="legal-header">
+          <span class="mono-label">{doc.eyebrow}</span>
+          <h1>{doc.title}</h1>
+          <p class="legal-meta">{doc.effectiveMeta}</p>
+        </header>
+
+        {doc.summaryBody && (
+          <div class="legal-summary">
+            {doc.summaryTitle && <strong>{doc.summaryTitle}：</strong>}
+            <span>{doc.summaryBody}</span>
+          </div>
+        )}
+
+        <div class="legal-clauses">
+          {doc.sections.map((sec) => (
+            <section class="legal-clause">
+              <h2>{sec.heading}</h2>
+              {sec.paragraphs?.map((p) => <p>{p}</p>)}
+              {sec.bullets && (
+                <ul>
+                  {sec.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+        </div>
+
+        <footer class="legal-sheet-footer">
+          <p>
+            {doc.contactPrefix}{' '}
+            <a href={`mailto:${SITE_CONFIG.supportEmail}`}>{SITE_CONFIG.supportEmail}</a>.
+          </p>
+        </footer>
+      </article>
+
+      <!-- Bottom Return Navigation -->
+      <div class="legal-bottom-nav">
+        <a class="btn btn-secondary" href={localizePath(locale)}>
+          {dict.comparison.backHome}
+        </a>
+        <a
+          class="back-link"
+          style="margin-top: 0;"
+          href={localizePath(locale, kind === 'eula' ? 'privacy' : 'eula')}
+        >
+          {kind === 'eula' ? bundle.privacyTab : bundle.eulaTab} →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -70,7 +70,7 @@ export interface Dictionary {
       clipboard: FeatureItem;
       buffer: FeatureItem;
       snippetsCalc: FeatureItem;
-      i18nThemes: FeatureItem;
+      universalActions: FeatureItem;
     };
     shortcutsTitle: string;
     shortcuts: ShortcutItem[];

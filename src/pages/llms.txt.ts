@@ -19,11 +19,12 @@ export const GET: APIRoute = ({ site }) => {
 - Performance Targets: <30 ms hotkey wake, <16 ms keystroke-to-frame, <30 MB idle RAM
 - Privacy & Distribution: 100% local-first, no cloud account, no telemetry, no admin rights required, installer (.exe), portable ZIP + SHA-256, Scoop bucket
 - Signature Capabilities:
-  - Built-in macOS-style Quick Look (Space in Explorer, Desktop, Open/Save dialogs, or Flint): previews Images, PDFs (WinRT), Excel/CSV, Word/PowerPoint, Markdown, Syntax-Highlighted Code (syntect), Audio/Video (MediaFoundation), Archives, and Folders without locking files
+  - Built-in macOS-style Spacebar Quick Look (Space in File Explorer, Desktop, Open/Save dialogs, or Flint): previews PDFs (WinRT), Excel/CSV, Word/PowerPoint, Markdown, Syntax-Highlighted Code (syntect), Images, Audio/Video (MediaFoundation), Archives, Folders, and .lnk shortcuts instantaneously without waiting 3–5 seconds for heavy apps to launch, with live ↑/↓ file switching
+  - Global Universal Actions (Win + Alt + \\): act immediately on any highlighted text in any app or selected file in Explorer/Desktop (web search, open URL/path, evaluate math, Quick Look, open terminal at folder, File Buffer batch actions)
   - 10-Browser Bookmark Search (Edge, Chrome, Brave, Firefox, Vivaldi, Opera/GX, Zen, Dia, Ardia, Yandex) + Ephemeral URL History with configurable auto-expiry
-  - Triple-Engine File Search: UFFS (Rust NTFS MFT), Everything (es.exe), and local folder fallback + keyboard directory navigation
-  - Dual-Pane Clipboard History (text & screenshots, password-manager exclusion)
-  - File Buffer & Universal Actions, Dynamic Snippets, Inline Calculator, System Commands, 6-Locale Built-in UI (EN/DE/FR/ES/ZH/ZH-TW)
+  - Instant Disk & Folder Search: UFFS (open-source Rust NTFS MFT engine) paired with Flint's zero-setup built-in folder indexer and interactive ~ / \\ folder browser
+  - Dual-Pane Clipboard History (Win + Alt + C, text & screenshots, automatic password-manager exclusion)
+  - Dynamic Snippets (;snip), Inline Calculator, System Commands, and 6 restrained themes with hot-reload TOML configuration
 
 ## Primary Pages
 - Home (English): ${origin}${localizePath('en')}

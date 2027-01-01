@@ -86,12 +86,12 @@ export const SITE_CONFIG = {
   githubUrl: 'https://github.com/IsLand-x/flint-releases',
   releasesUrl: 'https://github.com/IsLand-x/flint-releases/releases/latest',
   issuesUrl: 'https://github.com/IsLand-x/flint-releases/issues',
-  privacyUrl: 'https://island-x.github.io/flint-releases/privacy.html',
-  licenseUrl: 'https://island-x.github.io/flint-releases/license.html',
+  privacyUrl: 'https://flint.island-x.autos/privacy/',
+  licenseUrl: 'https://flint.island-x.autos/eula/',
   storeUrl: 'https://apps.microsoft.com/detail/9NWC4HLW19FV',
   scoopBucketUrl: 'https://github.com/IsLand-x/flint-releases',
   supportEmail: 'help@island-x.autos',
-  version: '0.2.1',
+  version: '0.2.2',
   requirements: 'Windows 10 / Windows 11 (x64)',
 };
 

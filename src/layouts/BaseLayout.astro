@@ -45,7 +45,7 @@ const softwareJsonLd = {
   downloadUrl: SITE_CONFIG.storeUrl,
   installUrl: SITE_CONFIG.storeUrl,
   image: ogImage,
-  license: SITE_CONFIG.licenseUrl,
+  license: `${site.origin}${localizePath(locale, 'eula')}`,
   isAccessibleForFree: true,
   description,
   publisher: {
@@ -60,12 +60,12 @@ const softwareJsonLd = {
   },
   featureList: [
     'Instant Windows app launcher (Alt+Space)',
-    'Native Quick Look preview (PDF, Office, Markdown, Code, Images, Audio/Video, ZIP)',
-    '10-browser bookmark search',
-    'Triple-engine file search (UFFS, Everything, local folders)',
-    'Local clipboard history (text and screenshots)',
-    'Text snippets and inline calculator',
-    '6 built-in UI languages',
+    'Spacebar Quick Look in File Explorer & Desktop (15+ formats with live ↑/↓ switching)',
+    'Global Universal Actions on selected text & Explorer files (Win+Alt+\\)',
+    '10-browser bookmark search + ephemeral URL memory',
+    'Instant NTFS MFT disk search (UFFS) + built-in folder index & ~ / \\ folder browser',
+    'Local dual-pane clipboard history (text and screenshots)',
+    'Dynamic text snippets and inline calculator',
   ],
 };
 
@@ -118,7 +118,23 @@ const hasAnalytics = Boolean(umamiWebsiteId || cfBeaconToken || plausibleDomain)
     <link rel="icon" href={assetPath('favicon.ico')} sizes="any" />
     <link rel="apple-touch-icon" sizes="180x180" href={assetPath('apple-touch-icon.png')} />
     <link rel="manifest" href={assetPath('site.webmanifest')} />
-    <meta name="theme-color" content="#070709" />
+    <meta name="theme-color" content="#F4F3EF" />
+
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={assetPath('fonts/regular/smartisan-compact-regular-latin.woff2')}
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={assetPath('fonts/bold/smartisan-compact-bold-latin.woff2')}
+      crossorigin
+    />
+    <link rel="stylesheet" href={assetPath('fonts/smartisan-compact.css')} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_CONFIG.brandName} />
@@ -237,7 +253,7 @@ const hasAnalytics = Boolean(umamiWebsiteId || cfBeaconToken || plausibleDomain)
               <img src={assetPath('favicon.svg')} alt="Flint logo" width="24" height="24" />
               <span>{SITE_CONFIG.brandName}</span>
             </a>
-            <p style="margin: 12px 0 0; color: var(--text-muted); font-size: 0.9rem; max-width: 340px;">
+            <p class="footer-tagline">
               {dict.footer.tagline}
             </p>
           </div>
@@ -259,12 +275,18 @@ const hasAnalytics = Boolean(umamiWebsiteId || cfBeaconToken || plausibleDomain)
                 </a>
               </li>
               <li>
-                <a href={SITE_CONFIG.privacyUrl} rel="noopener noreferrer" target="_blank">
+                <a
+                  href={localizePath(locale, 'privacy')}
+                  aria-current={slug === 'privacy' ? 'page' : undefined}
+                >
                   {dict.footer.privacy}
                 </a>
               </li>
               <li>
-                <a href={SITE_CONFIG.licenseUrl} rel="noopener noreferrer" target="_blank">
+                <a
+                  href={localizePath(locale, 'eula')}
+                  aria-current={slug === 'eula' ? 'page' : undefined}
+                >
                   {dict.footer.license}
                 </a>
               </li>

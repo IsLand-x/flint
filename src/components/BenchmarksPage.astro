@@ -42,12 +42,8 @@ const breadcrumbSchema = {
   <section class="section">
     <div class="container">
       <span class="mono-label">{b.eyebrow}</span>
-      <h1 style="margin: 14px 0 14px; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.12; letter-spacing: -0.03em; max-width: 800px; color: var(--text);">
-        {b.h1}
-      </h1>
-      <p style="margin: 0 0 36px; color: var(--text-muted); max-width: 700px; font-size: 1.05rem;">
-        {b.subtitle}
-      </p>
+      <h1 class="page-title">{b.h1}</h1>
+      <p class="page-lead">{b.subtitle}</p>
 
       <div class="section-header">
         <h2>{b.targetsTitle}</h2>
@@ -85,11 +81,17 @@ const breadcrumbSchema = {
       <div class="panel">
         <h2>{b.reproduceTitle}</h2>
         <p>{b.reproduceIntro}</p>
-        <pre class="code-block"><code>scoop bucket add flint {SITE_CONFIG.scoopBucketUrl}
+        <div class="code-frame">
+          <div class="code-frame-bar" aria-hidden="true">
+            <span class="code-frame-dot"></span>
+            <span class="code-frame-title">PowerShell · Scoop &amp; SHA-256</span>
+          </div>
+          <pre class="code-block"><code>scoop bucket add flint {SITE_CONFIG.scoopBucketUrl}
 scoop install flint
 
 {b.checksumComment}
 Get-FileHash .\Flint-Setup-v{SITE_CONFIG.version}-x64.exe -Algorithm SHA256</code></pre>
+        </div>
       </div>
 
       <a class="back-link" href={localizePath(locale)}>

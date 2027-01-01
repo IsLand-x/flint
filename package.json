@@ -1,5 +1,5 @@
 {
-  "name": "octo-landing",
+  "name": "flint-web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -16,6 +16,7 @@
     "astro": "^5.7.0"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "typescript": "^5.8.0"
   }
 }

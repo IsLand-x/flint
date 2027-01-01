@@ -27,13 +27,15 @@ export interface ShowcaseCopy {
   ramTitle: string;
   ramSubtitle: string;
   tryHint: string;
+  fileSearchTags: [string, string, string];
+  universalActionTags: [string, string, string, string];
   scenarios: DemoScenario[];
 }
 
 export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
   en: {
     painEyebrow: 'Why switch to Flint',
-    painTitle: 'Stop waiting on Windows Search, bloated launchers, and slow file viewers.',
+    painTitle: 'Stop waiting on Windows Search, bloated launchers, and heavy app startups.',
     painSubtitle: 'Three daily Windows frustrations — solved in one native Rust binary.',
     pains: [
       {
@@ -44,9 +46,9 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
       },
       {
         beforeLabel: 'Before',
-        beforeText: 'Opening Word, Excel, or Acrobat just to check one file takes 10 seconds and locks it.',
+        beforeText: 'Waiting 3–5 seconds for Acrobat, Excel, Word, or an IDE to launch just to check one file.',
         afterLabel: 'With Flint',
-        afterText: 'Hit Space in File Explorer for instant Quick Look across PDF, Office, Code & Media.',
+        afterText: 'Hit Space in File Explorer or Desktop to preview 15+ formats instantly, and flick ↑ / ↓ through files.',
       },
       {
         beforeLabel: 'Before',
@@ -58,20 +60,27 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
     ramTitle: 'Idle Memory Footprint (Lower is faster)',
     ramSubtitle: 'Compiled Rust + DirectX 11 vs .NET / Electron / Cloud launchers',
     tryHint: 'Interactive preview — click any tab or watch it play',
+    fileSearchTags: ['UFFS (Rust NTFS MFT)', 'Built-in Folder Index', '~ / \\ Folder Browser'],
+    universalActionTags: [
+      'Win + Alt + \\',
+      'Selected Text → Search / Calc',
+      'URL / Path → Open',
+      'Explorer File → Terminal / Preview',
+    ],
     scenarios: [
       {
         id: 'quicklook',
         tabLabel: 'Space Quick Look',
         hotkey: 'Space',
         query: 'Q4-revenue',
-        sectionLabel: 'Press Space in Explorer or Flint · Non-locking preview',
+        sectionLabel: 'Press Space in Explorer or Desktop · Flick ↑ / ↓ to switch files',
         items: [
           { icon: 'XL', name: 'Q4-revenue-eu.xlsx', sub: 'UFFS · 0.4 ms · 3 sheets · 184 KB', badge: 'Space' },
           { icon: 'PD', name: 'Q4-board-deck.pdf', sub: 'WinRT PDF · 14 pages · Instant render', badge: 'Alt+2' },
           { icon: 'RS', name: 'quicklook/preview.rs', sub: 'Rust · syntect syntax highlighting', badge: 'Alt+3' },
         ],
         previewTitle: 'Quick Look · Q4-revenue-eu.xlsx',
-        previewBadge: 'Sheet 1/3 · Never locks file',
+        previewBadge: 'Sheet 1/3 · ↑↓ Live Switch',
         previewLines: [
           'Region    | Users   | Conversion | Growth',
           'Germany   | 14,820  | 34.2%      | +48%',
@@ -88,7 +97,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Edge Bookmark · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'Recent URL Memory · Auto-expires in 7d', badge: 'Alt+2' },
-          { icon: 'FS', name: 'Flint-Setup-v0.2.1-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0.3 ms)', badge: 'Alt+3' },
+          { icon: 'FS', name: 'Flint-Setup-v0.2.2-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0.3 ms)', badge: 'Alt+3' },
         ],
         previewTitle: 'Unified Instant Search',
         previewBadge: '10 Browsers + NTFS MFT',
@@ -96,7 +105,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
           '✓ Edge, Chrome, Brave, Firefox, Vivaldi',
           '✓ Opera/GX, Zen, Dia, Ardia, Yandex',
           '✓ Typed domains remembered (3d / 7d TTL)',
-          '✓ UFFS → Everything → Local fallback',
+          '✓ UFFS NTFS MFT + Built-in Folder Index + ~ / \\',
         ],
       },
       {
@@ -107,14 +116,14 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         sectionLabel: 'Dual-pane Clipboard History · Password managers auto-skipped',
         items: [
           { icon: 'IMG', name: 'Screenshot 1920×1080 (PNG)', sub: '2 min ago · 248 KB · Enter pastes back', badge: '↵' },
-          { icon: 'TXT', name: 'cargo build --release --locked', sub: '5 min ago · Windows Terminal', badge: 'Alt+2' },
+          { icon: 'TXT', name: 'cargo build --release', sub: '5 min ago · Windows Terminal', badge: 'Alt+2' },
           { icon: 'URL', name: 'https://island-x.github.io/flint/de/', sub: '12 min ago · Microsoft Edge', badge: 'Alt+3' },
         ],
         previewTitle: 'Dual-Pane Preview · Local Only',
         previewBadge: '1Password / Bitwarden Skipped',
         previewLines: [
           '[PNG Preview · 1920×1080 · 248 KB]',
-          'Stored strictly in %APPDATA%\\alfred-win',
+          'Stored strictly in %APPDATA%\\Flint',
           'Press Enter → pastes straight into',
           'your previous active window.',
         ],
@@ -143,7 +152,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
   },
   de: {
     painEyebrow: 'Warum wechseln',
-    painTitle: 'Schluss mit träger Windows-Suche, RAM-Fressern und langsamer Vorschau.',
+    painTitle: 'Schluss mit träger Windows-Suche, RAM-Fressern und langsamen Programmstarts.',
     painSubtitle: 'Drei tägliche Windows-Nervfaktoren – gelöst in einem nativen Rust-Binary.',
     pains: [
       {
@@ -154,9 +163,9 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
       },
       {
         beforeLabel: 'Vorher',
-        beforeText: 'Word, Excel oder Acrobat nur zum kurzen Nachsehen zu öffnen dauert 10 Sekunden und sperrt Dateien.',
+        beforeText: '3–5 Sekunden auf Acrobat, Excel, Word oder eine IDE warten, nur um kurz in eine Datei zu schauen.',
         afterLabel: 'Mit Flint',
-        afterText: 'Leertaste im Explorer drücken: Sofort-Vorschau für PDF, Office, Code & Medien ohne Sperre.',
+        afterText: 'Leertaste im Explorer oder auf dem Desktop drücken: 15+ Formate sofort sehen und mit ↑ / ↓ durchblättern.',
       },
       {
         beforeLabel: 'Vorher',
@@ -168,20 +177,27 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
     ramTitle: 'RAM-Verbrauch im Leerlauf (weniger = schneller)',
     ramSubtitle: 'Kompiliertes Rust + DirectX 11 vs. .NET / Electron / Cloud-Launcher',
     tryHint: 'Interaktive Vorschau – Tab anklicken oder automatisch ansehen',
+    fileSearchTags: ['UFFS (Rust NTFS MFT)', 'Integrierter Ordner-Index', '~ / \\ Ordner-Browser'],
+    universalActionTags: [
+      'Win + Alt + \\',
+      'Markierter Text → Suche / Mathe',
+      'URL / Pfad → Öffnen',
+      'Explorer-Datei → Terminal / Vorschau',
+    ],
     scenarios: [
       {
         id: 'quicklook',
         tabLabel: 'Leertaste Quick Look',
         hotkey: 'Space',
         query: 'Q4-Umsatz',
-        sectionLabel: 'Leertaste im Explorer oder in Flint · Keine Dateisperre',
+        sectionLabel: 'Leertaste im Explorer oder Desktop · Mit ↑ / ↓ live weiterblättern',
         items: [
           { icon: 'XL', name: 'Q4-Umsatz-DACH.xlsx', sub: 'UFFS · 0,4 ms · 3 Tabellen · 184 KB', badge: 'Space' },
           { icon: 'PD', name: 'Q4-Praesentation.pdf', sub: 'WinRT PDF · 14 Seiten · Sofort-Vorschau', badge: 'Alt+2' },
           { icon: 'RS', name: 'quicklook/preview.rs', sub: 'Rust · syntect Syntax-Highlighting', badge: 'Alt+3' },
         ],
         previewTitle: 'Quick Look · Q4-Umsatz-DACH.xlsx',
-        previewBadge: 'Blatt 1/3 · Sperrt Datei nie',
+        previewBadge: 'Blatt 1/3 · ↑↓ Live-Wechsel',
         previewLines: [
           'Region    | Nutzer  | Konversion | Wachstum',
           'DACH      | 14.820  | 34,2 %     | +48 %',
@@ -198,7 +214,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Edge-Lesezeichen · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'URL-Kurzzeitgedächtnis · Läuft nach 7 Tagen ab', badge: 'Alt+2' },
-          { icon: 'FS', name: 'Flint-Setup-v0.2.1-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
+          { icon: 'FS', name: 'Flint-Setup-v0.2.2-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
         ],
         previewTitle: 'Einheitliche Sofortsuche',
         previewBadge: '10 Browser + NTFS MFT',
@@ -206,7 +222,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
           '✓ Edge, Chrome, Brave, Firefox, Vivaldi',
           '✓ Opera/GX, Zen, Dia, Ardia, Yandex',
           '✓ Domains gemerkt (3 / 7 Tage Ablauf)',
-          '✓ UFFS → Everything → Lokaler Fallback',
+          '✓ UFFS NTFS-MFT + Integrierter Ordner-Index + ~ / \\',
         ],
       },
       {
@@ -217,14 +233,14 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         sectionLabel: 'Zweispaltiger Verlauf · Passwortmanager automatisch ignoriert',
         items: [
           { icon: 'IMG', name: 'Screenshot 1920×1080 (PNG)', sub: 'vor 2 Min. · 248 KB · Enter fügt ein', badge: '↵' },
-          { icon: 'TXT', name: 'cargo build --release --locked', sub: 'vor 5 Min. · Windows Terminal', badge: 'Alt+2' },
+          { icon: 'TXT', name: 'cargo build --release', sub: 'vor 5 Min. · Windows Terminal', badge: 'Alt+2' },
           { icon: 'URL', name: 'https://island-x.github.io/flint/de/', sub: 'vor 12 Min. · Microsoft Edge', badge: 'Alt+3' },
         ],
         previewTitle: 'Zweispaltige Vorschau · Nur lokal',
         previewBadge: 'KeePass / 1Password ignoriert',
         previewLines: [
           '[PNG-Vorschau · 1920×1080 · 248 KB]',
-          'Gespeichert nur in %APPDATA%\\alfred-win',
+          'Gespeichert nur in %APPDATA%\\Flint',
           'Enter drücken → fügt direkt in das',
           'vorherige aktive Fenster ein.',
         ],
@@ -253,7 +269,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
   },
   fr: {
     painEyebrow: 'Pourquoi passer à Flint',
-    painTitle: 'Fini la recherche Windows lente, les lanceurs lourds et les aperçus interminables.',
+    painTitle: 'Fini la recherche Windows lente, les lanceurs lourds et l’ouverture interminable des logiciels.',
     painSubtitle: 'Trois frustrations quotidiennes sur Windows — réglées par un seul binaire Rust.',
     pains: [
       {
@@ -264,9 +280,9 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
       },
       {
         beforeLabel: 'Avant',
-        beforeText: 'Ouvrir Word, Excel ou Acrobat juste pour jeter un œil prend 10 secondes et verrouille le fichier.',
+        beforeText: 'Attendre 3 à 5 secondes qu’Acrobat, Excel, Word ou un IDE démarre juste pour vérifier un fichier.',
         afterLabel: 'Avec Flint',
-        afterText: 'Appuyez sur Espace dans l’Explorateur : Quick Look instantané PDF, Office, Code & Médias.',
+        afterText: 'Appuyez sur Espace dans l’Explorateur ou sur le Bureau pour prévisualiser 15+ formats et défiler avec ↑ / ↓.',
       },
       {
         beforeLabel: 'Avant',
@@ -278,20 +294,27 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
     ramTitle: 'Mémoire RAM au repos (plus bas = plus rapide)',
     ramSubtitle: 'Rust compilé + DirectX 11 vs .NET / Electron / Lanceurs Cloud',
     tryHint: 'Aperçu interactif — cliquez sur un onglet ou laissez défiler',
+    fileSearchTags: ['UFFS (Rust NTFS MFT)', 'Index dossiers intégré', 'Navigation ~ / \\'],
+    universalActionTags: [
+      'Win + Alt + \\',
+      'Texte sélectionné → Recherche / Calcul',
+      'URL / Chemin → Ouvrir',
+      'Fichier Explorateur → Terminal / Aperçu',
+    ],
     scenarios: [
       {
         id: 'quicklook',
         tabLabel: 'Espace Quick Look',
         hotkey: 'Space',
         query: 'T4-revenus',
-        sectionLabel: 'Espace dans l’Explorateur ou Flint · Sans verrouillage',
+        sectionLabel: 'Espace dans l’Explorateur ou le Bureau · Défilement ↑ / ↓ en direct',
         items: [
           { icon: 'XL', name: 'T4-revenus-eu.xlsx', sub: 'UFFS · 0,4 ms · 3 feuilles · 184 Ko', badge: 'Space' },
           { icon: 'PD', name: 'T4-presentation.pdf', sub: 'WinRT PDF · 14 pages · Rendu instantané', badge: 'Alt+2' },
           { icon: 'RS', name: 'quicklook/preview.rs', sub: 'Rust · coloration syntaxique syntect', badge: 'Alt+3' },
         ],
         previewTitle: 'Quick Look · T4-revenus-eu.xlsx',
-        previewBadge: 'Feuille 1/3 · Jamais verrouillé',
+        previewBadge: 'Feuille 1/3 · Navigation ↑↓',
         previewLines: [
           'Région    | Utilis. | Conversion | Croiss.',
           'Allemagne | 14 820  | 34,2 %     | +48 %',
@@ -308,7 +331,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Favori Edge · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'Mémoire URL · Expire auto après 7 j', badge: 'Alt+2' },
-          { icon: 'FS', name: 'Flint-Setup-v0.2.1-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
+          { icon: 'FS', name: 'Flint-Setup-v0.2.2-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
         ],
         previewTitle: 'Recherche unifiée instantanée',
         previewBadge: '10 Navigateurs + NTFS MFT',
@@ -316,7 +339,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
           '✓ Edge, Chrome, Brave, Firefox, Vivaldi',
           '✓ Opera/GX, Zen, Dia, Ardia, Yandex',
           '✓ Domaines mémorisés (expiration 3/7 j)',
-          '✓ UFFS → Everything → Secours local',
+          '✓ UFFS NTFS MFT + Index local intégré + ~ / \\',
         ],
       },
       {
@@ -327,14 +350,14 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         sectionLabel: 'Historique double panneau · Mots de passe exclus',
         items: [
           { icon: 'IMG', name: 'Capture 1920×1080 (PNG)', sub: 'il y a 2 min · 248 Ko · Entrée recolle', badge: '↵' },
-          { icon: 'TXT', name: 'cargo build --release --locked', sub: 'il y a 5 min · Windows Terminal', badge: 'Alt+2' },
+          { icon: 'TXT', name: 'cargo build --release', sub: 'il y a 5 min · Windows Terminal', badge: 'Alt+2' },
           { icon: 'URL', name: 'https://island-x.github.io/flint/fr/', sub: 'il y a 12 min · Microsoft Edge', badge: 'Alt+3' },
         ],
         previewTitle: 'Aperçu double panneau · 100 % local',
         previewBadge: 'Gestionnaires de mots de passe ignorés',
         previewLines: [
           '[Aperçu PNG · 1920×1080 · 248 Ko]',
-          'Stocké uniquement dans %APPDATA%\\alfred-win',
+          'Stocké uniquement dans %APPDATA%\\Flint',
           'Entrée → recolle directement dans',
           'votre fenêtre active précédente.',
         ],
@@ -363,7 +386,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
   },
   es: {
     painEyebrow: 'Por qué cambiar a Flint',
-    painTitle: 'Deja de esperar a la búsqueda de Windows y a lanzadores pesados.',
+    painTitle: 'Deja de esperar a la búsqueda de Windows, lanzadores pesados y apps lentas.',
     painSubtitle: 'Tres frustraciones diarias en Windows — resueltas en un solo binario Rust.',
     pains: [
       {
@@ -374,9 +397,9 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
       },
       {
         beforeLabel: 'Antes',
-        beforeText: 'Abrir Word, Excel o Acrobat solo para mirar un archivo tarda 10 segundos y lo bloquea.',
+        beforeText: 'Esperar 3–5 segundos a que abran Acrobat, Excel, Word o un IDE solo para revisar un archivo.',
         afterLabel: 'Con Flint',
-        afterText: 'Pulsa Espacio en el Explorador: Quick Look instantáneo de PDF, Office, código y medios.',
+        afterText: 'Pulsa Espacio en el Explorador o el Escritorio para ver 15+ formatos al instante y moverte con ↑ / ↓.',
       },
       {
         beforeLabel: 'Antes',
@@ -388,20 +411,27 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
     ramTitle: 'Consumo de RAM en reposo (menor = más rápido)',
     ramSubtitle: 'Rust compilado + DirectX 11 vs .NET / Electron / Lanzadores Cloud',
     tryHint: 'Vista interactiva — haz clic en una pestaña o mírala reproducirse',
+    fileSearchTags: ['UFFS (Rust NTFS MFT)', 'Índice local integrado', 'Navegador ~ / \\'],
+    universalActionTags: [
+      'Win + Alt + \\',
+      'Texto seleccionado → Buscar / Calcular',
+      'URL / Ruta → Abrir',
+      'Archivo Explorador → Terminal / Vista',
+    ],
     scenarios: [
       {
         id: 'quicklook',
         tabLabel: 'Espacio Quick Look',
         hotkey: 'Space',
         query: 'Q4-ingresos',
-        sectionLabel: 'Pulsa Espacio en el Explorador o Flint · Sin bloquear archivos',
+        sectionLabel: 'Pulsa Espacio en el Explorador o Escritorio · Cambia con ↑ / ↓',
         items: [
           { icon: 'XL', name: 'Q4-ingresos-eu.xlsx', sub: 'UFFS · 0,4 ms · 3 hojas · 184 KB', badge: 'Space' },
           { icon: 'PD', name: 'Q4-presentacion.pdf', sub: 'WinRT PDF · 14 páginas · Al instante', badge: 'Alt+2' },
           { icon: 'RS', name: 'quicklook/preview.rs', sub: 'Rust · resaltado de sintaxis syntect', badge: 'Alt+3' },
         ],
         previewTitle: 'Quick Look · Q4-ingresos-eu.xlsx',
-        previewBadge: 'Hoja 1/3 · Nunca bloquea',
+        previewBadge: 'Hoja 1/3 · Cambio ↑↓ en vivo',
         previewLines: [
           'Región    | Usuarios| Conversión | Crecim.',
           'Alemania  | 14.820  | 34,2 %     | +48 %',
@@ -418,7 +448,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Marcador Edge · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'Memoria de URL · Caduca en 7 días', badge: 'Alt+2' },
-          { icon: 'FS', name: 'Flint-Setup-v0.2.1-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
+          { icon: 'FS', name: 'Flint-Setup-v0.2.2-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
         ],
         previewTitle: 'Búsqueda unificada al instante',
         previewBadge: '10 Navegadores + NTFS MFT',
@@ -426,7 +456,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
           '✓ Edge, Chrome, Brave, Firefox, Vivaldi',
           '✓ Opera/GX, Zen, Dia, Ardia, Yandex',
           '✓ Dominios recordados (TTL 3 / 7 días)',
-          '✓ UFFS → Everything → Respaldo local',
+          '✓ UFFS NTFS MFT + Índice local integrado + ~ / \\',
         ],
       },
       {
@@ -437,14 +467,14 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         sectionLabel: 'Historial doble panel · Omite gestores de contraseñas',
         items: [
           { icon: 'IMG', name: 'Captura 1920×1080 (PNG)', sub: 'hace 2 min · 248 KB · Enter pega', badge: '↵' },
-          { icon: 'TXT', name: 'cargo build --release --locked', sub: 'hace 5 min · Windows Terminal', badge: 'Alt+2' },
+          { icon: 'TXT', name: 'cargo build --release', sub: 'hace 5 min · Windows Terminal', badge: 'Alt+2' },
           { icon: 'URL', name: 'https://island-x.github.io/flint/es/', sub: 'hace 12 min · Microsoft Edge', badge: 'Alt+3' },
         ],
         previewTitle: 'Vista doble panel · Solo local',
         previewBadge: 'Gestores de claves excluidos',
         previewLines: [
           '[Vista PNG · 1920×1080 · 248 KB]',
-          'Guardado solo en %APPDATA%\\alfred-win',
+          'Guardado solo en %APPDATA%\\Flint',
           'Pulsa Enter → pega directamente en',
           'tu ventana activa anterior.',
         ],
@@ -473,7 +503,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
   },
   it: {
     painEyebrow: 'Perché passare a Flint',
-    painTitle: 'Basta aspettare la ricerca di Windows e launcher pesanti.',
+    painTitle: 'Basta aspettare la ricerca di Windows, launcher pesanti e l’avvio di app lente.',
     painSubtitle: 'Tre frustrazioni quotidiane su Windows — risolte in un unico binario Rust.',
     pains: [
       {
@@ -484,9 +514,9 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
       },
       {
         beforeLabel: 'Prima',
-        beforeText: 'Aprire Word, Excel o Acrobat solo per dare un’occhiata richiede 10 secondi e blocca il file.',
+        beforeText: 'Aspettare 3–5 secondi che Acrobat, Excel, Word o un IDE si aprano solo per controllare un file.',
         afterLabel: 'Con Flint',
-        afterText: 'Premi Spazio in Esplora file: Quick Look istantaneo per PDF, Office, codice e media.',
+        afterText: 'Premi Spazio in Esplora file o sul Desktop per vedere subito 15+ formati e scorrere i file con ↑ / ↓.',
       },
       {
         beforeLabel: 'Prima',
@@ -498,20 +528,27 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
     ramTitle: 'Memoria RAM a riposo (meno = più veloce)',
     ramSubtitle: 'Rust compilato + DirectX 11 vs .NET / Electron / Launcher Cloud',
     tryHint: 'Anteprima interattiva — clicca una scheda o guarda la demo',
+    fileSearchTags: ['UFFS (Rust NTFS MFT)', 'Indice cartelle integrato', 'Browser ~ / \\'],
+    universalActionTags: [
+      'Win + Alt + \\',
+      'Testo selezionato → Cerca / Calcola',
+      'URL / Percorso → Apri',
+      'File Esplora → Terminale / Anteprima',
+    ],
     scenarios: [
       {
         id: 'quicklook',
         tabLabel: 'Spazio Quick Look',
         hotkey: 'Space',
         query: 'Q4-ricavi',
-        sectionLabel: 'Premi Spazio in Esplora file o Flint · Nessun blocco file',
+        sectionLabel: 'Premi Spazio in Esplora file o Desktop · Scorri con ↑ / ↓',
         items: [
           { icon: 'XL', name: 'Q4-ricavi-eu.xlsx', sub: 'UFFS · 0,4 ms · 3 fogli · 184 KB', badge: 'Space' },
           { icon: 'PD', name: 'Q4-report.pdf', sub: 'WinRT PDF · 14 pagine · Istantaneo', badge: 'Alt+2' },
           { icon: 'RS', name: 'quicklook/preview.rs', sub: 'Rust · sintassi evidenziata syntect', badge: 'Alt+3' },
         ],
         previewTitle: 'Quick Look · Q4-ricavi-eu.xlsx',
-        previewBadge: 'Foglio 1/3 · File mai bloccato',
+        previewBadge: 'Foglio 1/3 · Scorri con ↑↓',
         previewLines: [
           'Regione   | Utenti  | Conv.      | Crescita',
           'Germania  | 14.820  | 34,2%      | +48%',
@@ -528,7 +565,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Segnalibro Edge · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'Memoria URL · Scade in 7 giorni', badge: 'Alt+2' },
-          { icon: 'FS', name: 'Flint-Setup-v0.2.1-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
+          { icon: 'FS', name: 'Flint-Setup-v0.2.2-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
         ],
         previewTitle: 'Ricerca unificata istantanea',
         previewBadge: '10 Browser + NTFS MFT',
@@ -536,7 +573,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
           '✓ Edge, Chrome, Brave, Firefox, Vivaldi',
           '✓ Opera/GX, Zen, Dia, Ardia, Yandex',
           '✓ Domini memorizzati (scadenza 3/7 gg)',
-          '✓ UFFS → Everything → Fallback locale',
+          '✓ UFFS NTFS MFT + Indice cartelle integrato + ~ / \\',
         ],
       },
       {
@@ -547,14 +584,14 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         sectionLabel: 'Cronologia a doppio pannello · Password manager esclusi',
         items: [
           { icon: 'IMG', name: 'Screenshot 1920×1080 (PNG)', sub: '2 min fa · 248 KB · Invio incolla', badge: '↵' },
-          { icon: 'TXT', name: 'cargo build --release --locked', sub: '5 min fa · Windows Terminal', badge: 'Alt+2' },
+          { icon: 'TXT', name: 'cargo build --release', sub: '5 min fa · Windows Terminal', badge: 'Alt+2' },
           { icon: 'URL', name: 'https://island-x.github.io/flint/it/', sub: '12 min fa · Microsoft Edge', badge: 'Alt+3' },
         ],
         previewTitle: 'Doppio pannello · Solo locale',
         previewBadge: 'Password manager esclusi',
         previewLines: [
           '[Anteprima PNG · 1920×1080 · 248 KB]',
-          'Salvato solo in %APPDATA%\\alfred-win',
+          'Salvato solo in %APPDATA%\\Flint',
           'Premi Invio → incolla direttamente',
           'nella finestra attiva precedente.',
         ],
@@ -583,7 +620,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
   },
   nl: {
     painEyebrow: 'Waarom overstappen op Flint',
-    painTitle: 'Stop met wachten op Windows Search en zware launchers.',
+    painTitle: 'Stop met wachten op Windows Search, zware launchers en trage programma’s.',
     painSubtitle: 'Drie dagelijkse Windows-frustraties — opgelost in één native Rust-binary.',
     pains: [
       {
@@ -594,9 +631,9 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
       },
       {
         beforeLabel: 'Voorheen',
-        beforeText: 'Word, Excel of Acrobat openen om één bestand te bekijken duurt 10 seconden en vergrendelt het.',
+        beforeText: '3 tot 5 seconden wachten tot Acrobat, Excel, Word of een IDE opstart om één bestand te bekijken.',
         afterLabel: 'Met Flint',
-        afterText: 'Druk op Spatie in Verkenner: directe Quick Look voor PDF, Office, code & media.',
+        afterText: 'Druk op Spatie in Verkenner of op het Bureaublad voor directe preview van 15+ formaten en blader met ↑ / ↓.',
       },
       {
         beforeLabel: 'Voorheen',
@@ -608,20 +645,27 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
     ramTitle: 'RAM-gebruik in rust (lager = sneller)',
     ramSubtitle: 'Gecompileerde Rust + DirectX 11 vs .NET / Electron / Cloud launchers',
     tryHint: 'Interactieve preview — klik op een tab of kijk mee',
+    fileSearchTags: ['UFFS (Rust NTFS MFT)', 'Ingebouwde map-index', '~ / \\ Mapbrowser'],
+    universalActionTags: [
+      'Win + Alt + \\',
+      'Geselecteerde tekst → Zoeken / Rekenen',
+      'URL / Pad → Openen',
+      'Verkenner-bestand → Terminal / Preview',
+    ],
     scenarios: [
       {
         id: 'quicklook',
         tabLabel: 'Spatie Quick Look',
         hotkey: 'Space',
         query: 'Q4-omzet',
-        sectionLabel: 'Druk op Spatie in Verkenner of Flint · Vergrendelt nooit',
+        sectionLabel: 'Druk op Spatie in Verkenner of Bureaublad · Blader live met ↑ / ↓',
         items: [
           { icon: 'XL', name: 'Q4-omzet-eu.xlsx', sub: 'UFFS · 0,4 ms · 3 bladen · 184 KB', badge: 'Space' },
           { icon: 'PD', name: 'Q4-rapport.pdf', sub: 'WinRT PDF · 14 pagina’s · Direct', badge: 'Alt+2' },
           { icon: 'RS', name: 'quicklook/preview.rs', sub: 'Rust · syntect syntax highlighting', badge: 'Alt+3' },
         ],
         previewTitle: 'Quick Look · Q4-omzet-eu.xlsx',
-        previewBadge: 'Blad 1/3 · Geen bestandsvergrendeling',
+        previewBadge: 'Blad 1/3 · ↑↓ Live wisselen',
         previewLines: [
           'Regio     | Gebr.   | Conversie  | Groei',
           'Duitsland | 14.820  | 34,2%      | +48%',
@@ -638,7 +682,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Edge bladwijzer · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'URL-geheugen · Vervalt na 7 dagen', badge: 'Alt+2' },
-          { icon: 'FS', name: 'Flint-Setup-v0.2.1-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
+          { icon: 'FS', name: 'Flint-Setup-v0.2.2-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
         ],
         previewTitle: 'Direct alles doorzoeken',
         previewBadge: '10 Browsers + NTFS MFT',
@@ -646,7 +690,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
           '✓ Edge, Chrome, Brave, Firefox, Vivaldi',
           '✓ Opera/GX, Zen, Dia, Ardia, Yandex',
           '✓ Domeinen onthouden (3 / 7 dagen TTL)',
-          '✓ UFFS → Everything → Lokale fallback',
+          '✓ UFFS NTFS MFT + Ingebouwde map-index + ~ / \\',
         ],
       },
       {
@@ -657,14 +701,14 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         sectionLabel: 'Dubbel-paneel geschiedenis · Wachtwoordmanagers overgeslagen',
         items: [
           { icon: 'IMG', name: 'Screenshot 1920×1080 (PNG)', sub: '2 min geleden · 248 KB · Enter plakt', badge: '↵' },
-          { icon: 'TXT', name: 'cargo build --release --locked', sub: '5 min geleden · Windows Terminal', badge: 'Alt+2' },
+          { icon: 'TXT', name: 'cargo build --release', sub: '5 min geleden · Windows Terminal', badge: 'Alt+2' },
           { icon: 'URL', name: 'https://island-x.github.io/flint/nl/', sub: '12 min geleden · Microsoft Edge', badge: 'Alt+3' },
         ],
         previewTitle: 'Dubbel paneel · Alleen lokaal',
         previewBadge: 'Wachtwoordmanagers uitgesloten',
         previewLines: [
           '[PNG Preview · 1920×1080 · 248 KB]',
-          'Alleen opgeslagen in %APPDATA%\\alfred-win',
+          'Alleen opgeslagen in %APPDATA%\\Flint',
           'Druk op Enter → plakt direct terug',
           'in je vorige actieve venster.',
         ],
@@ -693,7 +737,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
   },
   pl: {
     painEyebrow: 'Dlaczego warto przejść na Flint',
-    painTitle: 'Koniec z czekaniem na wyszukiwarkę Windows i ciężkie launchery.',
+    painTitle: 'Koniec z czekaniem na wyszukiwarkę Windows, ciężkie launchery i wolne programy.',
     painSubtitle: 'Trzy codzienne bolączki Windows — rozwiązane jednym natywnym plikiem Rust.',
     pains: [
       {
@@ -704,9 +748,9 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
       },
       {
         beforeLabel: 'Wcześniej',
-        beforeText: 'Otwieranie Worda, Excela lub PDF tylko na rzut oka trwa 10 sekund i blokuje plik.',
+        beforeText: 'Czekanie 3–5 sekund na start Acrobata, Excela, Worda lub IDE tylko po to, by zajrzeć do pliku.',
         afterLabel: 'Z Flint',
-        afterText: 'Naciśnij Spację w Eksploratorze: natychmiastowy Quick Look dla PDF, Office, kodu i mediów.',
+        afterText: 'Naciśnij Spację w Eksploratorze lub na Pulpicie: podgląd 15+ formatów od ręki i przełączanie ↑ / ↓.',
       },
       {
         beforeLabel: 'Wcześniej',
@@ -718,20 +762,27 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
     ramTitle: 'Zużycie pamięci RAM w spoczynku (mniej = szybciej)',
     ramSubtitle: 'Skompilowany Rust + DirectX 11 vs .NET / Electron / Launchery w chmurze',
     tryHint: 'Interaktywny podgląd — kliknij kartę lub obejrzyj pokaz',
+    fileSearchTags: ['UFFS (Rust NTFS MFT)', 'Wbudowany indeks folderów', 'Nawigacja ~ / \\'],
+    universalActionTags: [
+      'Win + Alt + \\',
+      'Zaznaczony tekst → Szukaj / Policz',
+      'URL / Ścieżka → Otwórz',
+      'Plik w Eksploratorze → Terminal / Podgląd',
+    ],
     scenarios: [
       {
         id: 'quicklook',
         tabLabel: 'Spacja Quick Look',
         hotkey: 'Space',
         query: 'Q4-przychody',
-        sectionLabel: 'Naciśnij Spację w Eksploratorze lub Flint · Bez blokowania',
+        sectionLabel: 'Naciśnij Spację w Eksploratorze lub na Pulpicie · Przełączaj ↑ / ↓',
         items: [
           { icon: 'XL', name: 'Q4-przychody-eu.xlsx', sub: 'UFFS · 0,4 ms · 3 arkusze · 184 KB', badge: 'Space' },
           { icon: 'PD', name: 'Q4-raport.pdf', sub: 'WinRT PDF · 14 stron · Natychmiast', badge: 'Alt+2' },
           { icon: 'RS', name: 'quicklook/preview.rs', sub: 'Rust · kolorowanie składni syntect', badge: 'Alt+3' },
         ],
         previewTitle: 'Quick Look · Q4-przychody-eu.xlsx',
-        previewBadge: 'Arkusz 1/3 · Nie blokuje pliku',
+        previewBadge: 'Arkusz 1/3 · Przełączanie ↑↓',
         previewLines: [
           'Region    | Użytk.  | Konwersja  | Wzrost',
           'Niemcy    | 14 820  | 34,2%      | +48%',
@@ -748,7 +799,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Zakładka Edge · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: 'Pamięć URL · Wygasa po 7 dniach', badge: 'Alt+2' },
-          { icon: 'FS', name: 'Flint-Setup-v0.2.1-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
+          { icon: 'FS', name: 'Flint-Setup-v0.2.2-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0,3 ms)', badge: 'Alt+3' },
         ],
         previewTitle: 'Natychmiastowe wyszukiwanie',
         previewBadge: '10 Przeglądarek + NTFS MFT',
@@ -756,7 +807,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
           '✓ Edge, Chrome, Brave, Firefox, Vivaldi',
           '✓ Opera/GX, Zen, Dia, Ardia, Yandex',
           '✓ Zapamiętane domeny (TTL 3 / 7 dni)',
-          '✓ UFFS → Everything → Lokalny fallback',
+          '✓ UFFS NTFS MFT + Wbudowany indeks + ~ / \\',
         ],
       },
       {
@@ -767,14 +818,14 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         sectionLabel: 'Dwupanelowa historia · Pomija menedżery haseł',
         items: [
           { icon: 'IMG', name: 'Zrzut ekranu 1920×1080 (PNG)', sub: '2 min temu · 248 KB · Enter wkleja', badge: '↵' },
-          { icon: 'TXT', name: 'cargo build --release --locked', sub: '5 min temu · Windows Terminal', badge: 'Alt+2' },
+          { icon: 'TXT', name: 'cargo build --release', sub: '5 min temu · Windows Terminal', badge: 'Alt+2' },
           { icon: 'URL', name: 'https://island-x.github.io/flint/pl/', sub: '12 min temu · Microsoft Edge', badge: 'Alt+3' },
         ],
         previewTitle: 'Podgląd dwupanelowy · Tylko lokalnie',
         previewBadge: 'Menedżery haseł wykluczone',
         previewLines: [
           '[Podgląd PNG · 1920×1080 · 248 KB]',
-          'Zapisane tylko w %APPDATA%\\alfred-win',
+          'Zapisane tylko w %APPDATA%\\Flint',
           'Naciśnij Enter → wkleja prosto do',
           'poprzedniego aktywnego okna.',
         ],
@@ -803,7 +854,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
   },
   'zh-cn': {
     painEyebrow: '为什么大家换成 Flint',
-    painTitle: '别再忍受卡顿的 Windows 搜索、内存泄漏启动器和漫长的打开等待。',
+    painTitle: '别再忍受迟钝的 Windows 搜索、占内存的启动器和漫长的软件启动等待。',
     painSubtitle: 'Windows 日常最高频的 3 个痛点，用一个原生 Rust 程序一次解决。',
     pains: [
       {
@@ -814,9 +865,9 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
       },
       {
         beforeLabel: '以前',
-        beforeText: '只是想瞄一眼 Word、Excel 或 PDF，也要等软件启动 10 秒，还会锁死文件。',
+        beforeText: '只是想瞄一眼 PDF、Excel、Word 或代码，也要苦等大型软件启动 3–5 秒。',
         afterLabel: '用 Flint',
-        afterText: '在资源管理器按一下空格：秒看 PDF / 表格 / Word / 代码 / 影音，绝不锁文件。',
+        afterText: '在资源管理器或桌面按一下空格即刻直览 15+ 种格式，还能按 ↑ / ↓ 连续丝滑翻看。',
       },
       {
         beforeLabel: '以前',
@@ -828,20 +879,27 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
     ramTitle: '空闲常驻内存对比（越低越轻快）',
     ramSubtitle: '原生 Rust + DirectX 11 vs .NET / Electron / 云端启动器',
     tryHint: '可交互演示 — 点击下方标签切换体验，或自动轮播观看',
+    fileSearchTags: ['UFFS（Rust NTFS MFT）', '内置零配置目录索引', '~ / \\ 交互式目录穿梭'],
+    universalActionTags: [
+      'Win + Alt + \\',
+      '选中文本 → 秒搜 / 计算',
+      '网址 / 路径 → 直达打开',
+      '选中文件 → 终端 / 空格预览',
+    ],
     scenarios: [
       {
         id: 'quicklook',
         tabLabel: '空格 Quick Look',
         hotkey: 'Space',
         query: 'Q4-复盘',
-        sectionLabel: '在资源管理器或 Flint 中按空格 · 共享句柄绝不锁文件',
+        sectionLabel: '在资源管理器或桌面按空格 · 按 ↑ / ↓ 连续切换文件',
         items: [
           { icon: 'XL', name: 'Q4-欧洲区数据.xlsx', sub: 'UFFS · 0.4ms · 3 个工作表 · 184 KB', badge: 'Space' },
           { icon: 'PD', name: 'Q4-产品复盘.pdf', sub: 'WinRT PDF · 14 页 · 毫秒渲染', badge: 'Alt+2' },
           { icon: 'RS', name: 'quicklook/preview.rs', sub: 'Rust · syntect 语法高亮预览', badge: 'Alt+3' },
         ],
         previewTitle: 'Quick Look · Q4-欧洲区数据.xlsx',
-        previewBadge: 'Sheet 1/3 · 绝不锁文件',
+        previewBadge: 'Sheet 1/3 · ↑↓ 连续切换',
         previewLines: [
           '区域      | 用户数  | 转化率     | 增长',
           '德国/德语 | 14,820  | 34.2%      | +48%',
@@ -858,7 +916,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: 'BM', name: 'GitHub · IsLand-x/flint-releases Releases', sub: 'Edge 书签 · github.com/IsLand-x/flint-releases/releases', badge: '↵' },
           { icon: 'URL', name: 'localhost:4321', sub: '临时网址记忆 · 7 天未使用自动清理', badge: 'Alt+2' },
-          { icon: 'FS', name: 'Flint-Setup-v0.2.1-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0.3ms)', badge: 'Alt+3' },
+          { icon: 'FS', name: 'Flint-Setup-v0.2.2-x64.exe', sub: 'UFFS MFT · C:\\Builds\\Flint\\ (0.3ms)', badge: 'Alt+3' },
         ],
         previewTitle: '统一极速搜索',
         previewBadge: '10 款浏览器 + NTFS MFT',
@@ -866,7 +924,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
           '✓ Edge、Chrome、Brave、Firefox、Vivaldi',
           '✓ Opera/GX、Zen、Dia、Ardia、Yandex',
           '✓ 输过的域名自动暂存（3天 / 7天自动过期）',
-          '✓ UFFS → Everything → 本地目录自动回退',
+          '✓ UFFS NTFS MFT + 内置目录索引 + ~ / \\ 浏览',
         ],
       },
       {
@@ -877,14 +935,14 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         sectionLabel: '双栏剪贴板历史 · 自动跳过密码管理器',
         items: [
           { icon: 'IMG', name: '屏幕截图 1920×1080 (PNG)', sub: '2 分钟前 · 248 KB · 回车一键贴回', badge: '↵' },
-          { icon: 'TXT', name: 'cargo build --release --locked', sub: '5 分钟前 · Windows Terminal', badge: 'Alt+2' },
+          { icon: 'TXT', name: 'cargo build --release', sub: '5 分钟前 · Windows Terminal', badge: 'Alt+2' },
           { icon: 'URL', name: 'https://island-x.github.io/flint/zh-cn/', sub: '12 分钟前 · Microsoft Edge', badge: 'Alt+3' },
         ],
         previewTitle: '双栏预览 · 仅存本机',
         previewBadge: '自动过滤 1Password / Bitwarden',
         previewLines: [
           '[PNG 截图预览 · 1920×1080 · 248 KB]',
-          '数据仅存于本机 %APPDATA%\\alfred-win',
+          '数据仅存于本机 %APPDATA%\\Flint',
           '按下 Enter → 直接粘贴回你刚才的',
           '上一个活动窗口，零鼠标操作。',
         ],
@@ -898,7 +956,7 @@ export const SHOWCASE_COPY: Record<Locale, ShowcaseCopy> = {
         items: [
           { icon: '=', name: '1,168.45 CNY', sub: '回车直接复制 · Tab 查看更多格式', badge: '↵' },
           { icon: 'SN', name: ';today → 2026-12-27', sub: '动态片段 · {date} {time} {clipboard}', badge: 'Alt+2' },
-          { icon: 'SYS', name: '30 分钟后关机', sub: '系统指令 · 定时关机 / 锁屏 / 睡眠', badge: 'Alt+3' },
+          { icon: 'SYS', name: '30 分钟后关机', sub: '系统指令 · 定时关机 / 睡眠 / 重启', badge: 'Alt+3' },
         ],
         previewTitle: '不切换窗口直接算完',
         previewBadge: '实时内联求值',

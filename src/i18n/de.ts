@@ -12,11 +12,11 @@ export const de: Dictionary = {
   home: {
     metaTitle: 'Flint — Schneller App Launcher & Quick Look für Windows 11 (Rust + GPUI)',
     metaDescription:
-      'Nativer Windows-Launcher in Rust + GPUI mit integriertem Quick Look, 10-Browser-Lesezeichen, UFFS/Everything-Suche und Zwischenablage-Verlauf. <30 ms, <30 MB RAM, 100 % lokal.',
+      'Nativer Windows-Launcher in Rust + GPUI mit Explorer-Quick-Look (Leertaste), Universellen Aktionen (Win+Alt+\\), 10-Browser-Lesezeichen, UFFS-NTFS-Suche und Zwischenablage-Verlauf. <30 ms, <30 MB RAM, 100 % lokal.',
     eyebrow: 'Windows 10 & 11 · Rust + GPUI · 100 % Lokal',
     h1: 'Der native Windows-Launcher mit integriertem Quick Look.',
     subtitle:
-      'Unter 30 ms Startzeit und <30 MB RAM, Leertaste im Explorer für Sofort-Vorschau ohne Dateisperre – 100 % lokal ohne Cloud-Konto oder Abo.',
+      'Unter 30 ms Startzeit und <30 MB RAM: Drücke die Leertaste im Explorer oder auf dem Desktop für sofortige Dateivorschau ohne langsame App-Starts und nutze Win + Alt + \\ direkt auf markiertem Text oder Dateien – 100 % lokal ohne Cloud-Konto.',
     primaryCta: 'Aus dem Microsoft Store laden',
     secondaryCta: 'Alternativen vergleichen',
     installNote: 'Kostenlos · Automatische Updates im Microsoft Store · Windows 10 & 11 (x64) · Keine Telemetrie',
@@ -24,7 +24,7 @@ export const de: Dictionary = {
     demoHint: 'Alt + Space',
     demoSectionLabel: 'Sofort-Ergebnisse · Frecency & Quick Look',
     demoItems: [
-      { icon: 'QL', name: 'quartalsbericht.pdf', sub: 'UFFS · Leertaste für natives WinRT Quick Look', badge: 'Space' },
+      { icon: 'QL', name: 'quartalsbericht.pdf', sub: 'UFFS · Leertaste für sofortiges WinRT Quick Look', badge: 'Space' },
       { icon: 'BM', name: 'GitHub · Flint Releases', sub: 'Edge- & Chrome-Lesezeichen · github.com/IsLand-x/flint-releases', badge: 'Alt+2' },
       { icon: 'CB', name: 'Zwischenablage-Verlauf (Text & Screenshots)', sub: 'Win + Alt + C · Zweispaltig, ignoriert Passwortmanager', badge: 'Alt+3' },
       { icon: '=', name: '= 149 EUR in CHF', sub: 'Inline-Rechner · Enter kopiert das Ergebnis', badge: 'Alt+4' },
@@ -35,19 +35,19 @@ export const de: Dictionary = {
     statsTitle: 'Entwickelt für Sub-Frame-Tempo',
     stats: [
       { value: '< 30 ms', label: 'Hotkey-Reaktion', detail: 'Residentes DirectX-11-GPU-Fenster' },
-      { value: '< 16 ms', label: 'Taste bis Frame', detail: 'Blockierungsfreie Worker-Architektur' },
+      { value: '< 16 ms', label: 'Taste bis Frame', detail: 'Asynchrone Worker-Architektur' },
       { value: '< 30 MB', label: 'RAM im Leerlauf', detail: 'Kein Electron, kein WebView, kein .NET' },
       { value: '100 %', label: 'Lokal & Privat', detail: 'Kein Konto, keine Telemetrie, portabel' },
     ],
     featuresTitle: 'Alles, was Windows-Power-User von macOS vermissen – nativ umgesetzt',
     featuresSubtitle:
-      'Ein einziges kompiliertes Rust-Binary für Launcher, Quick Look, Zwischenablage und Lesezeichen-Suche.',
+      'Ein einziges kompiliertes Rust-Binary für Launcher, Quick Look, Universelle Aktionen, Zwischenablage und Lesezeichen-Suche.',
     bento: {
       quicklook: {
         tag: 'Integriertes Quick Look · Leertaste',
-        title: 'Leertaste drücken für Sofort-Vorschau – direkt im Explorer',
+        title: 'Leertaste im Explorer oder auf dem Desktop – keine 3–5 s Wartezeit auf schwere Apps',
         description:
-          'Natives macOS-Quick-Look ohne Zusatz-App: Vorschau für PDFs (WinRT), Excel/CSV, Word & PowerPoint, Markdown, Syntax-Code (syntect), Bilder, Audio/Video, ZIP-Archive und Ordner – ohne Dateien je zu sperren.',
+          'Warte nicht mehr sekundenlang auf Acrobat, Excel, Word, Premiere, ZIP-Tools oder eine IDE, nur um kurz in eine Datei zu schauen. Ein Druck auf die Leertaste zeigt PDFs (WinRT), Excel/CSV, Word & PowerPoint, Syntax-Code (syntect), Markdown, Bilder, Audio/Video, Archive, Ordner und .lnk-Verknüpfungen sofort an – mit ↑ / ↓ blätterst du nahtlos durch den gesamten Ordner.',
       },
       bookmarks: {
         tag: '10 Browser + URL-Kurzzeitgedächtnis',
@@ -56,44 +56,46 @@ export const de: Dictionary = {
           'Durchsucht Lesezeichen von Edge, Chrome, Brave, Firefox, Vivaldi, Opera/GX, Zen, Dia, Ardia und Yandex. Eingegebene Domains und localhost-URLs werden mit einstellbarem Ablauf automatisch gemerkt.',
       },
       files: {
-        tag: 'Dreifach-Dateisuche',
-        title: 'UFFS, Everything (es.exe) & lokaler Fallback',
+        tag: 'UFFS NTFS-MFT + Integrierter Index',
+        title: 'Sofortige Laufwerkssuche & interaktiver ~ / \\ Ordner-Browser',
         description:
-          'Unterstützt Rust NTFS-MFT-Indexierung (UFFS), voidtools Everything sowie automatischen lokalen Ordner-Scan – inklusive Tastatur-Ordnernavigation.',
+          'Kombiniert UFFS (Open-Source-Rust-Engine für NTFS-MFT) mit Flints sofort einsatzbereitem lokalem Ordner-Indexer und schneller ~ / \\ Pfadnavigation – Sub-Millisekunden-Suche über die gesamte Festplatte ganz ohne Drittanbieter-Tools.',
       },
       clipboard: {
         tag: 'Zweispaltige Zwischenablage',
         title: 'Text- & Screenshot-Verlauf',
         description:
-          'Mit Win + Alt + C kopierte Texte und Screenshots lokal durchsuchen, Passwortmanager automatisch ausschließen und per Enter einfügen.',
+          'Mit Win + Alt + C kopierte Texte und Screenshots lokal durchsuchen, Passwortmanager automatisch ausschließen und per Enter direkt wieder einfügen.',
       },
       buffer: {
-        tag: 'Alfred-Workflow',
-        title: 'Dateipuffer & Universelle Aktionen',
+        tag: 'Alfred-Batch-Workflow',
+        title: 'Dateipuffer & Launcher-Aktionen',
         description:
-          'Mehrere Dateien mit Alt + ↑ sammeln und per → öffnen, im Explorer zeigen, im Terminal starten, Pfade kopieren oder als Admin ausführen.',
+          'Sammle mehrere Dateien aus verschiedenen Ordnern mit Alt + ↑ und führe per → Stapelaktionen aus: öffnen, im Explorer zeigen, Terminal starten, Pfade kopieren oder als Admin starten.',
       },
       snippetsCalc: {
         tag: 'Snippets, Rechner & System',
         title: 'Dynamische Textbausteine, Mathe & Befehle',
         description:
-          '{date}, {time} und {clipboard} automatisch erweitern, Formeln und Einheiten inline berechnen oder Sperren, Ruhezustand und zeitgesteuertes Herunterfahren auslösen.',
+          '{date}, {time} und {clipboard} per ;snip erweitern, Formeln und Einheiten inline berechnen oder Ruhezustand, Neustart und zeitgesteuertes Herunterfahren auslösen.',
       },
-      i18nThemes: {
-        tag: '6 Sprachen & native Designs',
-        title: 'Europäische & chinesische Oberfläche ab Werk',
+      universalActions: {
+        tag: 'Globaler Auswahl-Hotkey · Win + Alt + \\',
+        title: 'Universelle Aktionen für markierten Text & Explorer-Dateien',
         description:
-          'Englisch, Deutsch, Französisch, Spanisch sowie Chinesisch direkt einkompiliert mit automatischer Systemerkennung plus Dark, Light, Nord und Catppuccin.',
+          'Markiere beliebigen Text im Browser, Editor oder Chat – oder wähle eine Datei auf dem Desktop bzw. im Explorer – und drücke Win + Alt + \\: direkt bei Google, GitHub oder Wikipedia suchen, URLs und lokale Pfade öffnen, Rechenausdrücke auswerten, per Quick Look ansehen, ein Terminal im Ordner öffnen oder Ergebnisse ohne Copy-Paste-Umwege übernehmen.',
       },
     },
-    shortcutsTitle: 'Eine durchgängige Tastatursteuerung',
+    shortcutsTitle: 'Eine durchgängige Tastatursteuerung für ganz Windows',
     shortcuts: [
       { keys: ['Alt', 'Space'], action: 'Flint jederzeit ein- oder ausblenden' },
-      { keys: ['Space'], action: 'Quick Look im Explorer oder in Flint' },
-      { keys: ['Win', 'Alt', 'C'], action: 'Zwischenablage-Verlauf öffnen' },
+      { keys: ['Space'], action: 'Quick Look im Explorer oder auf dem Desktop (↑ / ↓ wechselt Datei)' },
+      { keys: ['Win', 'Alt', '\\'], action: 'Universelle Aktionen für markierten Text oder Explorer-Datei aus jeder App' },
+      { keys: ['Win', 'Alt', 'C'], action: 'Zweispaltigen Text- & Screenshot-Verlauf öffnen' },
+      { keys: ['Tab', '→'], action: 'Universelle Aktionen in Flint öffnen oder Pfad vervollständigen' },
+      { keys: ['Alt', '↑'], action: 'Dateien für Stapelaktionen in den Dateipuffer legen' },
+      { keys: [';snip'], action: 'Dynamische Snippets erweitern ({date}, {time}, {clipboard})' },
       { keys: ['Alt', '1–9'], action: 'Sichtbaren Treffer direkt starten' },
-      { keys: ['Tab', '→'], action: 'Aktionen öffnen oder Pfad ergänzen' },
-      { keys: ['Alt', '↑'], action: 'Datei in den Dateipuffer legen' },
     ],
     privacyTitle: 'Ohne Konto. Ohne Telemetrie. Vollständig portabel.',
     privacyBody:
@@ -102,21 +104,21 @@ export const de: Dictionary = {
       'Kein Cloud-Konto, kein Login-Zwang, kein monatliches Abo',
       'Installation in %LOCALAPPDATA%\\Programs\\Flint ohne Admin-Rechte',
       'Eigenständiges Portable ZIP + SHA256SUMS.txt bei jedem Release',
-      'Automatische Sperrliste für Passwortmanager in der Zwischenablage',
+      'Automatische Fenster-Auschlussliste für Passwortmanager in der Zwischenablage',
     ],
     faqTitle: 'Häufige Fragen (FAQ)',
     faqs: [
       {
         q: 'Was unterscheidet Flint von PowerToys Run / Command Palette und Raycast?',
-        a: 'Flint ist in reinem Rust + GPUI (DirectX 11) geschrieben, zielt auf <30 MB RAM und <30 ms Reaktion ohne Konto oder Abo – und integriert Quick Look per Leertaste sowie 10-Browser-Lesezeichen ab Werk.',
+        a: 'Flint ist in reinem Rust + GPUI (DirectX 11) geschrieben, benötigt <30 MB RAM und <30 ms Reaktionszeit ohne Cloud-Konto oder Abo – und bringt Explorer-Quick-Look per Leertaste, globale Universelle Aktionen (Win + Alt + \\) sowie 10-Browser-Lesezeichen ab Werk mit.',
       },
       {
-        q: 'Funktioniert Quick Look auch direkt im Windows-Explorer?',
-        a: 'Ja. Markiere eine beliebige Datei im Explorer und drücke die Leertaste für sofortige Vorschau von PDF, Office, Code, Bildern, Medien und Archiven – ohne Dateisperre.',
+        q: 'Funktioniert Quick Look auch direkt im Windows-Explorer und auf dem Desktop?',
+        a: 'Ja. Wähle eine Datei im Explorer oder auf dem Desktop und drücke die Leertaste, um PDFs, Excel/Word/PowerPoint, Code mit Syntax-Highlighting, Markdown, Bilder, Audio/Video, ZIP-Archive und .lnk-Verknüpfungen sofort anzusehen – ohne 3–5 Sekunden auf schwere Programme zu warten. Mit ↑ / ↓ wechselst du bei geöffnetem Vorschaufenster direkt zur nächsten Datei.',
       },
       {
-        q: 'Welche Dateisuchmaschinen unterstützt Flint?',
-        a: 'Flint unterstützt UFFS (Open-Source Rust NTFS-MFT), voidtools Everything (es.exe) und fällt automatisch auf lokale Verzeichnisse zurück.',
+        q: 'Wie durchsucht Flint meine Laufwerke ohne Drittanbieter-Programme?',
+        a: 'Flint kombiniert UFFS (Open-Source-Rust-Engine für NTFS-MFT in Sub-Millisekunden) mit einem integrierten, sofort startklaren Ordner-Indexer und interaktiver ~ / \\ Ordnernavigation – ganz ohne zusätzliche Suchprogramme installieren zu müssen.',
       },
       {
         q: 'Brauche ich Administratorrechte zur Installation?',
@@ -124,7 +126,7 @@ export const de: Dictionary = {
       },
     ],
     ctaTitle: 'Hol dir das Maximum aus deiner Windows-Tastatur.',
-    ctaSubtitle: 'Installiere Flint v0.2.1 über den Microsoft Store mit automatischen Updates oder lade unten das Portable ZIP.',
+    ctaSubtitle: 'Installiere Flint v0.2.2 über den Microsoft Store mit automatischen Updates oder lade unten das Portable ZIP.',
   },
   comparison: {
     metaTitle: 'Flint vs. Raycast Windows, PowerToys Run & Flow Launcher — Vergleich',
@@ -133,7 +135,7 @@ export const de: Dictionary = {
     eyebrow: 'Windows-Launcher im Vergleich',
     h1: 'Raycast- & Alfred-Komfort für Windows – nativ in Rust.',
     subtitle:
-      'So schlägt sich Flint v0.2.1 gegen PowerToys Run / Command Palette, Raycast für Windows und Flow Launcher.',
+      'So schlägt sich Flint v0.2.2 gegen PowerToys Run / Command Palette, Raycast für Windows und Flow Launcher bei RAM, Quick Look, Win + Alt + \\ Aktionen, Lesezeichen und Datenschutz.',
     tableHeaders: {
       criterion: 'Kriterium',
       flint: 'Flint',
@@ -158,28 +160,35 @@ export const de: Dictionary = {
       },
       {
         criterion: 'Quick Look (Leertaste)',
-        flint: 'Integriert (PDF, Office, Code, Medien)',
+        flint: 'Integriert (15+ Formate, ↑/↓ Wechsel)',
         powertoys: 'Separates Peek-Tool',
         raycast: 'Keine Explorer-Vorschau',
         flow: 'Nur per Plugin',
       },
       {
+        criterion: 'Universelle Aktionen (Text & Dateien)',
+        flint: 'Global per Win + Alt + \\ + Dateipuffer',
+        powertoys: 'Kein globaler Auswahl-Hotkey',
+        raycast: 'Textbefehle (kein Dateipuffer)',
+        flow: 'Kein globaler Auswahl-Hotkey',
+      },
+      {
         criterion: 'Browser-Lesezeichen',
-        flint: '10 Browser + URL-Verlauf',
+        flint: '10 Browser + URL-Gedächtnis',
         powertoys: 'Per Plugin',
         raycast: 'Per Erweiterungen',
         flow: 'Basis Edge/Chrome/Firefox',
       },
       {
         criterion: 'Dateisuche',
-        flint: 'UFFS + Everything + Lokal',
+        flint: 'UFFS (Rust NTFS-MFT) + Ordner-Index + ~ / \\',
         powertoys: 'Windows-Suche / Plugin',
         raycast: 'Eigene Indexierung',
-        flow: 'Everything',
+        flow: 'Windows-Index / Zusatztool',
       },
       {
-        criterion: 'Konto & Abo',
-        flint: 'Keins · 100 % lokal',
+        criterion: 'Konto & Themes',
+        flint: 'Kein Konto · 6 integrierte Themes',
         powertoys: 'Keins (Microsoft)',
         raycast: 'Konto / Pro-Abo',
         flow: 'Keins · Open Source',
@@ -196,15 +205,15 @@ export const de: Dictionary = {
     whySwitchCards: [
       {
         title: 'Von PowerToys Command Palette',
-        body: 'Keine trägen Animationen und keine Speicherlecks. Flint bleibt unter 30 MB und bringt Quick Look & Zwischenablage direkt mit.',
+        body: 'Keine trägen Animationen und keine 300+ MB RAM-Belegung. Flint bleibt unter 30 MB und vereint Explorer-Quick-Look, Zwischenablage und Win + Alt + \\ Aktionen.',
       },
       {
         title: 'Von Raycast für Windows',
-        body: 'Alle Daten bleiben 100 % lokal – ohne Login-Zwang, ohne monatliches Abo und mit echter Portable-ZIP-Option.',
+        body: 'Echte Alfred-Workflows mit Win + Alt + \\ auf markiertem Text & Dateien sowie Dateipuffer – 100 % lokal ohne Login-Zwang, ohne Abo und als Portable ZIP.',
       },
       {
         title: 'Von Flow Launcher',
-        body: 'Flüssiges 60/120-Hz-GPU-Rendering, integriertes Quick Look für 10+ Formate und UFFS + Everything Suche.',
+        body: 'Flüssiges 60/120-Hz-DirectX-11-Rendering, integriertes Quick Look für 15+ Formate mit ↑/↓-Navigation und sofort startklare UFFS-NTFS-MFT-Suche.',
       },
     ],
     backHome: '← Zurück zur Flint-Übersicht',
@@ -212,17 +221,17 @@ export const de: Dictionary = {
   benchmarks: {
     metaTitle: 'Flint Benchmarks & Rust + GPUI Architektur',
     metaDescription:
-      'Leistungsziele und Architektur von Flint unter Windows: <30 ms Aufwachzeit, <16 ms Eingabelatenz, <30 MB RAM.',
+      'Leistungsziele und Architektur von Flint unter Windows: <30 ms Aufwachzeit, <16 ms Eingabelatenz, <30 MB RAM, verzögerungsfreies Quick Look und 0 ms UI-I/O.',
     eyebrow: 'Technik & Performance',
     h1: 'Gebaut für Latenz unter einem Frame.',
     subtitle:
-      'Jede Architekturentscheidung in Flint optimiert die Millisekunden zwischen Alt + Leertaste und dem gerenderten Ergebnis.',
+      'Jede Architekturentscheidung in Flint optimiert die Millisekunden zwischen Alt + Leertaste, Leertaste oder Win + Alt + \\ und dem gerenderten Frame.',
     targetsTitle: 'Architektur- & Leistungsziele',
     metrics: [
       { metric: 'Hotkey-Aufwachzeit', target: '< 30 ms', note: 'Verstecktes Resident-Fenster vermeidet Kaltstarts.' },
       { metric: 'Taste bis Frame', target: '< 16 ms', note: 'Im 60-Hz-Budget; generation_id verwirft veraltete Treffer sofort.' },
       { metric: 'RAM im Leerlauf', target: '< 30 MB', note: 'Kompiliertes Rust + DirectX 11 ohne Chromium oder .NET.' },
-      { metric: 'Blockierende UI-I/O', target: '0 ms', note: 'UFFS, Everything, Lesezeichen und Quick Look laufen asynchron.' },
+      { metric: 'UI-Thread Datei-I/O', target: '0 ms', note: 'UFFS-MFT-Suche, Ordner-Index, Lesezeichen und Quick Look laufen komplett asynchron.' },
     ],
     architectureTitle: 'Warum Flint unter Last flüssig bleibt',
     architecturePoints: [
@@ -231,12 +240,12 @@ export const de: Dictionary = {
         body: 'Der GPUI-Renderthread führt nie synchrone Datei-I/O aus. Jeder Tastenanschlag erhöht eine generation_id.',
       },
       {
-        title: 'Natives WinRT & MediaFoundation',
-        body: 'Quick Look dekodiert PDFs per Windows.Data.Pdf, Tabellen per calamine und Code per syntect ohne Dateisperren.',
+        title: 'Direktes WinRT- & MediaFoundation-Quick-Look',
+        body: 'Quick Look rendert PDFs per Windows.Data.Pdf, Tabellen per calamine, Medien per MediaFoundation und Code per syntect in Millisekunden – statt 3–5 s auf schwere Apps zu warten, inklusive flüssigem ↑ / ↓ Dateiwechsel.',
       },
       {
         title: 'Nucleo-Fuzzy-Matcher + Frecency',
-        body: 'Kombiniert den extrem schnellen nucleo-Matcher mit lokaler Frecency-Sortierung über Apps und Lesezeichen.',
+        body: 'Kombiniert den extrem schnellen nucleo-Matcher mit lokaler Frecency-Sortierung über Apps, Dateien und Lesezeichen.',
       },
     ],
     checksumComment: '# Alternativ die Prüfsumme des Installers verifizieren',
@@ -250,6 +259,6 @@ export const de: Dictionary = {
     languagesHeading: 'Sprachen',
     linksHeading: 'Ressourcen',
     githubReleases: 'GitHub Releases', privacy: 'Datenschutz', license: 'Lizenz (EULA)', support: 'Support',
-    licenseNote: 'Flint v0.2.1 für Windows 10 & 11 (x64).',
+    licenseNote: 'Flint v0.2.2 für Windows 10 & 11 (x64).',
   },
 };
