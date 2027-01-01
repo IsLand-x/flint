@@ -159,7 +159,7 @@ export const SITE_CONFIG = {
   licenseUrl: 'https://flint.island-x.autos/eula/',
   storeUrl: 'https://apps.microsoft.com/detail/9NWC4HLW19FV',
   scoopBucketUrl: 'https://github.com/IsLand-x/flint-releases',
-  supportEmail: 'help@island-x.autos',
+  supportEmail: 'flint@island-x.autos',
   version: '0.3.0',
   requirements: 'Windows 10 / Windows 11 (x64)',
 };
