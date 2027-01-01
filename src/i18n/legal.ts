@@ -554,6 +554,198 @@ export const LEGAL_COPY: Record<Locale, LocaleLegalBundle> = {
       contactPrefix: 'Pytania dotyczące prywatności:',
     },
   },
+  pt: {
+    eulaTab: 'Licença (EULA)',
+    privacyTab: 'Política de Privacidade',
+    eula: {
+      metaTitle: 'Contrato de Licença de Utilizador Final (EULA) — Flint Launcher',
+      metaDescription: 'Contrato de Licença de Utilizador Final (EULA) gratuito para o Flint Launcher no Windows 10 e 11.',
+      eyebrow: 'Informação Legal · EULA Freeware',
+      title: 'Contrato de Licença de Utilizador Final (EULA)',
+      effectiveMeta: 'Data de entrada em vigor: 1 de janeiro de 2027 · Editor: IsLand-x',
+      summaryTitle: 'Resumo claro',
+      summaryBody:
+        'O Flint Launcher é gratuito tanto para utilização pessoal como para uso profissional interno em Windows, sem contas nem subscrições. Não é permitida a revenda de cópias modificadas nem a engenharia inversa do binário.',
+      sections: [
+        {
+          heading: '01 · Concessão de Licença',
+          paragraphs: [
+            'A IsLand-x concede-lhe uma licença gratuita, não exclusiva e intransmissível para transferir, instalar e utilizar o Flint Launcher para fins pessoais ou profissionais internos em dispositivos Windows 10 e Windows 11.',
+          ],
+        },
+        {
+          heading: '02 · Restrições',
+          paragraphs: ['Salvo autorização expressa por escrito da IsLand-x ou disposição legal imperativa aplicável, não é permitido:'],
+          bullets: [
+            'Vender, alugar, sublicenciar ou redistribuir cópias modificadas do Flint Launcher mediante pagamento;',
+            'Efetuar engenharia inversa, descompilar ou desmontar o binário compilado do software;',
+            'Remover, ocultar ou alterar avisos de direitos de autor, marcas registadas ou menções de autoria.',
+          ],
+        },
+        {
+          heading: '03 · Propriedade Intelectual e Componentes Open-Source',
+          paragraphs: [
+            'O Flint Launcher, bem como os respetivos ícones, marcas e código-fonte proprietário, permanecem propriedade exclusiva da IsLand-x. Os componentes externos de código aberto invocados opcionalmente pelo utilizador (como o motor de pesquisa NTFS MFT UFFS sob licença MPL-2.0) regem-se pelas respetivas licenças originais.',
+          ],
+        },
+        {
+          heading: '04 · Exclusão de Garantias',
+          paragraphs: [
+            'O Flint Launcher é disponibilizado «TAL COMO ESTÁ» (AS IS) e «CONFORME DISPONÍVEL», sem garantias de qualquer natureza, expressas ou implícitas, na extensão máxima permitida pela legislação aplicável.',
+          ],
+        },
+        {
+          heading: '05 · Limitação de Responsabilidade',
+          paragraphs: [
+            'Na medida máxima permitida pela lei aplicável, a IsLand-x não será responsável por quaisquer danos indiretos, acidentais, especiais ou consequentes resultantes da utilização ou incapacidade de utilização do software.',
+          ],
+        },
+      ],
+      contactPrefix: 'Questões relativas a este contrato podem ser enviadas para',
+    },
+    privacy: {
+      metaTitle: 'Política de Privacidade — Flint Launcher',
+      metaDescription: 'Política de Privacidade 100% local do Flint Launcher: sem telemetria, sem contas na nuvem e compatível com o RGPD.',
+      eyebrow: 'Informação Legal · Privacidade 100% Local',
+      title: 'Política de Privacidade',
+      effectiveMeta: 'Data de entrada em vigor: 1 de janeiro de 2027 · Editor: IsLand-x',
+      summaryTitle: 'Compromisso fundamental',
+      summaryBody:
+        'O Flint Launcher é um utilitário para Windows estritamente local. Não operamos servidores de rastreio, não recolhemos telemetria, não exigimos contas e nunca enviamos o seu histórico da área de transferência, ficheiros, pesquisas ou marcadores.',
+      sections: [
+        {
+          heading: '01 · Dados guardados estritamente no seu dispositivo',
+          paragraphs: [
+            'Todos os dados gerados pelo Flint Launcher permanecem localmente no seu computador em %APPDATA%\\Flint\\ (ou no contentor MSIX da aplicação quando instalada através da Microsoft Store):',
+          ],
+          bullets: [
+            'Ficheiro de preferências e configuração (config.toml);',
+            'Histórico local opcional da área de transferência (texto e capturas de ecrã) com expiração automática configurável e exclusão de gestores de palavras-passe;',
+            'Estatísticas locais de frequência (Frecency), memória temporária de URLs recentes, snippets de texto e cache local de ícones;',
+            'Registo local de diagnóstico (flint.log), nunca transmitido automaticamente para qualquer servidor.',
+          ],
+        },
+        {
+          heading: '02 · Permissões locais e acesso no dispositivo',
+          bullets: [
+            'Pesquisa de aplicações e ficheiros: lê atalhos do Menu Iniciar, pastas locais configuradas e resultados locais do motor UFFS NTFS MFT exclusivamente quando efetua uma pesquisa.',
+            'Marcadores de navegadores (apenas leitura): lê localmente os ficheiros de marcadores dos navegadores ativados no seu PC para pesquisa instantânea.',
+            'Atalhos globais e pré-visualização Quick Look: utiliza atalhos de sistema do Windows (Alt+Space, Win+Alt+\\, Win+Alt+C) e um gancho leve de teclado (WH_KEYBOARD_LL) unicamente para detetar a tecla Espaço no Explorador de Ficheiros, no ambiente de trabalho e em caixas de diálogo Abrir/Guardar. As teclas premidas nunca são registadas nem transmitidas.',
+          ],
+        },
+        {
+          heading: '03 · Acesso à rede e atualizações',
+          bullets: [
+            'Pesquisa na Web: iniciar uma pesquisa web (por exemplo em Ecosia, Qwant, Startpage, DuckDuckGo ou Google) ou abrir um URL utiliza diretamente o navegador predefinido do seu sistema.',
+            'Atualizações: as versões da Microsoft Store utilizam a API oficial StoreContext gerida pela Microsoft Store; as versões autónomas apenas consultam o GitHub Releases quando a verificação de atualizações está ativa ou é iniciada por si.',
+          ],
+        },
+        {
+          heading: '04 · Eliminação de dados locais',
+          paragraphs: [
+            'Pode limpar o histórico da área de transferência ou os URLs recentes a qualquer momento nas Preferências, ou remover todos os dados locais apagando %APPDATA%\\Flint\\ e %LOCALAPPDATA%\\Flint\\.',
+          ],
+        },
+      ],
+      contactPrefix: 'Questões ou pedidos sobre privacidade podem ser enviados para',
+    },
+  },
+  sv: {
+    eulaTab: 'Licens (EULA)',
+    privacyTab: 'Integritetspolicy',
+    eula: {
+      metaTitle: 'Licensavtal för slutanvändare (EULA) — Flint Launcher',
+      metaDescription: 'Kostnadsfritt licensavtal för slutanvändare (EULA) för Flint Launcher på Windows 10 och 11.',
+      eyebrow: 'Juridik · Freeware-EULA',
+      title: 'Licensavtal för slutanvändare (EULA)',
+      effectiveMeta: 'Gäller från: 1 januari 2027 · Utgivare: IsLand-x',
+      summaryTitle: 'Kort sammanfattning',
+      summaryBody:
+        'Flint Launcher är kostnadsfritt för både personligt bruk och intern företagsanvändning på Windows, helt utan kontokrav eller prenumerationer. Du får inte sälja modifierade kopior vidare eller dekompilera binärfilen.',
+      sections: [
+        {
+          heading: '01 · Licensupplåtelse',
+          paragraphs: [
+            'IsLand-x ger dig en icke-exklusiv, icke-överlåtbar och avgiftsfri licens att ladda ner, installera och använda Flint Launcher för personligt bruk eller intern kommersiell verksamhet på enheter med Windows 10 och Windows 11.',
+          ],
+        },
+        {
+          heading: '02 · Begränsningar',
+          paragraphs: ['Om det inte uttryckligen tillåts skriftligen av IsLand-x eller följer av tvingande lag får du inte:'],
+          bullets: [
+            'Sälja, hyra ut, leasa, underlicensiera eller mot betalning distribuera modifierade kopior av Flint Launcher;',
+            'Ägna dig åt reverse engineering, dekompilering eller disassemblering av den kompilerade programbinären;',
+            'Ta bort, dölja eller ändra meddelanden om upphovsrätt, varumärken eller ursprung.',
+          ],
+        },
+        {
+          heading: '03 · Äganderätt & komponenter med öppen källkod',
+          paragraphs: [
+            'Flint Launcher samt tillhörande varumärken, ikoner och proprietär källkod förblir IsLand-x exklusiva egendom. Valfria externa verktyg med öppen källkod (såsom sökmotorn UFFS NTFS MFT under MPL-2.0) omfattas av sina respektive licenser.',
+          ],
+        },
+        {
+          heading: '04 · Garantifriskrivning',
+          paragraphs: [
+            'Flint Launcher tillhandahålls i ”BEFINTLIGT SKICK” (AS IS) utan några uttryckliga eller underförstådda garantier i den utsträckning som tillämplig lag medger.',
+          ],
+        },
+        {
+          heading: '05 · Ansvarsbegränsning',
+          paragraphs: [
+            'I den maximala utsträckning som gällande lag tillåter ansvarar IsLand-x inte för några indirekta, tillfälliga eller särskilda skador eller följdskador som uppstår genom användning av programvaran.',
+          ],
+        },
+      ],
+      contactPrefix: 'Frågor om detta licensavtal kan skickas till',
+    },
+    privacy: {
+      metaTitle: 'Integritetspolicy — Flint Launcher',
+      metaDescription: '100 % lokal integritetspolicy för Flint Launcher: ingen telemetri, inga molnkonton och GDPR-vänlig design.',
+      eyebrow: 'Juridik · 100 % Lokal Integritet',
+      title: 'Integritetspolicy',
+      effectiveMeta: 'Gäller från: 1 januari 2027 · Utgivare: IsLand-x',
+      summaryTitle: 'Grundläggande löfte',
+      summaryBody:
+        'Flint Launcher är ett strikt lokalt Windows-verktyg. Vi driver inga spårningsservrar, samlar inte in telemetri, kräver inga konton och laddar aldrig upp din urklippshistorik, dina filer, dina sökningar eller dina bokmärken.',
+      sections: [
+        {
+          heading: '01 · Data som lagras strikt på din enhet',
+          paragraphs: [
+            'All data som genereras av Flint Launcher stannar lokalt på din dator under %APPDATA%\\Flint\\ (eller i din MSIX-appbehållare vid installation från Microsoft Store):',
+          ],
+          bullets: [
+            'Inställningsfil (config.toml);',
+            'Valfri lokal urklippshistorik (text och skärmbilder) med konfigurerbar automatisk rensning och undantag för lösenordshanterare;',
+            'Lokal användningsfrekvens (Frecency), tillfälligt URL-minne, textmallar och lokal ikoncache;',
+            'Lokal felsökningslogg (flint.log) som aldrig skickas automatiskt någonstans.',
+          ],
+        },
+        {
+          heading: '02 · Lokala behörigheter & systemåtkomst',
+          bullets: [
+            'App- och filsökning: läser genvägar i Start-menyn, valda lokala mappar och lokala UFFS NTFS MFT-resultat enbart när du söker.',
+            'Webbläsarbokmärken (skrivskyddat): läser lokala bokmärkesfiler från aktiverade webbläsare på din dator så att du kan söka i dem omedelbart.',
+            'Globala kortkommandon & snabbgranskning (Quick Look): använder Windows systemkortkommandon (Alt+Space, Win+Alt+\\, Win+Alt+C) samt en lättviktig tangentbordskrok (WH_KEYBOARD_LL) uteslutande för att känna av Mellanslag i Utforskaren, på Skrivbordet och i Öppna/Spara-dialoger. Tangenttryckningar loggas eller överförs aldrig.',
+          ],
+        },
+        {
+          heading: '03 · Nätverksåtkomst & uppdateringar',
+          bullets: [
+            'Webbsökning: när du startar en webbsökning (t.ex. via Ecosia, Qwant, Startpage, DuckDuckGo eller Google) eller öppnar en webbadress öppnas din standardwebbläsare direkt.',
+            'Uppdateringar: Microsoft Store-versioner använder det officiella Windows StoreContext-API:et via Microsoft Store. Fristående versioner kontrollerar endast GitHub Releases om uppdateringskontroll är aktiverad eller startas av dig.',
+          ],
+        },
+        {
+          heading: '04 · Radering av lokal data',
+          paragraphs: [
+            'Du kan när som helst rensa urklippshistorik eller senaste URL:er under Inställningar, eller ta bort all lokal data genom att radera %APPDATA%\\Flint\\ och %LOCALAPPDATA%\\Flint\\.',
+          ],
+        },
+      ],
+      contactPrefix: 'Integritetsfrågor eller förfrågningar kan skickas till',
+    },
+  },
   'zh-cn': {
     eulaTab: '许可协议 (EULA)',
     privacyTab: '隐私政策',

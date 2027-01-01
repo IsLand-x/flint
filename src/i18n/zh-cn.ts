@@ -27,7 +27,7 @@ export const zhCn: Dictionary = {
       { icon: 'QL', name: 'quarterly-report.pdf', sub: 'UFFS · 按空格键秒开原生 WinRT Quick Look 预览', badge: 'Space' },
       { icon: 'BM', name: 'GitHub · Flint Releases', sub: 'Edge & Chrome 书签 · github.com/IsLand-x/flint-releases', badge: 'Alt+2' },
       { icon: 'CB', name: '剪贴板历史（文本与截图）', sub: 'Win + Alt + C · 双栏预览，自动跳过密码管理器', badge: 'Alt+3' },
-      { icon: '=', name: '= 149 EUR in CNY', sub: '内置计算器 · 回车复制结果', badge: 'Alt+4' },
+      { icon: '=', name: '= 2^10 + sqrt(144)', sub: '内置计算器 · 1036 · 回车复制结果', badge: 'Alt+4' },
     ],
     demoFooterOpen: '打开',
     demoFooterQuickLook: '空格预览',
@@ -76,7 +76,7 @@ export const zhCn: Dictionary = {
         tag: '文本片段、计算器与系统指令',
         title: '动态占位符、内联计算与定时控制',
         description:
-          '输入 ;snip 展开 {date} / {time} / {clipboard} 动态模板，在搜索框直接算数学与汇率换算，或一键执行睡眠、重启、定时关机与 TOML 热重载。',
+          '输入 ;snip 展开 {date} / {time} / {clipboard} 动态模板，在搜索框直接计算科学函数、十六进制/二进制与数学表达式，或一键执行睡眠、重启、定时关机与 TOML 热重载。',
       },
       universalActions: {
         tag: '全局选中即执行 · Win + Alt + \\',
@@ -125,7 +125,7 @@ export const zhCn: Dictionary = {
       },
     ],
     ctaTitle: '快、原生，数据只属于你自己。',
-    ctaSubtitle: '通过 Microsoft Store 安装 Flint v0.2.2 获取自动更新，或在下方下载独立便携版 ZIP。',
+    ctaSubtitle: '通过 Microsoft Store 安装 Flint v0.3.0 获取自动更新，或在下方下载独立便携版 ZIP。',
   },
   comparison: {
     metaTitle: 'Flint 对比 Raycast Windows、PowerToys Run 与 Flow Launcher',
@@ -141,7 +141,7 @@ export const zhCn: Dictionary = {
       { criterion: '全局通用动作（选中文本/文件）', flint: '内置 Win + Alt + \\ 全局触发 + 暂存区', powertoys: '无全局选中动作热键', raycast: '仅命令扩展（无文件暂存区）', flow: '无全局选中动作热键' },
       { criterion: '浏览器书签搜索', flint: '10 款浏览器 + 临时网址记忆', powertoys: '需插件', raycast: '需扩展', flow: '基础 Edge/Chrome/Firefox' },
       { criterion: '文件搜索引擎', flint: 'UFFS（Rust NTFS MFT）+ 内置索引 + ~ / \\', powertoys: 'Windows 搜索 / 插件', raycast: '内置索引', flow: 'Windows 索引 / 外部工具' },
-      { criterion: '账号与外观主题', flint: '免账号 · 内置 6 套主题', powertoys: '无（微软套件）', raycast: '需账号 / Pro 订阅', flow: '无 · 开源免费' },
+      { criterion: '账号、主题与界面语言', flint: '免账号 · 6 套主题 · 内置 11 种界面语言', powertoys: '无（微软套件）', raycast: '需账号 / Pro 订阅', flow: '无 · 开源免费' },
       { criterion: '便携版 / 免管理员', flint: '支持（安装包 + 便携 ZIP）', powertoys: '系统级安装', raycast: '标准安装', flow: '支持' },
     ],
     whySwitchTitle: '为什么效率玩家与开发者转向 Flint',
@@ -181,6 +181,6 @@ export const zhCn: Dictionary = {
     languagesHeading: '多语言版本',
     linksHeading: '相关链接',
     githubReleases: 'GitHub 发布页', privacy: '隐私政策', license: '许可协议 (EULA)', support: '支持',
-    licenseNote: 'Flint v0.2.2 适用于 Windows 10 & 11 (x64)。',
+    licenseNote: 'Flint v0.3.0 适用于 Windows 10 & 11 (x64)。',
   },
 };

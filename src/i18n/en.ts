@@ -27,7 +27,7 @@ export const en: Dictionary = {
       { icon: 'QL', name: 'quarterly-report.pdf', sub: 'UFFS · Press Space for instant WinRT Quick Look', badge: 'Space' },
       { icon: 'BM', name: 'GitHub · Flint Releases', sub: 'Edge & Chrome Bookmarks · github.com/IsLand-x/flint-releases', badge: 'Alt+2' },
       { icon: 'CB', name: 'Clipboard History (Text & Screenshots)', sub: 'Win + Alt + C · Dual-pane preview, skips password managers', badge: 'Alt+3' },
-      { icon: '=', name: '= 149 EUR in USD', sub: 'Inline Calculator · Enter to copy result', badge: 'Alt+4' },
+      { icon: '=', name: '= 2^10 + sqrt(144)', sub: 'Inline Calculator · 1036 · Enter to copy result', badge: 'Alt+4' },
     ],
     demoFooterOpen: 'Open',
     demoFooterQuickLook: 'Quick Look',
@@ -77,13 +77,13 @@ export const en: Dictionary = {
         tag: 'Snippets, Calc & System',
         title: 'Dynamic Placeholders, Inline Math & Controls',
         description:
-          'Expand {date}, {time}, and {clipboard} snippets with ;snip, evaluate math and unit conversions inline, or trigger sleep, restart, and scheduled shutdown.',
+          'Expand {date}, {time}, and {clipboard} snippets with ;snip, evaluate scientific math, hex/binary, and decimal-comma expressions inline, or trigger sleep, restart, and scheduled shutdown.',
       },
       universalActions: {
         tag: 'Global Selection Hotkey · Win + Alt + \\',
         title: 'Global Universal Actions on Selected Text & Files',
         description:
-          'Highlight any text in a browser, editor, or chat — or select any file on the Desktop or in File Explorer — and press Win + Alt + \\ to act immediately: search Google, GitHub, or Wikipedia, open URLs or local paths, evaluate math expressions, preview with Quick Look, open a terminal at that folder, or copy formatted results without copy-pasting back and forth.',
+          'Highlight any text in a browser, editor, or chat — or select any file on the Desktop or in File Explorer — and press Win + Alt + \\ to act immediately: search Ecosia, Qwant, Startpage, DuckDuckGo, Google, GitHub, or Wikipedia, open URLs or local paths, evaluate math expressions, preview with Quick Look, open a terminal at that folder, or copy formatted results without copy-pasting back and forth.',
       },
     },
     shortcutsTitle: 'One consistent keymap across Windows',
@@ -126,7 +126,7 @@ export const en: Dictionary = {
       },
     ],
     ctaTitle: 'Fast, native, and yours to keep.',
-    ctaSubtitle: 'Install Flint v0.2.2 from the Microsoft Store for automatic updates, or grab the standalone portable ZIP below.',
+    ctaSubtitle: 'Install Flint v0.3.0 from the Microsoft Store for automatic updates, or grab the standalone portable ZIP below.',
   },
   comparison: {
     metaTitle: 'Flint vs Raycast Windows, PowerToys Run & Flow Launcher — Comparison',
@@ -135,7 +135,7 @@ export const en: Dictionary = {
     eyebrow: 'Windows Launcher Comparison',
     h1: 'Raycast & Alfred ergonomics for Windows — natively in Rust.',
     subtitle:
-      'Compare Flint v0.2.2 against PowerToys Run / Command Palette, Raycast for Windows, and Flow Launcher across memory, Spacebar Quick Look, Win + Alt + \\ Universal Actions, bookmarks, and privacy.',
+      'Compare Flint v0.3.0 against PowerToys Run / Command Palette, Raycast for Windows, and Flow Launcher across memory, Spacebar Quick Look, Win + Alt + \\ Universal Actions, bookmarks, and privacy.',
     tableHeaders: {
       criterion: 'Capability',
       flint: 'Flint',
@@ -187,8 +187,8 @@ export const en: Dictionary = {
         flow: 'Windows Index / external tool',
       },
       {
-        criterion: 'Account & Themes',
-        flint: 'No account · 6 native themes',
+        criterion: 'Account, Themes & UI',
+        flint: 'No account · 6 themes · 11 UI languages',
         powertoys: 'No account (Microsoft)',
         raycast: 'Account / Pro Subscription',
         flow: 'No account · Open Source',
@@ -275,6 +275,6 @@ export const en: Dictionary = {
     languagesHeading: 'Languages',
     linksHeading: 'Resources',
     githubReleases: 'GitHub Releases', privacy: 'Privacy Policy', license: 'License (EULA)', support: 'Support',
-    licenseNote: 'Flint v0.2.2 for Windows 10 & 11 (x64).',
+    licenseNote: 'Flint v0.3.0 for Windows 10 & 11 (x64).',
   },
 };

@@ -13,7 +13,7 @@ export default defineConfig({
   compressHTML: true,
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'zh-cn'],
+    locales: ['en', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'pt', 'sv', 'zh-cn'],
     routing: {
       prefixDefaultLocale: false,
     },
@@ -30,6 +30,8 @@ export default defineConfig({
           it: 'it',
           nl: 'nl',
           pl: 'pl',
+          pt: 'pt-PT',
+          sv: 'sv-SE',
           'zh-cn': 'zh-CN',
         },
       },

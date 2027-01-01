@@ -1,4 +1,5 @@
-export const LOCALES = ['en', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'zh-cn'] as const;
+export const LOCALES = ['en', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'pt', 'sv', 'zh-cn'] as const;
+export const locales = LOCALES;
 export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = 'en';
@@ -69,6 +70,22 @@ export const LOCALE_META: Record<Locale, LocaleMeta> = {
     shortLabel: 'PL',
     regionHint: 'PL',
   },
+  pt: {
+    code: 'pt',
+    hreflang: 'pt-PT',
+    ogLocale: 'pt_PT',
+    nativeName: 'Português',
+    shortLabel: 'PT',
+    regionHint: 'PT',
+  },
+  sv: {
+    code: 'sv',
+    hreflang: 'sv-SE',
+    ogLocale: 'sv_SE',
+    nativeName: 'Svenska',
+    shortLabel: 'SV',
+    regionHint: 'SE',
+  },
   'zh-cn': {
     code: 'zh-cn',
     hreflang: 'zh-CN',
@@ -77,6 +94,58 @@ export const LOCALE_META: Record<Locale, LocaleMeta> = {
     shortLabel: '中文',
     regionHint: 'CN',
   },
+};
+
+export const localeLabels: Record<Locale, string> = {
+  en: 'English',
+  de: 'Deutsch',
+  fr: 'Français',
+  es: 'Español',
+  it: 'Italiano',
+  nl: 'Nederlands',
+  pl: 'Polski',
+  pt: 'Português',
+  sv: 'Svenska',
+  'zh-cn': '简体中文',
+};
+
+export const hreflangMap: Record<Locale, string> = {
+  en: 'en',
+  de: 'de',
+  fr: 'fr',
+  es: 'es',
+  it: 'it',
+  nl: 'nl',
+  pl: 'pl',
+  pt: 'pt-PT',
+  sv: 'sv-SE',
+  'zh-cn': 'zh-CN',
+};
+
+export const ogLocaleMap: Record<Locale, string> = {
+  en: 'en_US',
+  de: 'de_DE',
+  fr: 'fr_FR',
+  es: 'es_ES',
+  it: 'it_IT',
+  nl: 'nl_NL',
+  pl: 'pl_PL',
+  pt: 'pt_PT',
+  sv: 'sv_SE',
+  'zh-cn': 'zh_CN',
+};
+
+export const footerLegalLabels: Record<Locale, { privacy: string; license: string }> = {
+  en: { privacy: 'Privacy Policy', license: 'License (EULA)' },
+  de: { privacy: 'Datenschutz', license: 'Lizenz (EULA)' },
+  fr: { privacy: 'Confidentialité', license: 'Licence (EULA)' },
+  es: { privacy: 'Privacidad', license: 'Licencia (EULA)' },
+  it: { privacy: 'Privacy', license: 'Licenza (EULA)' },
+  nl: { privacy: 'Privacy', license: 'Licentie (EULA)' },
+  pl: { privacy: 'Prywatność', license: 'Licencja (EULA)' },
+  pt: { privacy: 'Privacidade', license: 'Licença (EULA)' },
+  sv: { privacy: 'Integritet', license: 'Licens (EULA)' },
+  'zh-cn': { privacy: '隐私政策', license: '许可协议 (EULA)' },
 };
 
 export const SITE_CONFIG = {
@@ -91,9 +160,11 @@ export const SITE_CONFIG = {
   storeUrl: 'https://apps.microsoft.com/detail/9NWC4HLW19FV',
   scoopBucketUrl: 'https://github.com/IsLand-x/flint-releases',
   supportEmail: 'help@island-x.autos',
-  version: '0.2.2',
+  version: '0.3.0',
   requirements: 'Windows 10 / Windows 11 (x64)',
 };
+
+export const siteConfig = SITE_CONFIG;
 
 /**
  * Normalized base prefix without trailing slash ("" for root domains, "/flint" for GitHub Pages subpaths).

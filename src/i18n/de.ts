@@ -27,7 +27,7 @@ export const de: Dictionary = {
       { icon: 'QL', name: 'quartalsbericht.pdf', sub: 'UFFS · Leertaste für sofortiges WinRT Quick Look', badge: 'Space' },
       { icon: 'BM', name: 'GitHub · Flint Releases', sub: 'Edge- & Chrome-Lesezeichen · github.com/IsLand-x/flint-releases', badge: 'Alt+2' },
       { icon: 'CB', name: 'Zwischenablage-Verlauf (Text & Screenshots)', sub: 'Win + Alt + C · Zweispaltig, ignoriert Passwortmanager', badge: 'Alt+3' },
-      { icon: '=', name: '= 149 EUR in CHF', sub: 'Inline-Rechner · Enter kopiert das Ergebnis', badge: 'Alt+4' },
+      { icon: '=', name: '= (240 * 1,19) / 12', sub: 'Inline-Rechner · 23.8 · Enter kopiert das Ergebnis', badge: 'Alt+4' },
     ],
     demoFooterOpen: 'Öffnen',
     demoFooterQuickLook: 'Quick Look',
@@ -77,7 +77,7 @@ export const de: Dictionary = {
         tag: 'Snippets, Rechner & System',
         title: 'Dynamische Textbausteine, Mathe & Befehle',
         description:
-          '{date}, {time} und {clipboard} per ;snip erweitern, Formeln und Einheiten inline berechnen oder Ruhezustand, Neustart und zeitgesteuertes Herunterfahren auslösen.',
+          '{date}, {time} und {clipboard} per ;snip erweitern, wissenschaftliche Formeln, Hex/Binär und Dezimalkomma-Ausdrücke inline berechnen oder Ruhezustand, Neustart und zeitgesteuertes Herunterfahren auslösen.',
       },
       universalActions: {
         tag: 'Globaler Auswahl-Hotkey · Win + Alt + \\',
@@ -126,7 +126,7 @@ export const de: Dictionary = {
       },
     ],
     ctaTitle: 'Hol dir das Maximum aus deiner Windows-Tastatur.',
-    ctaSubtitle: 'Installiere Flint v0.2.2 über den Microsoft Store mit automatischen Updates oder lade unten das Portable ZIP.',
+    ctaSubtitle: 'Installiere Flint v0.3.0 über den Microsoft Store mit automatischen Updates oder lade unten das Portable ZIP.',
   },
   comparison: {
     metaTitle: 'Flint vs. Raycast Windows, PowerToys Run & Flow Launcher — Vergleich',
@@ -135,7 +135,7 @@ export const de: Dictionary = {
     eyebrow: 'Windows-Launcher im Vergleich',
     h1: 'Raycast- & Alfred-Komfort für Windows – nativ in Rust.',
     subtitle:
-      'So schlägt sich Flint v0.2.2 gegen PowerToys Run / Command Palette, Raycast für Windows und Flow Launcher bei RAM, Quick Look, Win + Alt + \\ Aktionen, Lesezeichen und Datenschutz.',
+      'So schlägt sich Flint v0.3.0 gegen PowerToys Run / Command Palette, Raycast für Windows und Flow Launcher bei RAM, Quick Look, Win + Alt + \\ Aktionen, Lesezeichen und Datenschutz.',
     tableHeaders: {
       criterion: 'Kriterium',
       flint: 'Flint',
@@ -187,8 +187,8 @@ export const de: Dictionary = {
         flow: 'Windows-Index / Zusatztool',
       },
       {
-        criterion: 'Konto & Themes',
-        flint: 'Kein Konto · 6 integrierte Themes',
+        criterion: 'Konto, Themes & Sprachen',
+        flint: 'Kein Konto · 6 Themes · 11 UI-Sprachen',
         powertoys: 'Keins (Microsoft)',
         raycast: 'Konto / Pro-Abo',
         flow: 'Keins · Open Source',
@@ -259,6 +259,6 @@ export const de: Dictionary = {
     languagesHeading: 'Sprachen',
     linksHeading: 'Ressourcen',
     githubReleases: 'GitHub Releases', privacy: 'Datenschutz', license: 'Lizenz (EULA)', support: 'Support',
-    licenseNote: 'Flint v0.2.2 für Windows 10 & 11 (x64).',
+    licenseNote: 'Flint v0.3.0 für Windows 10 & 11 (x64).',
   },
 };

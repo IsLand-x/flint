@@ -27,7 +27,7 @@ export const pl: Dictionary = {
       { icon: 'QL', name: 'raport-kwartalny.pdf', sub: 'UFFS · Naciśnij Spację dla błyskawicznego WinRT Quick Look', badge: 'Space' },
       { icon: 'BM', name: 'GitHub · Flint Releases', sub: 'Zakładki Edge i Chrome · github.com/IsLand-x/flint-releases', badge: 'Alt+2' },
       { icon: 'CB', name: 'Historia schowka (Tekst i zrzuty ekranu)', sub: 'Win + Alt + C · Dwupanelowy podgląd, pomija menedżery haseł', badge: 'Alt+3' },
-      { icon: '=', name: '= 149 EUR in PLN', sub: 'Kalkulator inline · Enter kopiuje wynik', badge: 'Alt+4' },
+      { icon: '=', name: '= (240 * 1,23) / 12', sub: 'Kalkulator inline · 24.6 · Enter kopiuje wynik', badge: 'Alt+4' },
     ],
     demoFooterOpen: 'Otwórz',
     demoFooterQuickLook: 'Quick Look',
@@ -77,7 +77,7 @@ export const pl: Dictionary = {
         tag: 'Snippety, Kalkulator i System',
         title: 'Dynamiczne wstawki, obliczenia i komendy',
         description:
-          'Rozwijaj {date}, {time} i {clipboard} przez ;snip, licz wyrażenia i waluty w locie lub uruchamiaj uśpienie, restart i planowane wyłączanie.',
+          'Rozwijaj {date}, {time} i {clipboard} przez ;snip, obliczaj funkcje naukowe, hex/binarne i wyrażenia z przecinkiem dziesiętnym w locie lub uruchamiaj uśpienie, restart i planowane wyłączanie.',
       },
       universalActions: {
         tag: 'Globalny skrót zaznaczenia · Win + Alt + \\',
@@ -126,14 +126,14 @@ export const pl: Dictionary = {
       },
     ],
     ctaTitle: 'Ulepsz swoją klawiaturę w Windows już dziś.',
-    ctaSubtitle: 'Zainstaluj Flint v0.2.2 z Microsoft Store z automatycznymi aktualizacjami lub pobierz Portable ZIP poniżej.',
+    ctaSubtitle: 'Zainstaluj Flint v0.3.0 z Microsoft Store z automatycznymi aktualizacjami lub pobierz Portable ZIP poniżej.',
   },
   comparison: {
     metaTitle: 'Flint vs Raycast Windows, PowerToys Run i Flow Launcher — Porównanie',
     metaDescription: 'Rzeczowe porównanie launcherów dla Windows: Flint (Rust + GPUI) vs Raycast Windows, PowerToys Command Palette i Flow Launcher.',
     eyebrow: 'Porównanie launcherów Windows',
     h1: 'Ergonomia Raycasta i Alfreda w Windows — natywnie w Rust.',
-    subtitle: 'Porównaj Flint v0.2.2 z PowerToys Run / Command Palette, Raycast dla Windows i Flow Launcher pod kątem pamięci, Quick Look, Uniwersalnych Akcji Win + Alt + \\, zakładek i prywatności.',
+    subtitle: 'Porównaj Flint v0.3.0 z PowerToys Run / Command Palette, Raycast dla Windows i Flow Launcher pod kątem pamięci, Quick Look, Uniwersalnych Akcji Win + Alt + \\, zakładek i prywatności.',
     tableHeaders: { criterion: 'Kryterium', flint: 'Flint', powertoys: 'PowerToys Run / CmdPal', raycast: 'Raycast Windows', flow: 'Flow Launcher' },
     rows: [
       { criterion: 'Technologia', flint: 'Rust + GPUI (DirectX 11)', powertoys: 'C# / .NET / WinUI', raycast: 'Natywny + Cloud', flow: 'C# / WPF' },
@@ -142,7 +142,7 @@ export const pl: Dictionary = {
       { criterion: 'Uniwersalne Akcje (Tekst i Pliki)', flint: 'Globalny Win + Alt + \\ + Bufor plików', powertoys: 'Brak globalnego skrótu zaznaczenia', raycast: 'Komendy tekstu (brak bufora plików)', flow: 'Brak globalnego skrótu zaznaczenia' },
       { criterion: 'Zakładki przeglądarek', flint: '10 przeglądarek + pamięć URL', powertoys: 'Przez wtyczkę', raycast: 'Przez rozszerzenia', flow: 'Podstawowe Edge/Chrome/Firefox' },
       { criterion: 'Wyszukiwanie plików', flint: 'UFFS (Rust NTFS MFT) + Wbudowany indeks + ~ / \\', powertoys: 'Windows Search / wtyczka', raycast: 'Własne indeksowanie', flow: 'Indeks Windows / zewnętrzne narzędzie' },
-      { criterion: 'Konto i motywy', flint: 'Bez konta · 6 wbudowanych motywów', powertoys: 'Brak (Microsoft)', raycast: 'Konto / Plan Pro', flow: 'Brak · Open Source' },
+      { criterion: 'Konto, motywy i języki', flint: 'Bez konta · 6 motywów · 11 języków UI', powertoys: 'Brak (Microsoft)', raycast: 'Konto / Plan Pro', flow: 'Brak · Open Source' },
       { criterion: 'Portable ZIP / Bez Admina', flint: 'Tak (Instalator + Portable)', powertoys: 'Instalacja systemowa', raycast: 'Standardowy instalator', flow: 'Tak' },
     ],
     whySwitchTitle: 'Dlaczego użytkownicy wybierają Flint',
@@ -182,6 +182,6 @@ export const pl: Dictionary = {
     languagesHeading: 'Języki',
     linksHeading: 'Zasoby',
     githubReleases: 'Wydania GitHub', privacy: 'Prywatność', license: 'Licencja (EULA)', support: 'Pomoc',
-    licenseNote: 'Flint v0.2.2 dla Windows 10 i 11 (x64).',
+    licenseNote: 'Flint v0.3.0 dla Windows 10 i 11 (x64).',
   },
 };

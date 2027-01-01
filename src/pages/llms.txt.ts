@@ -20,11 +20,11 @@ export const GET: APIRoute = ({ site }) => {
 - Privacy & Distribution: 100% local-first, no cloud account, no telemetry, no admin rights required, installer (.exe), portable ZIP + SHA-256, Scoop bucket
 - Signature Capabilities:
   - Built-in macOS-style Spacebar Quick Look (Space in File Explorer, Desktop, Open/Save dialogs, or Flint): previews PDFs (WinRT), Excel/CSV, Word/PowerPoint, Markdown, Syntax-Highlighted Code (syntect), Images, Audio/Video (MediaFoundation), Archives, Folders, and .lnk shortcuts instantaneously without waiting 3–5 seconds for heavy apps to launch, with live ↑/↓ file switching
-  - Global Universal Actions (Win + Alt + \\): act immediately on any highlighted text in any app or selected file in Explorer/Desktop (web search, open URL/path, evaluate math, Quick Look, open terminal at folder, File Buffer batch actions)
+  - Global Universal Actions (Win + Alt + \\): act immediately on any highlighted text in any app or selected file in Explorer/Desktop (web search including European privacy search engines Ecosia, Qwant, Startpage, and DuckDuckGo alongside Google/GitHub/Wikipedia, open URL/path, evaluate math, Quick Look, open terminal at folder, File Buffer batch actions)
   - 10-Browser Bookmark Search (Edge, Chrome, Brave, Firefox, Vivaldi, Opera/GX, Zen, Dia, Ardia, Yandex) + Ephemeral URL History with configurable auto-expiry
   - Instant Disk & Folder Search: UFFS (open-source Rust NTFS MFT engine) paired with Flint's zero-setup built-in folder indexer and interactive ~ / \\ folder browser
   - Dual-Pane Clipboard History (Win + Alt + C, text & screenshots, automatic password-manager exclusion)
-  - Dynamic Snippets (;snip), Inline Calculator, System Commands, and 6 restrained themes with hot-reload TOML configuration
+  - Dynamic Snippets (;snip), Inline Calculator, System Commands, 11 built-in UI languages across Europe & Asia (EN, DE, FR, ES, IT, NL, PL, PT, SV, ZH-CN, ZH-TW), and 6 restrained themes with hot-reload TOML configuration
 
 ## Primary Pages
 - Home (English): ${origin}${localizePath('en')}

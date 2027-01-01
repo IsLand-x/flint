@@ -27,7 +27,7 @@ export const nl: Dictionary = {
       { icon: 'QL', name: 'kwartaalrapport.pdf', sub: 'UFFS · Druk op Spatie voor directe WinRT Quick Look', badge: 'Space' },
       { icon: 'BM', name: 'GitHub · Flint Releases', sub: 'Edge & Chrome bladwijzers · github.com/IsLand-x/flint-releases', badge: 'Alt+2' },
       { icon: 'CB', name: 'Klembordgeschiedenis (Tekst & screenshots)', sub: 'Win + Alt + C · Dubbel paneel, slaat wachtwoordmanagers over', badge: 'Alt+3' },
-      { icon: '=', name: '= 149 EUR in USD', sub: 'Inline rekenmachine · Enter om te kopiëren', badge: 'Alt+4' },
+      { icon: '=', name: '= (240 * 1,21) / 12', sub: 'Inline rekenmachine · 24.2 · Enter om te kopiëren', badge: 'Alt+4' },
     ],
     demoFooterOpen: 'Openen',
     demoFooterQuickLook: 'Quick Look',
@@ -77,7 +77,7 @@ export const nl: Dictionary = {
         tag: 'Snippets, Rekenen & Systeem',
         title: 'Dynamische snippets, rekenmachine & systeemcommando’s',
         description:
-          'Breid {date}, {time} en {clipboard} uit via ;snip, reken formules en valuta inline uit of activeer slaapstand, herstart en gepland afsluiten.',
+          'Breid {date}, {time} en {clipboard} uit via ;snip, bereken wetenschappelijke functies, hex/binair en kommagetallen inline of activeer slaapstand, herstart en gepland afsluiten.',
       },
       universalActions: {
         tag: 'Globale selectie-sneltoets · Win + Alt + \\',
@@ -126,14 +126,14 @@ export const nl: Dictionary = {
       },
     ],
     ctaTitle: 'Upgrade je Windows-toetsenbord vandaag nog.',
-    ctaSubtitle: 'Installeer Flint v0.2.2 via de Microsoft Store voor automatische updates, of kies hieronder voor de portable ZIP.',
+    ctaSubtitle: 'Installeer Flint v0.3.0 via de Microsoft Store voor automatische updates, of kies hieronder voor de portable ZIP.',
   },
   comparison: {
     metaTitle: 'Flint vs Raycast Windows, PowerToys Run & Flow Launcher — Vergelijking',
     metaDescription: 'Objectieve vergelijking van Windows app launchers: Flint (Rust + GPUI) vs Raycast Windows, PowerToys Command Palette en Flow Launcher.',
     eyebrow: 'Windows Launcher Vergelijking',
     h1: 'Raycast- & Alfred-ergonomie voor Windows — native in Rust.',
-    subtitle: 'Vergelijk Flint v0.2.2 met PowerToys Run / Command Palette, Raycast voor Windows en Flow Launcher op geheugen, Quick Look, Win + Alt + \\ Universele Acties, bladwijzers en privacy.',
+    subtitle: 'Vergelijk Flint v0.3.0 met PowerToys Run / Command Palette, Raycast voor Windows en Flow Launcher op geheugen, Quick Look, Win + Alt + \\ Universele Acties, bladwijzers en privacy.',
     tableHeaders: { criterion: 'Kenmerk', flint: 'Flint', powertoys: 'PowerToys Run / CmdPal', raycast: 'Raycast Windows', flow: 'Flow Launcher' },
     rows: [
       { criterion: 'Technologie', flint: 'Rust + GPUI (DirectX 11)', powertoys: 'C# / .NET / WinUI', raycast: 'Native + Cloud', flow: 'C# / WPF' },
@@ -142,7 +142,7 @@ export const nl: Dictionary = {
       { criterion: 'Universele Acties (Tekst & Bestanden)', flint: 'Globaal Win + Alt + \\ + File Buffer', powertoys: 'Geen globale selectie-sneltoets', raycast: 'Tekstcommando’s (geen File Buffer)', flow: 'Geen globale selectie-sneltoets' },
       { criterion: 'Browserbladwijzers', flint: '10 browsers + URL-geheugen', powertoys: 'Via plugin', raycast: 'Via extensies', flow: 'Basis Edge/Chrome/Firefox' },
       { criterion: 'Bestandszoekmotor', flint: 'UFFS (Rust NTFS MFT) + Ingebouwde index + ~ / \\', powertoys: 'Windows Search / plugin', raycast: 'Eigen indexering', flow: 'Windows-index / externe tool' },
-      { criterion: 'Account & Thema’s', flint: 'Geen account · 6 thema’s', powertoys: 'Geen (Microsoft)', raycast: 'Account / Pro-abonnement', flow: 'Geen · Open Source' },
+      { criterion: 'Account, Thema’s & Talen', flint: 'Geen account · 6 thema’s · 11 UI-talen', powertoys: 'Geen (Microsoft)', raycast: 'Account / Pro-abonnement', flow: 'Geen · Open Source' },
       { criterion: 'Portable ZIP / Geen Admin', flint: 'Ja (Installer + Portable)', powertoys: 'Systeeminstallatie', raycast: 'Standaard installer', flow: 'Ja' },
     ],
     whySwitchTitle: 'Waarom gebruikers overstappen op Flint',
@@ -182,6 +182,6 @@ export const nl: Dictionary = {
     languagesHeading: 'Talen',
     linksHeading: 'Bronnen',
     githubReleases: 'GitHub-releases', privacy: 'Privacy', license: 'Licentie (EULA)', support: 'Ondersteuning',
-    licenseNote: 'Flint v0.2.2 voor Windows 10 & 11 (x64).',
+    licenseNote: 'Flint v0.3.0 voor Windows 10 & 11 (x64).',
   },
 };

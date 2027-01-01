@@ -7,6 +7,8 @@ import { es } from './es';
 import { it } from './it';
 import { nl } from './nl';
 import { pl } from './pl';
+import { pt } from './pt';
+import { sv } from './sv';
 import { zhCn } from './zh-cn';
 
 const DICTIONARIES: Record<Locale, Dictionary> = {
@@ -17,6 +19,8 @@ const DICTIONARIES: Record<Locale, Dictionary> = {
   it,
   nl,
   pl,
+  pt,
+  sv,
   'zh-cn': zhCn,
 };
 
